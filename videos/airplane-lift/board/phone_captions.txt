@@ -1,0 +1,36 @@
+hero_s01: is completely wrong.
+hero_s02: long before the bottom air
+hero_s03: air pushes the wing up.
+hero_s04: so lift still points up.
+key_B01.1_a: The reason you were taught
+key_B01.1_b: is completely wrong.
+key_B01.2_a: how do flat paper planes fly?
+key_B01.2_b: How do jets fly upside down?
+key_B02.1_a: air splits at the front
+key_B02.1_b: has to race to meet
+key_B02.2_a: Sounds neat.
+key_B02.2_b: Except it doesn't happen.
+key_B02.3_a: Watch what actually happens
+key_B02.3_b: in a wind tunnel.
+key_B02.4_a: doesn't wait to catch up.
+key_B02.4_b: long before the bottom air
+key_B03.1_a: actually holds a plane up?
+key_B03.1_b: Look at the tilt of the wing.
+key_B03.2_a: both its curved top
+key_B03.2_b: river of air downward.
+key_B03.3_a: push water backward,
+key_B03.3_b: water pushes you forward.
+key_B03.4_a: Push air down,
+key_B03.4_b: air pushes the wing up.
+key_B03.5_a: dropping the pressure above
+key_B03.5_b: higher pressure pushes
+key_B03.6_a: over three tons of air
+key_B03.6_b: every single second.
+key_B04.1_a: a flat paper airplane flies
+key_B04.1_b: no curved top needed.
+key_B04.2_a: Flip a stunt plane upside down?
+key_B04.2_b: tilts the nose up
+key_B04.3_a: still bends air downward,
+key_B04.3_b: so lift still points up.
+key_B04.4_a: a tilted wing throwing air
+key_B04.4_b: at the ground.

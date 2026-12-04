@@ -1,0 +1,30 @@
+hero_s01: Dip your finger into a glass
+hero_s02: your hand is holding it up,
+hero_s03: the water around it is holding it up,
+hero_s04: on a balance that's held level.
+hero_s05: The steel side goes down.
+hero_s06: cut the ping-pong ball's thread
+key_B01_1_a: Dip your finger into a glass
+key_B01_1_b: of water on a kitchen scale.
+key_B01_2_a: does the number change?
+key_B02_1_a: your hand is holding your finger up,
+key_B02_1_b: never touches the glass,
+key_B03_1_a: In goes your finger,
+key_B03_1_b: and the number goes up.
+key_B03_2_a: filled with water instead.
+key_B03_2_b: the water around it is holding it up,
+key_B03_3_a: so it pushes your finger up
+key_B03_3_b: you feel lighter in a pool.
+key_B03_4_a: pushes back down on the water,
+key_B03_4_b: the weight of that little blob.
+key_B04_1_a: a ping-pong ball is held under
+key_B04_1_b: a steel ball the same size
+key_B04_2_a: Let go of the balance,
+key_B04_2_b: or does it stay level?
+key_B05_1_a: The steel side
+key_B05_1_b: goes down.
+key_B05_2_a: all that pushing cancels out.
+key_B05_2_b: pulling up on your own shoelaces:
+key_B05_2c_a: which weighs almost nothing.
+key_B06_1_a: Put a glass on your kitchen scale
+key_B06_1_b: cut the ping-pong ball's thread

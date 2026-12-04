@@ -1,0 +1,16 @@
+# Accepted by the user (visual review points)
+
+- 2026-11-26 · C / side-view tunnel stills (hero_s01–s04) · the near side-on view of the wing for the explaining shots (thin profile in the frame) · "Keep side view (Recommended)"
+- 2026-11-26 · C / key_B01.2_b · the procedural aerobatic jet, no downloaded model · "Keep it (Recommended)"
+- 2026-11-27 · C / key_B03.2_b · the full-strength gold and cyan dye bands in the downwash beat · "Keep as is"
+- 2026-11-27 · C / side-view tunnel stills · the white outline round the wing's cut face, at its present weight · "Keep as is"
+- 2026-11-27 · C / every tunnel still · the warm matte wing skin and the turntable behind it at a similar value · "Keep as is"
+- 2026-11-27 · C / hero_s02, key_B02.4_a/b · the soft, bold gold and cyan dye puffs · "Keep as is"
+- 2026-11-27 · C / every tunnel still · the red chord stripe and red-and-white underside bands on the wing, although red also marks "wrong" · "Keep red"
+- 2026-11-27 · C / key_B03.6_b · the Cessna at about 37 % of the width after the true-scale pull-back · "Keep as is (Recommended)"
+- 2026-11-27 · C / every tunnel still · the turntable reading as see-through under the smoke, and the faint wing shadow there · "approve, smooth path"
+- 2026-11-27 · C / key_B04.4_a · the frame repeating the B03.4 lift picture almost exactly · "approve, smooth path"
+- 2026-11-27 · C / every still with marks · the present weight of the arrows and the dark-outlined lettering · "approve, smooth path"
+- 2026-11-27 · C / motion preview (B01.1 + B02.1) · the opening with the dense air, with review_c6's open points (red dash pieces crossing the wing at the break, to fix in Build; bright side-view smoke; quiet 5.9-7.1 s; ribs sharp over smoke; small snap; path ending mid-wing) · "approve"
+- 2026-11-27 · build / B02.2, 12.4-13.6 s · the near-still pause before the cracks (left to Claude: kept, deliberate pause) · "your choice"
+- 2026-11-27 · build / B04.2, 7.4-8.4 s · the pilot cue is a solid lit jet, not the planned faint silhouette (left to Claude: kept) · "your choice"

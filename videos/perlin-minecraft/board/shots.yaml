@@ -1,0 +1,638 @@
+# board/shots.yaml: THE shot plan (approved 2026-11-21 with the 3D rework; was shots3d.yaml).
+# The pre-rework plan is kept as shots_v1.yaml (history only). Build deviations are in each
+# beat's `built:` field (and decisions.md). Template: templates/project/shots.yaml.
+# Units: scene units (block = 0.18 u, field 32 x 32 = 5.76 u, hero peak 22 blocks = 3.96 u).
+# World axes: x = along the cut row (left->right on screen in side view), y = depth (cut plane y = 0,
+# back half y > 0), z = up. Camera: phi = polar from +z (90 = horizontal), theta = azimuth
+# (-90 = looking along +y, i.e. dead side-on onto the cut face), zoom, focal_distance (fd), pin
+# (world point -> screen point; screen y in frame units, STAGE_CORE centre ~ (0, -0.4)).
+# Easing names: smooth (smoothstep), ease_in_out_cubic, ease_out_quart, linear.
+
+global:
+  frame: {size: [8, 14.2], regions: {TOP: "y 3.6..6.6", STAGE_CORE: "y -3.4..2.6, x +-3.2", CAPTION: "y -5.6..-4.1 (never occupied)"}}
+
+  sky:
+    design: >-
+      One persistent sky dome for the whole video (never cut, so every seam is invisible): an inverted
+      UV sphere r = 140 u, 48 x 24 segments, UNLIT, vertex-coloured gradient by elevation angle e:
+      e < -2 deg  #0A0F1C (below-horizon floor colour, hides the dome seam under horizon terrain)
+      e = 0 deg   #E0875A (warm horizon glow, dusk ember), only on the azimuth band facing the moon
+                  (+-70 deg); elsewhere horizon = #3A4466 (cool afterglow)
+      e = 6 deg   #7A5A8C (violet transition)
+      e = 18 deg  #26305A
+      e = 45 deg  #121A33
+      e = 90 deg  #0B1020 (zenith; close to look.background #0E1424 so pinned text reads)
+      Colours mixed in OKLab, 64-step lookup baked into vertex colours (no banding at 1080x1920).
+    stars: >-
+      900 tiny unlit quads (size 0.12..0.35 u at r 135, camera-facing not needed: flat quads normal to
+      the radius), only at e > 14 deg, brightness 0.35..1.0 with a power-law; 40 brightest are
+      #FFF4D6 (highlight) and just over bloom threshold so they twinkle-glow. Twinkle: 60 stars get
+      a slow opacity sine (period 2.5..6 s) — cheap, opacity-only updater.
+    moon: >-
+      Unlit disc r = 4.5 u at azimuth 35 deg / elevation 24 deg (front-right of the hook camera,
+      just out of frame top-right in the hook so its light motivates the key; seen in frame in S05
+      B05.2 and S07). Colour #FFF1D2, a second larger disc r = 9 u at 18 % opacity behind it =
+      halo (bloom does the rest). It IS the key light's source: SunLight direction = from moon.
+    horizon_terrain: >-
+      A ring of far mountains, same seed (world.fbm sampled at 1/6 frequency, octaves 0..2),
+      voxels at block 0.9 u (big chunky silhouettes, still sharp cubes), ring r 38..70 u around
+      the origin, cut out where the camera never looks low (behind the S06 slice). Vertex colours
+      lerped toward the local horizon sky colour by distance (t = (r-38)/32 -> 55..85 % sky):
+      this is the "atmosphere" (no fog in the engine, so depth = colour). Unlit? No: lit by the
+      key but material roughness 1.0 and colours pre-darkened, so they read as silhouettes with
+      a faint moon-side rim. One merged mesh (~9k faces after culling).
+    ground_far: >-
+      A dark disc r = 140 at z = -0.02 below everything (#0A0F1C to #141B2E radial, unlit) so no
+      void ever shows under the dioramas when the camera cranes up.
+    rule: >-
+      The sky is the ONLY background. look.background (#0E1424) stays as the clear colour in case
+      a tile edge shows. Every pinned 2D overlay sits over the darker upper dome (e > 30 deg in
+      all shots) or over the boxed caption, so contrast holds.
+
+  lighting:
+    shared: >-
+      Max 8 lights, one shadow map (the key). All lights are created once in common.py and only
+      their intensity/direction/colour are animated (trackers), never added/removed mid-beat.
+      Slots: L1 key SunLight (shadows) | L2 rim SunLight (no shadows) | L3 fill = EnvironmentLight
+      (dim cool IBL from a baked 32x16 equirect of the sky dome itself, so reflections in water show
+      the horizon glow) | L4 bounce PointLight (warm, under-horizon, low) | L5 "noise-line" PointLight
+      that rides the head of the yellow tube when it draws | L6 SpotLight for hero moments |
+      L7/L8 spare (S06 dial practicals).
+    key: {type: SunLight, from: "moon (az 35, el 24)", dir: [-0.62, -0.44, -0.65], color: "#FFE2B8", intensity: 2.1, shadow: {map: 2048, bias: 0.0015, cascades: 1}}
+    rim: {type: SunLight, dir: [0.55, -0.72, -0.42], from: "behind-left, cool", color: "#8FB4FF", intensity: 0.75}
+    fill: {type: EnvironmentLight, map: "baked sky dome", intensity: 0.45, note: "keeps shade sides navy, not black"}
+    bounce: {type: PointLight, pos: [0, -6, -1.5], color: "#E0875A", intensity: 0.25, falloff: 14}
+    per_section:
+      S01: "key 2.1 warm from moon-right; rim 0.75 cool; fill 0.45; long shadows fall back-left across the plain"
+      S02: "same rig; camera swings side-on so the key now rakes the cut face from the right at 37 deg: every column's top edge catches a bright line; rim outlines the skyline"
+      S03: "key dims to 1.2, fill 0.35 (the maths is the light): the orange arrows and yellow tube are unlit+bloom; L5 rides the curve head (yellow #FFD84D, 0.6, falloff 1.2) so the ground plane under the curve gets a moving warm pool"
+      S04: "key back to 1.9; columns re-lit; each octave tube adds a faint coloured PointLight pool on the slab when it drops (L6/L7 reused, 0.4, 0.3 s decay)"
+      S05: "full rig 2.1 + bounce 0.3; moon enters frame in B05.2 (motivates the key — the reveal of the whole lit world)"
+      S06: "B06.1-05: key swings 40 deg lower (el 14) to rake the cliff: overhang throws a hard shadow onto the ground below (the visual proof of 'two tops'). B06.6-10: key back; dials get L7/L8 small cool practicals"
+      S07: "rig returns exactly to S01 values by B07.1 end (loop)"
+    exposure: {tone_map: agx, exposure: 1.0, S03: 0.95, S06_full_slice: 1.1}
+    bloom: {strength: 0.14, threshold: 0.9, note: "only unlit tubes, stars, moon, glowing dial rims exceed threshold; PBR blocks never bloom"}
+    ssao: {strength: 0.9, radius: 0.22, note: "radius ~ 1.2 blocks: crevices between sharp cubes darken, giving the continuous-surface read"}
+
+  materials:
+    blocks: >-
+      SHARP cubes: blocks.voxels(..., bevel=0) (new flag value; the mesher already culls hidden
+      faces, so neighbouring same-group blocks merge into one continuous voxel surface). No chamfer
+      highlight (chamfer_lift unused). Per-block value_jitter 0.06 and hue_jitter 0.01 kept: it is
+      what separates cubes on a flat face without outlines. Groups/roughness from look.extra.pbr:
+      meadow r0.82, rock r0.62, snow r0.32 (snow catches a soft moon specular), stone r0.88.
+    water: >-
+      glassy: colour #3A86FF, roughness 0.06, reflectance 0.35, alpha 0.72, top faces only + side
+      faces where exposed to air; sits 0.25 block below the block grid top (z = (sea - 0.25) * b)
+      so shorelines read as steps; reflects the baked sky env (horizon glow streak).
+    tubes: >-
+      blocks.tube(): unlit vertex colour, radius 0.035 (noise line 0.045 for the yellow), 10 sides,
+      plus a 2.4x-radius halo tube at 15 % opacity in the same colour (cheap glow core+halo).
+    arrows: "blocks.arrow3d(): unlit orange #FF8C42 shaft r 0.03 + cone head 0.16 x 0.08"
+    slab: "ground_slab: plinth #141B2E, roughness 0.95, receives shadows; edges hard"
+    overlays: "pinned 2D text (Noto Sans), never in 3D; TOP only; boxed captions drawn by kit"
+
+  motifs:
+    - "THE yellow tube: born as the hook's skyline cut (B01.2), never leaves until B05.1; returns as the S06 ground line. A soft point light always rides its drawing head."
+    - "Four pulse dots (oct1..4) in TOP: S01 frame 0, S04 strips, S06 peel, S07 last frame."
+    - "The cut plane y = 0: every side view is literally the camera at theta -90 looking at it."
+    - "The moon: off-frame key in S01-S04, seen in S05 reveal, low-raking in S06 cliff, back off-frame for the loop."
+
+  transitions:
+    grammar: >-
+      No cuts. Every section change is ONE continuous camera move on the persistent rig plus a
+      geometry morph that is motivated by the VO: crane (S01->S02 swing to side-on), push-in into a
+      single row (S02->S03), pull-back that re-fills columns (S03->S04), crane-up tilt (S04->S05),
+      swing to side-on onto the cut (S05->S06), dolly-out through the slice into the world
+      (S06->S07). Objects that leave do so by physical means (drop below the slab, sink into the
+      ground, fade only when off-screen or behind the camera). Seam rule: last frame of sNN equals
+      first frame of sNN+1 (shared camera state + object state saved in common.py STATE dict).
+    loop: "S07 last frame = S01 frame 0: same camera (phi 64, theta -62, zoom 0.8, pin field centre -> (0,-0.4)), grow 0.35 of octave 1, lights at S01 values, dim pulse dots, moon off-frame, star twinkle phases chosen periodic over the video length (period divides 161 s) so they match too."
+
+  camera_language:
+    - "Move the camera, never scale geometry (incl. the 69 u S06 slice)."
+    - "Every move lands (settles to zero velocity) on the bracketed word it serves; moves start 0.3-0.6 s before the word."
+    - "Default easing ease_in_out_cubic; arrivals on a stressed word use ease_out_quart (fast start, soft landing)."
+    - "Orbit rate cap 8 deg/s at zoom 0.8 (phone readability); zoom changes logarithmic."
+    - "focal_distance 30 (mild perspective) for terrain; 60 (near-orthographic) for S02-S04 side views so columns read as true heights; transitions interpolate fd with the swing."
+    - "Hero always pinned in STAGE_CORE; TOP reserved for pinned text; nothing in CAPTION band — check the horizon/terrain base stays above y -4.0."
+    - "Vertical frame: prefer phi 58-70 high-angle shots so mountains fill height; side views use the slab top at y -2.8 on screen."
+
+  render_cost:
+    - "Hook field 32x32, H<=22, sharp cubes, culled: ~14k quads. Fine. Regrow pulses rebuild 4 meshes per pulse only (cache meshes per grow step: 12 steps per pulse, precomputed)."
+    - "B05.2 extended field 64x64 (centre 32x32 + ring): ~45k quads + horizon ring 9k. Single shadow map 2048 OK."
+    - "S06 full slice 72x96 cells of 4x4 blocks is a ONE-block-thick wall: front/back faces culled per group -> ~20k quads."
+    - "Stars 900 quads + dome 1.2k tris: negligible. Bloom + SSAO each frame: main cost; draft at 30 fps 540x960, final 60 fps."
+    - "No per-frame mesh rebuilds except column height morphs (do those as per-column vertical scale of a pre-built column mesh? NO — never rescale: instead move pre-built column meshes up/down from under the slab, which is a translation)."
+    - "One render at a time (workflow v2)."
+
+beats:
+
+# ───────────────────────── S01 · Hook ─────────────────────────
+- beat: B01.1
+  built: "hook reframed to phi 77 (pin sy CORE-0.5) so the horizon glow sits behind the dots; linear orbit 77->74 / theta -62->-52; zoom 0.8->0.86 on 'four'; pulses 2-4 ease_out_back(1.2); far-mountain gap widened to (100, 40)"
+  t: [0.0, 3.9]
+  vo: "[This mountain] is one simple idea, [stacked four times]."
+  intent: "Frame 0 is already alive: a dusk plain rising; four pulses build the peak."
+  set: >-
+    Hero field 32x32 sharp cubes on the slab (origin centred), grow 0.35 of octave 1 at frame 0,
+    sea level 5 blocks (glassy water in the lowest pockets). Horizon ring, dome, stars, moon
+    (off-frame top-right). Columns are pre-built stacks that translate up out of the slab (never
+    scaled). Four dim pulse dots in TOP.
+  camera: >-
+    start phi 64, theta -62, zoom 0.8, fd 30, pin field centre (0,0,1.2) -> (0,-0.4).
+    Slow orbit theta -62 -> -52 + crane phi 64 -> 61 over 3.9 s, linear (loop-safe start velocity
+    matches S07 end). Micro push zoom 0.8 -> 0.86 landing on "four".
+  motion: >-
+    [This mountain] 0.0-1.4: octave 1 finishes rising (0.35 -> 1.0, linear). [stacked four times]
+    2.0-3.9: pulses on "stacked" (oct2), "four" (oct3), "times" (oct4) plus oct1 dot already lit;
+    each pulse = columns snap to new heights in 0.32 s with ease_out_back(1.2) overshoot on the
+    vertical translation, a ripple travelling outward from the peak (delay 8 ms per block of
+    radius). The matching TOP dot lights in its octave colour.
+  light: "rig S01. On each pulse a 0.15 s +0.2 key flicker? No — instead the pulse ripple carries a faint warm L6 point light ring under the terrain edge. Keep subtle."
+  overlays: "TOP: 4 pulse dots (oct1..oct4), 0.18 u, centred at y 5.2."
+  transition_in: "loop from B07.1 last frame (identical state)."
+  transition_out: "orbit continues into B01.2 (no velocity break)."
+  risks: "Pulse at 'times' lands at ~3.7 s, tight with beat end; precompute per-pulse heights. Water mesh must re-mesh per pulse (cheap). Field corners vs STAGE_CORE at zoom 0.86: check inspect."
+  why: "A moving frame 0 hooks the scroll; the overshoot pop makes each octave tactile; moonlit dusk instantly says 'world', not 'diagram'."
+
+- beat: B01.2
+  built: "front half drops through the slab; push to zoom 0.95 on the back half (CUT_PIN); skyline tube drawn left->right from a tracker (Create can't draw a mesh)"
+  t: [4.2, 4.4]
+  vo: "It's the same trick that gives Minecraft its mountains. [So what is it?]"
+  intent: "Freeze the world and reveal the skyline as a cut — the question opens the mountain."
+  set: "Full field; translucent cream cut plane (#FFF4D6, 18 %, unlit, thin edge tube) at y = 0; front half rows y<0 as a separate mesh; yellow noise tube along the cut skyline."
+  camera: >-
+    orbit theta -52 -> -62 (ease_in_out_cubic, 4.2-7.0), then holds; on "So what is it?" a short
+    push-in zoom 0.86 -> 0.95 with pin moving to the back half's cut-face centre (0, 0.4, 1.6)
+    -> (0,-0.3), ease_out_quart, landing on "it".
+  motion: >-
+    [So what is it?] ~7.0-8.6: the cut plane slides in from the left along y = 0 (0.4 s); the front
+    half drops straight down through the slab (translation, gravity ease_in quad, 0.5 s, rows
+    staggered 15 ms front-to-back) and is gone below the plinth; the yellow tube draws along the
+    exposed cut skyline left->right (0.7 s) with L5 riding its head, lighting the cut face warm as
+    it passes. Water in the front half drains with it.
+  light: "L5 on (yellow, 0.6). Key unchanged; the newly exposed cut face is lit by the key at a grazing angle — strata (meadow/soil/stone) glow warmly."
+  overlays: "pulse dots fade to 40 %."
+  transition_in: "continuous orbit."
+  transition_out: "camera already at theta -62 with fd 30; S02 begins the swing to side-on."
+  risks: "Dropping half the field while shadows update: shadow pop is fine (motivated). Yellow tube must sit 0.02 u in front of the cut face (y = -0.02) to avoid z-fight."
+  why: "The cut is the honest skyline (decisions.md) and a dramatic reveal; the light riding the line ties the maths to the world."
+
+# ───────────────────────── S02 · Random isn't enough ─────────────────────────
+- beat: B02.1
+  built: "swing to phi 84 / theta -78 / fd 60; columns are common.Row3D; back rows shrink (hidden by the swing) instead of sinking"
+  t: [8.8, 3.3]
+  vo: "Let's build one. Give [every column a random height]."
+  intent: "Swing to dead side-on: the cut face becomes our row of real 3D columns."
+  set: "Back half reduced to its cut row (rows y in [0, 0.18]) — the other back rows sink into the slab during the swing, unseen behind the row; 32 single-block-deep columns remain on a 6.2 u slab strip; yellow tube hides (opacity 0 by 9.6 s)."
+  camera: >-
+    crane/orbit swing phi 64 -> 84, theta -62 -> -78, fd 30 -> 60, zoom 0.95 -> 1.0, pin row centre
+    (0,0.09,1.4) -> (0,-0.6), ease_in_out_cubic 8.8-10.3. Not fully 90/-90: we keep 6 deg of
+    top and 12 deg of side visible so the columns stay 3D blocks with lit tops and lit right faces.
+  motion: >-
+    [every column a random height] ~10.6-12.1: each column translates to a random height
+    (world.random_columns) left->right 30 ms apart, ease_out_back(1.4): a quick clattering wave.
+    New blocks rise from inside the slab (translation, not scale).
+  light: "key from right rakes faces; rim outlines the tops against the violet horizon band behind."
+  overlays: "pulse dots fade out."
+  transition_in: "seam from s01 state."
+  transition_out: "hold."
+  risks: "Deviation: shots.yaml says phi 90 / theta -90 (flat side view). We stop at 84/-78 so the row is visibly 3D (user's new art direction). Heights still read: fd 60 near-ortho. Horizon must stay below the row's top in frame: horizon line ~ y +1.0 on screen, columns cross it — good contrast (dark terrain over warm glow)."
+  why: "A row of real lit blocks against glowing horizon reads as game-like and premium; the slight 3/4 keeps volume without losing height comparisons."
+
+- beat: B02.2
+  built: "red cross stays a pinned 2D mark; key dips -0.2 for 0.8 s on the cross (no key cooling)"
+  t: [12.4, 2.6]
+  vo: "You get [spiky static], not hills."
+  intent: "Show the failure clearly."
+  set: "row of random columns."
+  camera: "tiny handheld-free jolt: zoom 1.0 -> 1.04 snap (0.15 s ease_out_quart) on 'spiky', settle back 1.02 by 'hills'."
+  motion: "[spiky static] 12.6-13.6: columns re-jitter twice (0.12 s each) into a jagged comb. On 'not hills' a red flat-in-3D ✗ (two crossed red boxes, unlit #FF5A5A) pops in front of the row centre, 0.8 s, then drops out."
+  light: "on ✗ the key cools slightly (#FFE2B8 -> #E8D8C8, -0.2) for 0.8 s: a subtle 'wrong' mood; returns."
+  overlays: "none (✗ is 3D in front of row, inside STAGE_CORE)."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Red only here = 'this fails' (allowed). Keep ✗ above caption band."
+  why: "The jolt sells 'static'."
+
+- beat: B02.3
+  built: "dolly lands at zoom 1.25 (plan 1.3 put the base in the caption band); neighbours get soft cream caps, not outline bars"
+  t: [15.2, 3.5]
+  vo: "Real ground is smoother. [Neighbours have similar heights.]"
+  intent: "Preview the fix: neighbours agree, comb relaxes."
+  set: "row; ghost yellow tube (final sum, 45 %) floating along the would-be skyline."
+  camera: "slow dolly in toward the two neighbours (pin moves to columns 15/16 tops -> (0,-0.2)), zoom 1.02 -> 1.3, ease_in_out_cubic, landing on 'heights'."
+  motion: "'smoother': ghost tube fades in. [Neighbours have similar heights.] 16.6-18.6: columns 15 and 16 get cream rim (thin cream tube outline on their front faces); the whole comb relaxes 30 % toward the ghost (vertical translation, 0.9 s)."
+  light: "L6 SpotLight (cream, 1.2, cone 12 deg) lands on the two neighbours from above-front."
+  overlays: "none."
+  transition_in: "continuous."
+  transition_out: "the push-in continues into S03 (we keep going toward the ground line)."
+  risks: "Spot cone must not spill on slab edges oddly; soft cone 0.3."
+  why: "A spotlight is the 3D way to 'highlight'; the push carries us into the gradient section."
+
+# ───────────────────────── S03 · Gradient noise ─────────────────────────
+- beat: B03.1
+  built: "phi 82 (not 74) to keep the horizon glow; row sinks by lowering heights; plinth rises; key 2.1->1.2, exposure 0.95; MEDIA: Ken Perlin photo card (assets/media/perlin_portrait.png, Official GDC, CC BY 2.0) slides in on [Ken Perlin], replacing the name card"
+  t: [18.9, 5.2]
+  vo: "In 1983, after working on the movie Tron, [Ken Perlin] found a better recipe."
+  intent: "Chapter turn: the world quiets, the abstract ground stage appears."
+  set: "Columns sink into the slab (translation down, staggered from the edges inward, to 20 % visibility then gone by B03.2); the slab top becomes the ground plane: a dark glossy plinth strip 6.6 x 1.2 u with faint grid lines (muted #2A3550 inlaid thin boxes)."
+  camera: "crane up and back to a low 3/4 over the ground: phi 84 -> 74, theta -78 -> -70, zoom 1.3 -> 1.1, pin zero-line centre (0,0,1.62) -> (0,-0.6), ease_in_out_cubic 18.9-22.5, landing before 'Ken Perlin'."
+  motion: "[Ken Perlin] 22.6-23.4: name card 'Ken Perlin · 1983' slides into TOP from the left (pinned 2D, 0.4 s ease_out_quart)."
+  light: "key 2.1 -> 1.2, fill 0.35, exposure 0.95 over 1.5 s: night deepens, stars brighten 15 %."
+  overlays: "TOP: 'Ken Perlin · 1983' (label 56, highlight colour), text only."
+  transition_in: "push-in from B02.3."
+  transition_out: "hold."
+  risks: "Sinking columns: must be fully below slab top before shadows show stubs."
+  why: "Dimming the world hands the light to the maths."
+
+- beat: B03.2
+  built: "posts are 9-block stone pillars reaching the zero line; no grid inlays or per-arrow light pools; Perlin card slides out at the start"
+  t: [24.4, 4.7]
+  vo: "Put [a grid] along the ground. At every grid point, pick [a random slope]."
+  intent: "Grid posts and 3D slope arrows on a real ground."
+  set: "Zero line = thin muted tube at z = BASE*b along x; 4 grid posts = small stone pillars (1 block, sharp cubes, warm stone) at blocks 4, 12, 20, 28; orange 3D arrows (arrow3d) rooted on each post top."
+  camera: "slow lateral dolly left->right along x by 0.8 u while theta drifts -70 -> -66 (parallax across the posts), linear-ish (smooth) 24.4-29.1."
+  motion: "[a grid] 24.8-25.4: zero tube draws (0.4 s), posts pop up from the ground (translation, ease_out_back) in sequence. [a random slope] 27.4-28.9: each arrow spins up from vertical around the y-axis (0.5 s, staggered 0.1 s) and settles at its world.slopes gradient with a small overshoot."
+  light: "each arrow carries a tiny orange PointLight pool on the ground (L6/L7/L8 + L4 retasked, 0.25, falloff 0.6): four warm puddles."
+  overlays: "name card dims to 40 % then fades by 26 s."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Light budget: 4 arrow pools uses L4 (bounce off here), L6, L7, L8 = 8 total. OK."
+  why: "Posts + arrows standing on a ground make 'grid along the ground' literal; parallax proves it's 3D."
+
+- beat: B03.3
+  t: [29.4, 4.2]
+  vo: "Each slope is [a little ramp] that passes through zero at its point."
+  intent: "Ramps."
+  set: "Each arrow extends into a thin orange tube ramp through its post (one cell wide each way)."
+  camera: "hold drift; theta -66 -> -64."
+  motion: "[a little ramp] 30.0-31.0: each arrow shaft grows both ways (draw from centre outward, 0.6 s); arrowheads stay at the forward tip."
+  light: "none."
+  overlays: "none."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Ramps cross the zero tube: z-offset 0.01 toward camera."
+  why: "Clean, keeps the eye on the posts."
+
+- beat: B03.4
+  built: "ramp blend drawn with stepped-opacity tube segments; a point light rides the yellow head"
+  t: [33.9, 4.5]
+  vo: "Between two points, [blend the two ramps] with a smooth S-curve."
+  intent: "HERO S03: push into one cell; the yellow curve is woven from the two ramps."
+  set: "cell 2 (the peak cell, between posts 12 and 20); yellow noise tube segment; S-curve inset in TOP."
+  camera: >-
+    push-in + slight orbit: zoom 1.1 -> 2.4, theta -64 -> -56, phi 74 -> 70, pin cell centre
+    (16*b - centre, 0, BASE*b+0.3) -> (0,-0.5), ease_in_out_cubic 34.0-35.8, landing on 'blend'.
+  motion: "[blend the two ramps] 35.8-37.4: left ramp fades 100->0 while right fades 0->100 across x (opacity gradient via per-vertex alpha driven by the fade weight); the yellow tube draws between them, L5 riding its head; TOP inset: a small 2D S-curve (3t²-2t³ shape only) with a dot riding in sync."
+  light: "L5 yellow pool under the curve head on the glossy ground — the hero gleam."
+  overlays: "TOP: S-curve inset (pinned 2D, 1.6 x 1.0 u box, muted axes, yellow curve)."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Per-vertex alpha blend on tubes: if not supported, split ramps into 12 segments with stepped opacity. Zoom 2.4 tubes r 0.035 become ~fat: fine."
+  why: "The camera lives inside the cell at the moment of the key idea."
+
+- beat: B03.5
+  built: "three cell flashes for the hills (plan four)"
+  t: [38.7, 3.9]
+  vo: "Do that everywhere, and you get [a smooth, wandering line]."
+  intent: "Pull back; the line completes."
+  set: "yellow tube complete across 4 cells; ramps fade."
+  camera: "pull back zoom 2.4 -> 1.1, theta -56 -> -66, crane phi 70 -> 72, ease_in_out_cubic 38.7-41.0; landing on 'wandering'."
+  motion: "[a smooth, wandering line] 40.2-41.8: tube extends from the cell both ways to the full span (0.9 s) with L5 riding the right end; ramps fade to 30 % then out."
+  light: "none extra."
+  overlays: "S-curve inset fades."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "none."
+  why: "Pull-back = 'everywhere'."
+
+- beat: B03.6
+  built: "posts sink on 'grid hides'; zero line stays at 35 %"
+  t: [42.8, 5.8]
+  vo: "It's zero at every grid point, so [the hills rise between them], and the grid hides."
+  intent: "Zeros at posts; hills between; the grid sinks."
+  set: "cream glowing beads (unlit spheres r 0.06) at each post crossing; yellow tube."
+  camera: "slow orbit theta -66 -> -74, crane phi 72 -> 76 (begins the return toward side-on for S04), smooth."
+  motion: "'zero' 43.3: beads pop at each crossing. [the hills rise between them] 45.0-46.6: four hilltops brighten in sequence (a brighter yellow short overlay tube + glow pulse). 'grid hides' 47.4: posts sink into the ground and beads fade."
+  light: "arrow pools fade out; L4 bounce back to normal."
+  overlays: "none."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "none."
+  why: "Sinking posts makes 'the grid hides' physical."
+
+- beat: B03.7
+  t: [48.9, 3.5]
+  vo: "That's [Perlin noise]. It even won him [a technical Academy Award]."
+  intent: "Title moment."
+  set: "yellow tube; ground plane."
+  camera: "gentle push zoom 1.1 -> 1.18 on 'Perlin noise' (ease_out_quart)."
+  motion: "[Perlin noise] 49.0-49.8: title writes in TOP; yellow tube brightens 1.0->1.3 then settles. [a technical Academy Award] 51.0-52.2: small generic plaque icon (2D, rounded rect + star) pops beside the title."
+  light: "none."
+  overlays: "TOP: 'Perlin noise' (title 84, highlight) + plaque icon."
+  transition_in: "continuous."
+  transition_out: "continuous into S04."
+  risks: "none."
+  why: "Simple payoff."
+
+# ───────────────────────── S04 · Four layers ─────────────────────────
+- beat: B04.1
+  t: [52.7, 3.9]
+  vo: "Now, the mountain. [Layer one]: wide, gentle hills."
+  intent: "Back to blocks: the curve becomes layer 1 and real columns fill under it."
+  set: "slab row (1-block-deep, 32 columns) rebuilt from below; yellow tube recolours cyan; strip 1 (cyan tube in a pinned TOP strip)."
+  camera: "phi 76 -> 82, theta -74 -> -76, zoom 1.18 -> 1.0, fd 30 -> 60, pin row centre -> (0,-0.6), ease_in_out_cubic 52.7-54.6."
+  motion: "title rises out of TOP; [Layer one] 54.6-55.5: tube recolours yellow->cyan (0.3 s), a copy lifts into TOP as strip 1; columns rise from the slab up to the octave-1 heights (left->right wave, 20 ms)."
+  light: "key 1.2 -> 1.9, fill 0.45: the world returns."
+  overlays: "TOP strip 1."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Same row geometry as S02 (shared builder)."
+  why: "Blocks returning = 'now the mountain'."
+
+- beat: B04.2
+  built: "each octave floats 2.4 u above the row and falls, blending into the running sum; one flash light recoloured per octave"
+  t: [56.9, 5.4]
+  vo: "[Layer two]: the same noise, twice as detailed, [half as tall]. [Add it on.]"
+  intent: "HERO S04: an octave falls from the sky onto the terrain."
+  set: "violet octave-2 tube floating 1.6 u ABOVE the row in 3D (not only in TOP), its own strip copy in TOP; tag '×2 detail, ½ height' in TOP; sum tube (yellow) appears."
+  camera: "crane up as layer 2 appears: phi 82 -> 78, zoom 1.0 -> 0.92 so the floating line fits (56.9-58.0); on 'Add it on' a short drop-follow crane phi 78 -> 81 tracking the fall, ease_out_quart landing on 'on'."
+  motion: "[Layer two] 57.0-57.8: violet tube draws in mid-air above the row and in TOP. [half as tall] 59.6-60.3: tag pops. [Add it on.] 60.8-62.1: the floating tube falls (gravity ease_in, 0.35 s) onto the cyan line; impact: line becomes yellow sum, columns re-fill with ease_out_back, a violet light flash pool spreads on the slab (L6, 0.4, 0.3 s decay)."
+  light: "impact flash."
+  overlays: "TOP: strip 1 at 50 %, strip 2, tag."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Floating tube must stay out of TOP region on screen (it is in STAGE upper part, y ~ 1.8): check inspect."
+  why: "Dropping a glowing line onto blocks makes 'add' physical and memorable."
+
+- beat: B04.3
+  t: [62.5, 4.5]
+  vo: "[Layer three]: twice as detailed again, half as tall again. [Add it.]"
+  intent: "Repeat pattern, faster."
+  set: "pink octave-3 tube floating."
+  camera: "hold; theta drifts -76 -> -72 (slowly revealing column depth)."
+  motion: "[Layer three] 62.6-63.3: pink tube draws above + strip 3. [Add it.] 65.9-66.8: drop, impact, columns re-fill, pink flash."
+  light: "pink flash."
+  overlays: "TOP strips 1-2 50 %, strip 3; tag out."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "none."
+  why: "Rhythm."
+
+- beat: B04.4
+  built: "ghost of the hook's cut skyline flashes on 'Rocks'"
+  t: [67.3, 2.7]
+  vo: "[Layer four]: tiny bumps. [Rocks.]"
+  intent: "Last octave; the row now IS the hook's cut face."
+  set: "mint octave-4 tube; ghost of the hook's cut skyline."
+  camera: "on 'Rocks' quick push zoom 0.92 -> 1.0 (ease_out_quart)."
+  motion: "[Layer four] 67.4-68.0: mint tube. [Rocks.] 69.0-69.8: drop; columns snap; the ghost hook skyline (yellow 40 %) flashes over 0.4 s matching exactly; top blocks of high columns turn rock/snow kinds (column_kinds) — the colour bands appear."
+  light: "mint flash."
+  overlays: "TOP strips 1-3 50 %, strip 4."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "tight beat (2.7 s)."
+  why: "Snow appearing at the top on 'Rocks' says 'mountain'."
+
+- beat: B04.5
+  built: "stage dimmed with the key light (1.9->1.5), not opacity"
+  t: [70.2, 6.0]
+  vo: "These layers are called [octaves], like in music, where each octave doubles the frequency."
+  intent: "Name the octaves."
+  set: "strips 1-4 in TOP; stage row at 35 %."
+  camera: "slow pull zoom 1.0 -> 0.96, theta -72 -> -76."
+  motion: "[octaves] 71.6-72.2: strips brighten, stage dims; 'like in music' faint staff lines; '×2' labels pop on 'doubles'."
+  light: "key -0.4 while stage dims (instead of opacity on PBR blocks, which is costly with transparency)."
+  overlays: "TOP strips 1-4 + ×2."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Dimming PBR via light not opacity — document in build."
+  why: "Light dims, not alpha: avoids transparency sorting on thousands of cubes."
+
+- beat: B04.6
+  t: [76.5, 3.6]
+  vo: "Big octaves make [the mountains]. Small ones add [the rocks]."
+  intent: "Map octaves to scale."
+  set: "row; thick cyan layer-1 tube over the big shape; mint flashes on small bumps."
+  camera: "on 'the mountains' zoom 0.96 -> 0.9 (wide); on 'the rocks' push to a high column top zoom 0.9 -> 1.6, pin top of column 16 -> (0,-0.3), ease_out_quart."
+  motion: "[the mountains] 77.3: strip 1 lights, cyan tube lies over the shape. [the rocks] 79.0: strip 4 lights; small bumps flash mint."
+  light: "key back +0.4."
+  overlays: "TOP strips."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Fast push in 1.1 s; fine."
+  why: "Wide = big, close = small: camera scale embodies octave scale."
+
+- beat: B04.7
+  built: "tower of glowing rods 1, 1/2, 1/4, 1/8 with a dashed ring at 2 and pinned labels; final theta -72 (not -66: a far-mountain block showed)"
+  t: [80.4, 6.5]
+  vo: "And since each layer is half the last, the total [never even reaches twice] the first."
+  intent: "Bounded sum."
+  set: "3D bars: four glowing rectangular rods (oct colours, unlit, lengths 1, ½, ¼, ⅛ × 2.4 u) laid end-to-end standing VERTICALLY beside the row at x = +3.4 like a tower, a dashed cream ring/line at height 2."
+  camera: "pull back zoom 1.6 -> 0.95 and orbit theta -76 -> -66 so the tower stands right of the row, ease_in_out_cubic."
+  motion: "strips collapse into bars (TOP -> stage, morph); bars stack bottom-up; [never even reaches twice] 84.4-85.9: last bar stops short of the dashed line, tiny gap highlighted."
+  light: "none."
+  overlays: "TOP strips gone."
+  transition_in: "continuous."
+  transition_out: "tower sinks; S05 crane."
+  risks: "Deviation: shots.yaml puts bars in TOP (2D); a 3D tower in STAGE (right side) keeps all in 3D. If it collides with the row at x 3.4, keep shots.yaml's pinned TOP bars."
+  why: "Stacked tower reads like a measuring stick."
+
+# ───────────────────────── S05 · A height map ─────────────────────────
+- beat: B05.1
+  built: "crane to the hook framing at theta -84; grey tile floats down; columns rise in a wave from the cut row"
+  t: [87.2, 3.5]
+  vo: "Now do it [on a 2D grid]. Every column gets [a height]."
+  intent: "HERO crane: from row to world."
+  set: "Grey height-map tile (unlit 32x32 quad of greys) descends onto the slab; whole field grows from the cut row outward."
+  camera: "big crane up: phi 82 -> 58, theta -66 -> -58, fd 60 -> 30, zoom 0.95 -> 0.8, pin field centre -> (0,-0.4), ease_in_out_cubic 87.2-89.4 landing on '2D grid'."
+  motion: "[on a 2D grid] 87.6-88.6: tile floats down onto ground. [a height] 89.8-90.6: every column rises to its shade (translation, wave radiating from the row)."
+  light: "key 2.1, bounce 0.3."
+  overlays: "none."
+  transition_in: "continuous from tower sink."
+  transition_out: "continuous."
+  risks: "fast for 212 wpm — move starts at 87.2 with no wait."
+  why: "The 1D row literally grows into 2D."
+
+- beat: B05.2
+  built: "camera goes low and wide toward the moon (phi 82, theta -130, zoom 0.42, fd 12) instead of the -58->-30 orbit; ring grows on \"Notch's\"; MEDIA: Notch photo card (assets/media/notch_portrait.png, Official GDC, CC BY 2.0) in on \"Notch's\", out on 'roughly'"
+  t: [90.9, 5.1]
+  vo: "That's [a height map]. Notch's very first Minecraft terrain worked roughly like this."
+  intent: "HERO S05: the whole lit world, moon in frame."
+  set: "field extends to 64x64 (edge columns rising), water, horizon ring, moon visible."
+  camera: "orbit theta -58 -> -30 + crane phi 58 -> 66 and tilt up so the moon enters top-right of STAGE (not TOP), dolly zoom 0.8 -> 0.88, smooth."
+  motion: "[a height map] 91.0: label writes in TOP; field extends on 'Notch's very first'."
+  light: "moon disc in frame motivates key; water catches moon specular."
+  overlays: "TOP: 'height map'."
+  transition_in: "continuous."
+  transition_out: "continuous into S06 swing."
+  risks: "Moon must not land in TOP region behind text; place at screen y ~2.4."
+  why: "Reveal shot of the lit world."
+
+# ───────────────────────── S06 · Modern Minecraft ─────────────────────────
+- beat: B06.1
+  built: "no raking-moonlight shadow: no key position gave a visible shadow on the one-block-deep cliff"
+  t: [96.2, 3.7]
+  vo: "But a height map has a flaw. [It can't make an overhang.]"
+  intent: "Overhang cliff side-on, its shadow proves two tops."
+  set: "Field sinks; hand-built overhang cliff (sharp cubes) rises in the cut plane."
+  camera: "swing to side-on phi 66 -> 84, theta -30 -> -80, zoom 0.88 -> 1.2, ease_in_out_cubic."
+  motion: "[It can't make an overhang.] 98.0-99.9: lip grows out; one column outlined cream with two yellow beads at its two tops; red ✗."
+  light: "key lowered el 24 -> 14: hard shadow under the lip."
+  overlays: "none."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "shadow map resolution on 0.18 u cubes: use tight shadow frustum."
+  why: "Shadow under lip makes the overhang unmistakable."
+
+- beat: B06.2
+  built: "fd 55 (at 100 the camera sat inside the far-mountain ring); ground disc removed (it hid the slice below Y 63)"
+  t: [100.1, 5.4]
+  vo: "So Minecraft uses noise [in 3D]. Every block gets a number, [its density]."
+  intent: "Pull back 19x to the full-height slice."
+  set: "slice: 72x96 cells of 4x4 blocks, one block thick wall at true size; density colour field."
+  camera: "log pull-back zoom 1.2 -> 0.063, keep theta -80 so slice shows its thickness edge."
+  motion: "[in 3D] 101.8: slice fills with density shading; [its density] 104.3: one cell glows with '0.37'."
+  light: "exposure 1.1."
+  overlays: "Y axis ticks -64, 63, 320 pinned."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Cubes become sub-pixel at full pull-back; aliasing — MSAA."
+  why: "Scale reveal."
+
+- beat: B06.3
+  t: [105.8, 3.8]
+  vo: "Above zero, [stone]. Zero or below, [air], or water."
+  intent: "3D cutaway of real blocks."
+  set: "positive cells -> stone cubes; water fills."
+  camera: "orbit theta -80 -> -70."
+  motion: "[stone] stone pops; [air] clears; water fills."
+  light: "none."
+  overlays: "axis."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "mesh swaps."
+  why: "Real blocks."
+
+- beat: B06.4
+  t: [109.8, 4.6]
+  vo: "A tilt makes [low blocks solid] and [high blocks air], so there's a ground."
+  intent: "Ground emerges."
+  set: "slice with tilt; yellow ground tube."
+  camera: "hold."
+  motion: "[low blocks solid] fill; [high blocks air] clear; ground tube draws."
+  light: "L5 rides tube."
+  overlays: "axis."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "none."
+  why: "The yellow line returns."
+
+- beat: B06.5
+  t: [114.7, 4.8]
+  vo: "Then the 3D noise [bends that ground] into cliffs and [overhangs]."
+  intent: "HERO S06: overhangs carve in raking moonlight."
+  set: "slice tilt + noise; red underside marks."
+  camera: "push-in zoom 0.063 -> 0.11 on Y -10..190 + orbit theta -70 -> -60, ease_out_quart landing on 'overhangs'."
+  motion: "[bends that ground] noise adds; [overhangs] red marks flash."
+  light: "raking key throws overhang shadows."
+  overlays: "axis."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "shadow detail."
+  why: "Raking light."
+
+- beat: B06.6
+  built: "maps are 16x8 lit 3D tiles at about Y 350 with sky behind; tile camera zoom 1.1; names above tiles, splines/dials pinned 2D (fallback)"
+  t: [119.7, 4.6]
+  vo: "Since update 1.18, [three giant noise maps] steer the shape."
+  intent: "Three lit 3D height-field tiles hover over the dimmed slice."
+  set: >-
+    Three tiles, each a 24x12 sharp-cube micro height field (block 0.18, heights 0..4 blocks from
+    the map's own noise, world.fbm at map frequency), on thin plinths, grey stone material until
+    named; placed in world space stacked vertically in front of the slice (y = -2.5), rows at
+    screen y +2.2, +0.9, -0.4 at the B06.6 camera. Slice stays (lit down: key on slice via -0.8).
+  camera: "pull back zoom 0.11 -> 0.063 is wrong for small tiles, so instead: camera dollies forward off the slice to a frame where the tiles (true size, 4.3 u wide) fill STAGE: theta -60 -> -72, phi 80 -> 72, zoom 0.11 -> 0.9 with pin moving from slice ground to the middle tile -> (0,0.9), log zoom, ease_in_out_cubic 119.7-122.4. The slice drops back into a dark silhouette backdrop."
+  motion: "[three giant noise maps] 122.0-123.2: tiles slide in from the left 0.15 s apart, each landing with a small tilt-settle (rotate about y 12 -> 0 deg)."
+  light: "L7/L8 cool practicals (#8FB4FF, 0.35) above the tiles; key re-aimed to el 24."
+  overlays: "none."
+  transition_in: "continuous (dolly off the slice)."
+  transition_out: "continuous."
+  risks: "Deviation: shots.yaml puts maps as rows over the slice at 30 %; here the slice is a dark backdrop behind (camera moved forward) since tiles are true-size 3D objects. Tile tops must stay below TOP (screen y < 3.4)."
+  why: "Maps as tiny lit landscapes say 'these are noise terrains too'."
+
+- beat: B06.7
+  t: [124.5, 7.6]
+  vo: "[Continentalness]: how far inland. [Erosion]: how flat. [Peaks and valleys]: ridges or rivers."
+  intent: "Name maps."
+  set: "tiles tint: cont #3B7DD8 (low=deep blue water cubes -> high=pale), erosion #F0F0F0 (sand-pale ramp), pv #E2704D (rust ridges); tints are vertex colours on the cubes, still PBR lit."
+  camera: "slow crane down past each tile in turn: pin tile 1 -> tile 2 -> tile 3 at screen (0,0.9), each move 0.5 s ease_out_quart landing on the map name; overall theta -72 -> -66."
+  motion: "[Continentalness] 124.6: tile 1 tints left->right (wipe 0.5 s), its low cells fill with glassy water. [Erosion] 127.1: tile 2 tints; its relief flattens/roughens once (translation of columns) to show 'how flat'. [Peaks and valleys] 129.6: tile 3 tints; ridge cubes rise 1 block, river cells sink to water."
+  light: "a narrow L6 spot (cream 0.8) follows the named tile."
+  overlays: "pinned 2D name + hint to the right of each tile row (label 44), e.g. 'continentalness · coast → inland'; never in CAPTION band — tile 3 row at y -0.4 is the lowest."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Text at the right of each tile in a 8 u wide frame: tiles shift left (x -1.2) by camera pin, not by moving geometry."
+  why: "Each map behaves the way its name says."
+
+- beat: B06.8
+  t: [132.4, 5.4]
+  vo: "Smooth curves called splines turn them into [height], [steepness], and [jaggedness]."
+  intent: "Dials."
+  set: "Three 3D dials right of the tiles: brushed dark-metal discs (metallic 0.8, roughness 0.35, r 0.45 u, 0.08 thick) with an unlit glowing rim arc in the map's hue and a stubby pointer box; spline curves as glowing cream tubes from each tile to its dial; small unlit beads run along the splines."
+  camera: "orbit theta -66 -> -52 (dials' faces turn toward camera, rim speculars sweep), zoom 0.9 -> 0.85, smooth over the beat."
+  motion: "'splines' 133.0: three tubes draw tile->dial. [height] 134.9 / [steepness] 135.9 / [jaggedness] 137.0: beads run along spline 1/2/3 into its dial; dial pointer flicks and settles (ease_out_back); pinned label under each dial."
+  light: "L7/L8 practicals give the metal dials highlights; bloom on rim arcs."
+  overlays: "map names shrink to small headings; dial labels 'height', 'steepness', 'jaggedness' (small 44)."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Metal needs the env map: baked sky env (L3) gives the horizon glow in the discs."
+  why: "Physical dials make 'turn into' tangible."
+
+- beat: B06.9
+  built: "PEAK shot zoom 0.11, sy CORE+0.8 (caption band nearly clear); tiles slide out; key 2.4"
+  t: [138.0, 8.4]
+  vo: "Far inland, ... you get [jagged mountains], up to about [Y 256]."
+  intent: "Peak rises."
+  set: "Tiles and splines fold into the dials; dials rise into TOP as pinned-looking 3D objects (actually rendered then pinned as screen-attached group via pin_to_screen); slice brightens; ground peak rises; yellow Y 256 tick."
+  camera: "HERO crane: dolly back through the tile position onto the slice and crane UP its face following the rising peak: zoom 0.85 -> 0.14, phi 72 -> 80, pin slice (peak x, Y 160) -> (0,-0.6), ease_in_out_cubic 139.0-143.5, landing on 'jagged mountains'; then tilt up 0.6 s to land the tick on 'Y 256'."
+  motion: "'Far inland' 138.2 / 'erosion is low' 139.6 / 'ridges run high' 141.0: dial 1/2/3 turn high with a click. [jagged mountains] 142.6-144.0: slice ground rises into a sharp peak (cells fill upward, translation from below), snow cubes at top. [Y 256] 145.1-146.0: yellow tick + label pop on the axis at peak height."
+  light: "key swells 1.9 -> 2.4 as the peak rises; snow catches moon."
+  overlays: "TOP: 3 dials (small); axis label 'Y 256'."
+  transition_in: "continuous."
+  transition_out: "continuous."
+  risks: "Rendering dials in TOP as 3D: if pin_to_screen with lighting is awkward, swap to 2D dial icons at the fold (shots.yaml form)."
+  why: "Crane-up with the rising peak is the S06 climax."
+
+- beat: B06.10
+  built: "slice not dimmed; zoom eases to 0.105; key back to 2.1"
+  t: [146.6, 3.6]
+  vo: "And every one of those maps is [octaves of Perlin noise]."
+  intent: "Peel."
+  set: "Dials fade; continentalness tile returns in TOP (pinned); it peels into four glowing strips (oct1..4 tubes, same TOP positions/colours as S04), then folds back."
+  camera: "slow push zoom 0.14 -> 0.16 on the peak (breath before the sting)."
+  motion: "[octaves of Perlin noise] 147.8-149.4: tile splits into four layered tubes fanning out vertically (0.5 s), hold, fold back (0.4 s)."
+  light: "key 2.4 -> 2.1."
+  overlays: "TOP: tile -> strips -> tile."
+  transition_in: "continuous."
+  transition_out: "S07 dolly."
+  risks: "none."
+  why: "Callback that ties modern Minecraft back to the octave idea."
+
+# ───────────────────────── S07 · Sting ─────────────────────────
+- beat: B07.1
+  built: "slice sinks row by row; ground disc returns at 1.15 s (pops, while hidden); octave-1 regrow starts on 'Same' with an s^2/s^12 blend so it reaches GROW0 at S01's linear speed on the last frame"
+  t: [150.5, 3.7]
+  vo: "It looks random, but it isn't. [Same seed], [same mountain]."
+  intent: "Swing back into the hook world; flatten and regrow the identical peak; land exactly on frame 0."
+  set: "Slice rotates 90 deg about z into the cut plane and sinks while the hero field (full 32x32) rises around it; seed text; four dim pulse dots."
+  camera: "swing theta -60 -> -62, phi 80 -> 64, zoom 0.16 -> 0.8 (log), fd 30, pin -> field centre (0,0,1.2) -> (0,-0.4), ease_in_out_cubic 150.5-152.4, then LINEAR orbit theta -64 -> -62 matching S01's start velocity for the last 1.3 s."
+  motion: "'It looks random' 150.6: 'seed 1983' types in TOP. 'but it isn't' 151.6: terrain flattens to the plain (columns translate down). [Same seed] 152.6: seed brightens, columns start regrowing (linear octave-1 rise). [same mountain] 153.3-154.2: seed fades; regrow reaches grow 0.35 of octave 1 at the final frame."
+  light: "rig ramps to exact S01 values by 153.5; L5 off; key el 24."
+  overlays: "TOP seed (then gone); pulse dots dim (S01 frame 0)."
+  transition_in: "continuous from B06.10."
+  transition_out: "loop to B01.1 frame 0 (identical camera, geometry, light, overlays, star phases)."
+  risks: "Exact state match: drive from shared STATE in common.py and diff the last frame vs frame 0 in QA (loop check). Camera velocity must match S01 linear orbit or the loop hitches."
+  why: "The seed is the punchline; the loop makes it literal."

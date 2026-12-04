@@ -1,0 +1,635 @@
+# board/shots.yaml: THE shot plan (Stage 3; self-approved at Gate C in the autonomous run).
+# Build reads only this file; deviations go into each beat's `built:` + decisions.md.
+# Units: 1 scene unit = 1000 km (world.py). Scene frame: YOU at (0, 0, R=6.371), east +x,
+# north +y, up +z. Satellites S1..S4 from world.SATS (true GPS radius 26.56). Sun along
+# world.SUN_DIR (from the west, 8 deg below the user's horizon: evening).
+# Camera: views are named in scenes/common.py VIEWS as (eye_dir, target, zoom, fd, screen pin);
+# moves interpolate eye_dir by slerp, target linearly, zoom in log space, fd linearly
+# (common.CamMove). Screen pins in frame units (STAGE_CORE centre ~ (-0.45, -0.4)).
+# t = [start, duration] from build/readthrough.json (refreshed by board/refresh_t.py).
+
+global:
+  quality_bar: >-
+    Final-renderer look in every beat: the real textured Earth (NASA Blue Marble day map, PBR,
+    lit by a low evening Sun; NASA/NOAA city lights glowing on the night side), a dense
+    starfield with a faint Milky Way band, our own 3D GPS satellites, and the maths as light:
+    wavefront spheres with camera-facing glowing rims, glowing intersection rings and points.
+    Close-ups switch to a dusk "map table": dark ground with a 5 km grid, warm town lights, a
+    dusk sky dome with the afterglow toward the set Sun. True proportions: Earth, orbit radius
+    (4.2 R) and every range sphere are exact (world.py); only satellites are icon-sized
+    (body 1.1 u = 1100 km, stated in decisions.md). The camera moves; geometry never rescales.
+  environment:
+    space: "scenery.stars(): 7000 + 7000 Milky Way quads on r 2500, unlit, sizes 1.5-3.5 u (subpixel to 3 px), 20 % warm-tinted; never a bare background"
+    earth: "scenery.earth(): uv sphere 192x96, day texture (gain 1.05), roughness 0.62; night-lights shell r 1.0015 R, unlit RGBA (alpha = lights x night mask baked from SUN_DIR); atmosphere = 6 nested translucent shells to 1.045 R, #6FB4FF"
+    local: "scenery.dusk_sky() r 350 km dome + ground_local(r 120 km, grid 5 km, #0B1322 / lines #2C4A70) + city_lights_local() (2600 warm quads, 'your town' around the dot). Shown only below ~400 km camera altitude; the Earth's night-lights shell is hidden while the local set is up (it magnifies into blobs)."
+  lighting: >-
+    One SunLight along SUN_DIR (#FFE7C9, 3.2, shadows) + EnvironmentLight 0.12 (space: night side
+    stays dark so city lights read). Lights are created once (common.rig) and never added mid-scene.
+    Exposure 1.0 (agx), bloom 0.12 (tubes, rims, beacons, city lights, stars bloom; PBR Earth does not),
+    SSAO 0.4. Close-ups: same rig; sky dome and lights are unlit so the rig doesn't matter there.
+  materials:
+    earth: "PBR, metallic 0, roughness 0.62, reflectance 0.35 (soft sun glint on oceans)"
+    satellite: "body gold foil #F2B94B metallic 0.3 r 0.42; wings #3A64B8 metallic 0.1 r 0.3; antenna cluster #E8E4DA; beacon halo in the satellite's colour (3 nested unlit spheres r 1.8 u, alpha 0.17/0.30/0.5)"
+    spheres: "range/wavefront spheres: unlit fill <= 0.035 (two faces ~0.07) + silhouette-ring tube (radius 0.11 u wide shots), colour = satellite colour; the rim is recomputed from the camera every frame (common.Rim)"
+    lines: "scenery.tube(): unlit vertex colour, taper 0.3 at open ends; ground traces radius 0.14 km; gap segment red #FF5A4F radius 0.1 km"
+    points: "unlit spheres: you #4DA3FF, fixes #FFF3DC, far point #FFF3DC dimming to 0.25"
+  motifs:
+    - "Colour = meaning: S1 cyan, S2 violet, S3 mint = 'where'; S4 GOLD = the fourth satellite = TIME (clocks, timestamps, t, 'WHEN?'). Red = clock error only. Blue = you."
+    - "The wavefront IS the sphere: every range sphere is born as a signal expanding from its satellite at (slowed) light speed and frozen when it touches you."
+    - "Two clocks in TOP: the gold atomic dial (steady second hand) and the phone's cheap dial (wobbling). They lock together in B06.5."
+    - "The blue dot: frame 0, B04.3 landing, B06.3 final drop, last frame."
+  transitions:
+    grammar: >-
+      No cuts. One persistent world (common.World) in every scene file; each scene starts from the
+      previous scene's saved camera + object state. Scale changes are camera dollies with log zoom;
+      the global -> local switch happens inside a dive (B04.3 and B05.1) at ~400 km camera
+      altitude where the Earth fills the frame: the local ground fades in over the textured Earth
+      (same place, same up), city-light shell fades out; the reverse on the way out (B06.5).
+    loop: "S08 ends on the S01 frame-0 view (VIEWS['hook']), same satellites, same three wavefronts just launched; music/SFX silence at the seam."
+  camera_language:
+    - "wide orbit views: fd 200 (near-orthographic), zoom from common.fit() of the beat's key points into STAGE (x -3.6..3.0, y -1.6..6.2)"
+    - "hook / dives: fd 22-40 for perspective drama"
+    - "close-ups: fd 0.2 (200 km), zoom ~330 (local 30 km box)"
+    - "easing: smooth for reframes, ease_in_out_cubic for dives, ease_out_quart for landings on a word"
+    - "slow drift: theta +0.5 deg/s on wide holds (never during a precise reveal)"
+  render_cost: >-
+    Earth 192x96 + lights shell + 6 atmosphere shells, stars 56k triangles (static). Rims rebuild
+    per frame (180 x 8 verts each, <= 4). Shells are static per radius; growing wavefronts rebuild
+    a 64x32 sphere per frame (cheap). Final 1080x1920@60 estimated ~5-6 min total.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.0, 0.0]
+    vo: "Three satellites should be enough to find you anywhere on Earth. Your phone uses four."
+    intent: "Instant beauty + a concrete claim that sets up the mystery (why four?)."
+    composition: {TOP: "nothing yet", STAGE: "Earth's evening limb with city lights, blue dot, satellites above", CAPTION: "kit"}
+    set: "World: stars, Earth (night side with lights + thin sunlit crescent), S1-S3 with beacons, S4 hidden (beacon 0), you dot pulsing"
+    camera: >-
+      VIEWS['hook'] (night side: eye_dir unit(0.45, 0.65, 0.62) from the user, fd 40, target user +
+      (0,0,6), screen (-0.45, -1.4), zoom fitted so S1-S3 + the dot fill STAGE) dolly-in 6 % over the beat,
+      ease linear (frame 0 already moving)
+    motion:
+      - "[Three satellites] t=0: three wavefronts (S1-S3 colours) already expanding from their satellites (frame 0 mid-flight), they touch the dot one after another over 1.8 s; each touch = a small ring pulse on the dot"
+      - "[Your phone uses four.] 'four': S4 beacon flares in (gold, 0 -> 1 in 0.25 s, overshoot), its satellite model scales in from 0 (it is an icon; allowed)"
+    light: none
+    media: "Earth textures (NASA), assets/LICENSES.md"
+    overlays: none
+    enter: [earth, stars, sats S1-S3, wavefronts, you]
+    exit: []
+    transition_in: "frame 0 (loop target)"
+    transition_out: "continuous"
+    sfx: "three soft pings on the touches (rising), a deeper gold chime on 'four'"
+    hero_moment: true
+    risks: "beacons over the night limb must not hide the dot"
+    why: "the hook must show the answer's cast (4 satellites, you) in the first second"
+    built: ""
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [0.0, 0.0]
+    vo: "And the fourth one isn't there for where you are. It's there for when."
+    intent: "The question: what does 'when' have to do with position?"
+    composition: {TOP: "'WHERE?' then 'WHEN?' (title size, gold for WHEN)", STAGE: "dot + gold satellite", CAPTION: kit}
+    set: "as B01.1 end"
+    camera: "continue the hook dolly; on 'when' a 3 % push-in snap (ease_out_quart 0.4 s)"
+    motion:
+      - "[where] 'WHERE?' writes in TOP (highlight colour), dot pulses"
+      - "[when] after the 0.45 s pause: 'WHERE?' slides left and fades, 'WHEN?' drops in (gold) with a tiny clock-hand tick icon; S4's gold wavefront hits the dot"
+    light: none
+    media: none
+    overlays: "TOP title text"
+    enter: [title]
+    exit: []
+    transition_in: continuous
+    transition_out: "title fades as S02 starts"
+    sfx: "music cuts for the 0.45 s pause; gold impact on 'when'"
+    hero_moment: false
+    risks: "title must sit inside TOP (y 3.6..6.6)"
+    why: "the pause before 'when' is the hook's payoff; silence carries it"
+    built: ""
+
+  - beat: B02.1
+    scene: s02_clocks
+    t: [0.0, 0.0]
+    vo: "Up there, about thirty GPS satellites circle the Earth, twenty thousand kilometres up."
+    intent: "Scale and the real constellation."
+    composition: {TOP: "'20,200 km' label at the bar", STAGE: "Earth at true size + 6 orbital rings at 4.17 R", CAPTION: kit}
+    set: "27 more satellites (small, unlit dots + tiny models) on 6 planes, 55 deg inclination, RAAN 0/60/../300, 4-5 per plane; S1-S4 among them (S4 gold)"
+    camera: "pull back from the hook to VIEWS['constellation'] (eye_dir unit(-0.3, -1, 0.45), fd 200, zoom fits radius 30 in STAGE width) and orbit toward the day side, ease_in_out_cubic over the whole beat"
+    motion:
+      - "[twenty thousand kilometres up] an altitude bar (white tube) grows from the dot's surface to S1, label '20,200 km' pinned beside it"
+      - "cue 'circle': all satellites glide along their rings (angular speed 4 deg/s, visual only)"
+    light: none
+    media: none
+    overlays: "altitude label"
+    enter: [orbit rings, other satellites, altitude bar]
+    exit: [title]
+    transition_in: "the hook's dolly reverses into the pull-back"
+    transition_out: continuous
+    sfx: "low whoosh on the pull-back"
+    hero_moment: true
+    risks: "rings must not all overlap the Earth: choose the eye so planes open up"
+    why: "true scale shows how far 20,000 km really is"
+    built: ""
+
+  - beat: B02.2
+    scene: s02_clocks
+    t: [0.0, 0.0]
+    vo: "Each one carries atomic clocks, and broadcasts two things, over and over: what time it is, and where it is."
+    intent: "Each satellite = a clock that shouts time + position."
+    composition: {TOP: "gold atomic clock dial + timestamp readout", STAGE: "S1 model large, Earth below", CAPTION: kit}
+    set: "others dim to 0.35; S1 hero"
+    camera: "push in to VIEWS['sat1'] (S1 framed at STAGE_CORE, zoom so its wings span 60 % width, fd 30), ease_in_out_cubic"
+    motion:
+      - "[atomic clocks] the gold atomic dial blooms in TOP (pinned 2D: ring, ticks, steady second hand)"
+      - "[what time it is] a wavefront ring leaves S1; a timestamp '14:07:32.000 000 000' rides it (pinned label tracking the ring's screen edge)"
+      - "[where it is] the orbit arc of S1 lights (tube) and an 'I'm here' position tag (small crosshair) appears on S1"
+    light: none
+    media: none
+    overlays: "dial, timestamp, position tag"
+    enter: [atomic dial, timestamp, orbit arc]
+    exit: [altitude bar, other satellites dim]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "steady clock ticks under the line; soft ping per wavefront"
+    hero_moment: false
+    risks: "timestamp legible (>= 48 px)"
+    why: "time and position are the only two ingredients"
+    built: ""
+
+  - beat: B02.3
+    scene: s02_clocks
+    t: [0.0, 0.0]
+    vo: "Your phone never talks back. It only listens."
+    intent: "One-way: the phone only receives."
+    composition: {TOP: "dial stays", STAGE: "wavefronts washing over the Earth and the dot", CAPTION: kit}
+    set: "as before"
+    camera: "pull back to VIEWS['listen'] (dot + S1 in frame), smooth"
+    motion:
+      - "[It only listens.] wavefronts from S1-S4 wash over the dot in sequence; the dot glows on each; nothing goes up (no beam)"
+    light: none
+    media: none
+    overlays: none
+    enter: []
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "near-silence under 'It only listens' (music low-pass)"
+    hero_moment: false
+    risks: none
+    why: "sets up that the phone has to work everything out itself"
+    built: ""
+
+  - beat: B03.1
+    scene: s03_sphere
+    t: [0.0, 0.0]
+    vo: "The signal moves at the speed of light, but twenty thousand kilometres still takes about 70 milliseconds."
+    intent: "Light speed is fast but finite; the delay is measurable."
+    composition: {TOP: "stopwatch 'ms' readout counting 0 -> 68.3", STAGE: "S1 and the dot, a single wavefront travelling", CAPTION: kit}
+    set: "only S1 bright; others dim"
+    camera: "VIEWS['range1'] (S1 top of STAGE, dot bottom), fd 200"
+    motion:
+      - "[the speed of light] a single bright wavefront leaves S1 (radius 0 -> range, eased linear in time)"
+      - "[about 70 milliseconds] the stopwatch reaches 68.3 ms exactly as the wavefront touches the dot (wavefront radius drives the readout: ms = r / 299.79)"
+    light: none
+    media: none
+    overlays: stopwatch
+    enter: [stopwatch, wavefront]
+    exit: [atomic dial moves aside small]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "rising tone while it travels, click on touch"
+    hero_moment: false
+    risks: "readout sync with the wavefront"
+    why: "the number becomes a picture"
+    built: ""
+
+  - beat: B03.2
+    scene: s03_sphere
+    t: [0.0, 0.0]
+    vo: "Your phone compares when the signal left with when it arrived. That delay, times the speed of light, is your distance."
+    intent: "The how: delay x c = distance."
+    composition: {TOP: "two stacked timestamps (sent gold / arrived blue), minus, '= 68.3 ms', '× speed of light', '= 20,483 km'", STAGE: "line S1 -> dot", CAPTION: kit}
+    set: "wavefront frozen at the dot"
+    camera: "hold, slow drift"
+    motion:
+      - "[when the signal left] gold 'sent 14:07:32.000 000 000'"
+      - "[when it arrived] blue 'arrived 14:07:32.068 300 000'"
+      - "[your distance] a glowing line S1 -> dot with a distance bracket; TOP resolves to '= 20,483 km'"
+    light: none
+    media: none
+    overlays: "TOP maths stack"
+    enter: [timestamps, distance line]
+    exit: [stopwatch]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "two ticks, an impact on 'your distance'"
+    hero_moment: false
+    risks: "TOP stack <= 3 lines"
+    why: "explicit 'how' moment"
+    built: ""
+
+  - beat: B03.3
+    scene: s03_sphere
+    t: [0.0, 0.0]
+    vo: "But a distance doesn't tell you which way. You could be anywhere on this sphere."
+    intent: "One measurement = a whole sphere of possibilities."
+    composition: {TOP: clear, STAGE: "S1's sphere at true size, bigger than Earth", CAPTION: kit}
+    set: "line rotates about S1 (sweeps) leaving a shell"
+    camera: "pull back to VIEWS['sphere1'] (fit S1 sphere + Earth), smooth, lands on 'sphere'"
+    motion:
+      - "[anywhere on this sphere] the line sweeps around S1 tracing the cyan shell; shell + rim fade in; ghost dots (faint blue) pop at 5 random places on it"
+    light: none
+    media: none
+    overlays: none
+    enter: [sphere 1]
+    exit: [maths stack, line]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "airy swell"
+    hero_moment: true
+    risks: "rim readable over Earth"
+    why: "the sphere is the central object of the video"
+    built: ""
+
+  - beat: B04.1
+    scene: s04_meet
+    t: [0.0, 0.0]
+    vo: "Add a second satellite. Two spheres meet in a circle."
+    intent: "Two measurements = a circle."
+    composition: {TOP: clear, STAGE: "spheres 1-2, the ring", CAPTION: kit}
+    set: "S2 brightens"
+    camera: "VIEWS['meet'] (eye from the S1->S2 circle normal, tilted; fit S1-S3, far point, Earth)"
+    motion:
+      - "[second satellite] S2's wavefront grows to its range and freezes (violet)"
+      - "[a circle] the cream ring draws around (Create-like partial tube, 1.2 s)"
+    light: none
+    media: none
+    overlays: none
+    enter: [sphere 2, ring]
+    exit: [ghost dots]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "ping; shimmering draw"
+    hero_moment: false
+    risks: "ring vs violet rim overlap: ring is brighter and thicker"
+    why: "step-by-step inevitability"
+    built: ""
+
+  - beat: B04.2
+    scene: s04_meet
+    t: [0.0, 0.0]
+    vo: "A third sphere cuts that circle at just two points."
+    intent: "Three = two points."
+    composition: {TOP: clear, STAGE: "the hero image (board/hero_s04.png)", CAPTION: kit}
+    set: as before
+    camera: "hold VIEWS['meet'], slight drift"
+    motion:
+      - "[third sphere] S3's mint wavefront grows and freezes"
+      - "[two points] two cream points flare (you on Earth, the far point ~11,700 km up)"
+    light: none
+    media: none
+    overlays: none
+    enter: [sphere 3, two points]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "two bright pings"
+    hero_moment: true
+    risks: none
+    why: "the classic picture, shown truthfully at scale"
+    built: ""
+
+  - beat: B04.3
+    scene: s04_meet
+    t: [0.0, 0.0]
+    vo: "One is out in space. The other one is you."
+    intent: "False payoff: you are found."
+    composition: {TOP: clear, STAGE: "dive to the dot", CAPTION: kit}
+    set: as before
+    camera: "far point dims; then dive (ease_in_out_cubic) to VIEWS['ground'] (local map table, dusk horizon at top) landing on 'you'"
+    motion:
+      - "[The other one is you.] blue dot lands on the surface point with a ring ripple on the local ground"
+    light: none
+    media: none
+    overlays: none
+    enter: [local set]
+    exit: [far point, night-lights shell]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "whoosh down, soft landing thud"
+    hero_moment: false
+    risks: "global->local crossfade at ~400 km altitude"
+    why: "first payoff before the twist"
+    built: ""
+
+  - beat: B04.4
+    scene: s04_meet
+    t: [0.0, 0.0]
+    vo: "Three satellites, done. Except for one tiny problem."
+    intent: "Twist: build-up into the catch."
+    composition: {TOP: clear, STAGE: "local: three ground traces meeting at the dot", CAPTION: kit}
+    set: "three ground traces (cyan/violet/mint) crossing exactly at the dot"
+    camera: "hold; micro push-in"
+    motion:
+      - "[Except for one tiny problem.] the traces shiver (0.1 u lateral jitter 3 cycles) and the dot flickers"
+    light: none
+    media: none
+    overlays: none
+    enter: [ground traces]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "DEAD SILENCE for 0.6 s before 'Except'; then a low reversed swell"
+    hero_moment: false
+    risks: none
+    why: "pause before reveal (narration bar)"
+    built: ""
+
+  - beat: B05.1
+    scene: s05_clock
+    t: [0.0, 0.0]
+    vo: "All of this runs on timing. The satellites have atomic clocks. Your phone doesn't."
+    intent: "Contrast: atomic vs cheap clock."
+    composition: {TOP: "two dials side by side: gold atomic (left), phone (right, blue rim)", STAGE: "local map", CAPTION: kit}
+    set: as before
+    camera: "hold, slow drift"
+    motion:
+      - "[atomic clocks] gold dial returns in TOP left"
+      - "[Your phone doesn't.] phone dial pops in right; its hand wobbles and drifts"
+    light: none
+    media: none
+    overlays: "two dials"
+    enter: [phone dial]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "steady tick (gold) vs uneven tick (phone)"
+    hero_moment: false
+    risks: none
+    why: "why the clock matters"
+    built: ""
+
+  - beat: B05.2
+    scene: s05_clock
+    t: [0.0, 0.0]
+    vo: "Light covers three hundred metres in a millionth of a second. So if your clock is off by just that much, every sphere is the wrong size."
+    intent: "1 µs = 300 m; a clock error inflates every sphere equally."
+    composition: {TOP: "'1 µs = 300 m'", STAGE: "local map", CAPTION: kit}
+    set: as before
+    camera: "hold"
+    motion:
+      - "[three hundred metres] a 300 m bracket on the ground by the dot, label '1 µs = 300 m' in TOP"
+      - "[every sphere is the wrong size] phone dial jumps; all three traces slide outward together (bias 0 -> 10 µs, i.e. 3 km of range, by world.pseudoranges)"
+    light: none
+    media: none
+    overlays: "TOP equation"
+    enter: [bracket]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "stretched whoosh"
+    hero_moment: false
+    risks: "scale: 300 m bracket is 1/100 of the view: zoom the camera in for that phrase, then back out"
+    why: "make the microsecond physical"
+    built: ""
+
+  - beat: B05.3
+    scene: s05_clock
+    t: [0.0, 0.0]
+    vo: "Three wrong spheres still meet somewhere. Just not where you are. And with only three, your phone can't even tell."
+    intent: "The why: three spheres always meet, so the error is invisible."
+    composition: {TOP: clear, STAGE: "false fix ~10 km from the true dot", CAPTION: kit}
+    set: "biased traces meet at world.false_fix()"
+    camera: "reframe to fit dot + false fix (VIEWS['gap'])"
+    motion:
+      - "[Just not where you are.] white false-fix point flares; the blue dot becomes a hollow ghost ring"
+      - "[can't even tell] a confident green check pops on the false point"
+    light: none
+    media: none
+    overlays: "check mark pinned at the projected point"
+    enter: [false fix, check]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "fake 'success' ding (slightly detuned)"
+    hero_moment: false
+    risks: none
+    why: "explicit 'why' moment: undetectable error"
+    built: ""
+
+  - beat: B06.1
+    scene: s06_fourth
+    t: [0.0, 0.0]
+    vo: "That's what the fourth satellite is for."
+    intent: "Payoff of the hook begins."
+    composition: {TOP: clear, STAGE: "local: gold trace sweeps in", CAPTION: kit}
+    set: as before
+    camera: "hold VIEWS['gap'], slight push"
+    motion:
+      - "[the fourth satellite] gold trace sweeps in from the edge (its biased sphere, rho4 + bias) with a gold beam hint from the sky"
+    light: none
+    media: none
+    overlays: none
+    enter: [gold trace]
+    exit: [check]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "gold chime (same as B01.1 'four')"
+    hero_moment: false
+    risks: none
+    why: "callback to the hook"
+    built: ""
+
+  - beat: B06.2
+    scene: s06_fourth
+    t: [0.0, 0.0]
+    vo: "Now the four spheres don't quite meet. That little gap is your clock error, made visible."
+    intent: "Error made visible."
+    composition: {TOP: "phone dial", STAGE: "board/hero_s06.png", CAPTION: kit}
+    set: as before
+    camera: "hold"
+    motion:
+      - "[don't quite meet] the red gap segment draws from the false fix to the gold line"
+      - "[made visible] gap pulses twice; green check flips into a red '?'"
+    light: none
+    media: none
+    overlays: "?"
+    enter: [gap]
+    exit: [check]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "low dissonant pad"
+    hero_moment: true
+    risks: none
+    why: "the aha setup"
+    built: ""
+
+  - beat: B06.3
+    scene: s06_fourth
+    t: [0.0, 0.0]
+    vo: "So your phone nudges its clock, and every sphere shrinks together, until all four meet in one point."
+    intent: "The aha: one knob fixes everything."
+    composition: {TOP: "phone dial turning back", STAGE: "four traces converging on the dot", CAPTION: kit}
+    set: as before
+    camera: "slow push-in toward the true dot, landing on 'one point'"
+    motion:
+      - "[nudges its clock] phone dial hand turns back 10 µs (tick marks)"
+      - "[shrinks together] bias tracker 10 -> 0 µs (ease_in_out_cubic, 2.2 s): all four traces slide inward together; the false fix follows the three-way crossing; the gap shrinks"
+      - "[in one point] all four lock at the dot: white flare, blue dot drops in solid, ring ripple"
+    light: none
+    media: none
+    overlays: none
+    enter: []
+    exit: [gap, false fix, '?']
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "everything silent during 'until all four meet'; impact + music return on 'one point'"
+    hero_moment: true
+    risks: "trace motion must be the exact geometry (world.pseudoranges(bias))"
+    why: "the payoff of the whole video"
+    built: ""
+
+  - beat: B06.4
+    scene: s06_fourth
+    t: [0.0, 0.0]
+    vo: "Four unknowns: three for where you are, one for the time. Four satellites."
+    intent: "The counting argument."
+    composition: {TOP: "'x  y  z' (highlight) + 't' (gold) and four satellite chips (cyan, violet, mint, gold)", STAGE: "dot with three axes", CAPTION: kit}
+    set: as before
+    camera: "hold"
+    motion:
+      - "[three for where you are] three axis arrows flick out of the dot (east, north, up); 'x y z' writes"
+      - "[one for the time] 't' writes in gold; the phone dial pulses"
+    light: none
+    media: none
+    overlays: "TOP equation"
+    enter: [axes, xyzt]
+    exit: []
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "three ticks + gold tick"
+    hero_moment: false
+    risks: none
+    why: "explicit why-four moment"
+    built: ""
+
+  - beat: B06.5
+    scene: s06_fourth
+    t: [0.0, 0.0]
+    vo: "And the bonus? Your cheap clock now keeps atomic time, borrowed from space. Cell networks, power grids and banks run on exactly this."
+    intent: "Second payoff: GPS is a time service."
+    composition: {TOP: "two dials lock", STAGE: "pull out to orbit; night side lights", CAPTION: kit}
+    set: "local set fades out on the way up; night-lights shell back"
+    camera: "rise out of the local view to VIEWS['bonus'] (night side, city lights, fd 40)"
+    motion:
+      - "[atomic time] the phone dial's hand snaps into step with the gold dial; both glow"
+      - "[run on exactly this] thin gold threads link bright city clusters on the night side to satellites"
+    light: none
+    media: none
+    overlays: dials
+    enter: [threads]
+    exit: [traces, axes, xyzt, local set]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "warm chord"
+    hero_moment: false
+    risks: "local -> global crossfade"
+    why: "real-world stakes"
+    built: ""
+
+  - beat: B07.1
+    scene: s07_einstein
+    t: [0.0, 0.0]
+    vo: "One last twist. Up there, weaker gravity makes the satellite clocks run fast, and their speed makes them run slow."
+    intent: "Relativity, concretely."
+    composition: {TOP: "'+45 µs / day' (gravity) then '−7 µs / day' (speed)", STAGE: "S1 + Earth", CAPTION: kit}
+    set: as before
+    camera: "VIEWS['relativity'] (S1 close with Earth below), smooth"
+    motion:
+      - "[weaker gravity] Earth's gravity drawn as 3 faint concentric shells thinning outward; S1's dial speeds up; '+45 µs/day' up-arrow"
+      - "[their speed] S1 velocity arrow; '−7 µs/day' down-arrow"
+    light: none
+    media: none
+    overlays: "TOP numbers"
+    enter: [gravity shells, arrows]
+    exit: [threads]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "two tones up/down"
+    hero_moment: false
+    risks: none
+    why: "how/why for the coda"
+    built: ""
+
+  - beat: B07.2
+    scene: s07_einstein
+    t: [0.0, 0.0]
+    vo: "Together, about thirty-eight millionths of a second a day. Left alone, that's over ten kilometres of error, piling up every single day."
+    intent: "Stakes."
+    composition: {TOP: "'+38 µs / day' and a counter '0 -> 11 km'", STAGE: "S1's range sphere creeping", CAPTION: kit}
+    set: as before
+    camera: "slow pull back"
+    motion:
+      - "[thirty-eight millionths of a second] arrows merge into '+38 µs / day'"
+      - "[over ten kilometres of error] a red day counter: day 1, 2, 3; S1's sphere rim steps outward 11.5 km per day (world true geometry, shown in a small inset? no: a red error band on the ground trace in the local mini-map pinned bottom-left of STAGE)"
+    light: none
+    media: none
+    overlays: "TOP numbers"
+    enter: [counter]
+    exit: [gravity shells, arrows]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "ticking accelerates"
+    hero_moment: false
+    risks: "keep it truthful: 'error piling up', not 'your dot moves'"
+    why: "C6 wording"
+    built: ""
+
+  - beat: B07.3
+    scene: s07_einstein
+    t: [0.0, 0.0]
+    vo: "So before launch, engineers set those clocks slightly slow. Einstein, in your pocket."
+    intent: "Resolution + wink."
+    composition: {TOP: "'10.23 MHz' -> '10.22999999543 MHz', then Einstein photo card", STAGE: "pull back toward the hook view", CAPTION: kit}
+    set: as before
+    camera: "pull back and swing toward VIEWS['hook']"
+    motion:
+      - "[slightly slow] the frequency readout ticks down digit by digit (gold)"
+      - "[Einstein, in your pocket.] Einstein photo card (public domain) slides into TOP; the blue dot pulses"
+    light: none
+    media: "Albert Einstein portrait, public domain (Wikimedia Commons); credit in assets/LICENSES.md"
+    overlays: "readout, photo card"
+    enter: [photo card]
+    exit: [counter]
+    transition_in: continuous
+    transition_out: continuous
+    sfx: "warm resolve"
+    hero_moment: true
+    risks: "photo card must not cover the dot"
+    why: "user preference: a photo when a person is named"
+    built: ""
+
+  - beat: B08.1
+    scene: s08_sting
+    t: [0.0, 0.0]
+    vo: "Three satellites for where. One for when."
+    intent: "Summary that loops to frame 0."
+    composition: {TOP: "'WHERE' (three colours) / 'WHEN' (gold)", STAGE: "hook view", CAPTION: kit}
+    set: "S1-S4, dot; photo card gone"
+    camera: "settle on VIEWS['hook'] exactly (frame 0 state)"
+    motion:
+      - "[One for when.] gold wavefront hits the dot; TOP text fades; last frame = frame 0 (three wavefronts launched at their frame-0 radii)"
+    light: none
+    media: none
+    overlays: "TOP text then nothing"
+    enter: []
+    exit: [TOP text, S4 beacon dims to 0 for the loop]
+    transition_in: continuous
+    transition_out: "loop to frame 0"
+    sfx: "silence at the seam"
+    hero_moment: false
+    risks: "loop state must match S01 frame 0"
+    why: "loop"
+    built: ""

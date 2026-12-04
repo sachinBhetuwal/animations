@@ -1,0 +1,27 @@
+# medical-test shot plan. Times follow board/beat_timings.json (approved voice, 86.5 s).
+global:
+  look: night desk (look.py). Designed 2D on a lit walnut desk; no mascots, no faces.
+  grid: 1,000 pictograms, 40 x 25, one per person; positions never change once placed
+  lettering: phone screen and paper lab slips only
+  colour: blue healthy, red + white ring truly has it, amber positive, dim cleared
+  camera: flat top-down on the desk; slow push-ins only, two pull-backs (B03.2, B05.2)
+  motion_rule: something changes every 1-1.5 s, on the bracketed word
+  sound: soft beat from frame 0; a tick per lit person; a hush before "about 9%"
+  honesty: the sick dot is never marked "you"; "you" is only ever one of the positives
+beats:
+  B01.1: {t: [0.0, 3.8], see: "phone slides onto the desk already buzzing at frame 0; screen wakes on the result", moves: ["0.0 phone slides in, buzzing", "1.6 grey 'processing' bar fills", "'positive' POSITIVE stamps in amber, phone jolts"], hero: true}
+  B01.2: {t: [3.8, 9.2], see: "the facts type onto the same screen", moves: ["'1 in 1,000' line types on", "'99%' lands large with a thud", "'right?' screen tilts toward 99%, amber glow grows"]}
+  B01.3: {t: [9.2, 14.6], see: "three paper slips are dealt under the phone", moves: ["'99%' slip 1 lands", "'half' slip 2", "'under 10%' slip 3", "hold 0.8 s, a soft ring pulses across all three, none chosen"], hero: true}
+  B02.1: {t: [14.6, 18.5], see: "slips sweep off; the phone shrinks into one pictogram, which multiplies", moves: ["phone collapses to a dot", "'1,000 people' grid pours in row by row; counter slip counts to 1,000", "'all feeling fine' a calm blue wave crosses the grid"]}
+  B02.2: {t: [18.5, 21.7], see: "one person turns red", moves: ["'1,000' slip taps", "'one' that person turns red, grows, ring draws; slip prints 'about 1 has it'"], hero: true}
+  B02.3: {t: [21.7, 28.0], see: "a scanner bar and a sample row of 100", moves: ["'everybody' scan bar drops over the whole grid", "'99 people in 100' a row of 100 on a slip ticks off 99", "'1 in 100' the last one gets a cross, held in amber"]}
+  B03.1: {t: [28.0, 31.1], see: "the sick person flashes positive", moves: ["push in on the red person", "'lights up' amber pulse bursts from under the ring", "push back out"]}
+  B03.2: {t: [31.1, 37.4], see: "everyone else", moves: ["'everyone else' red person dims, the 999 brighten", "slip rewrites to '999 healthy'", "'1 in 100' the cross from the sample slip flies to the grid and hovers"]}
+  B03.3: {t: [37.4, 40.7], see: "ten false alarms light one at a time", moves: ["ten amber pops, one per 0.25 s with a tick; slip counts 1..10"], hero: true}
+  B04.1: {t: [40.7, 47.1], see: "the positives walk out of the crowd into a line-up", moves: ["'everyone who tested positive' 11 lift out and glide to two rows; the rest fall away", "'11' slip prints 11", "'one' ring snaps on the red one, others stay equal"]}
+  B04.2: {t: [47.1, 51.5], see: "99% is crossed out, the answer prints", moves: ["the 99% slip returns", "'isn't' red stroke through it", "hush", "'9%' stamps large, camera pushes in 6%"], hero: true}
+  B04.3: {t: [51.5, 58.1], see: "a survey sheet of 61 small figures", moves: ["survey slip slides over the line-up edge", "61 figures appear; 'doctors and medical students'", "'got it wrong' 47 get a cross one wave at a time, 14 a tick"], note: "labelled 'similar question, 2014 survey'"}
+  B05.1: {t: [58.1, 63.8], see: "before and after", moves: ["'useless?' slip shakes", "'1 in 1,000' tiny grid with one red returns at left", "'1 in 11' it swells into the line-up of 11"]}
+  B05.2: {t: [63.8, 74.3], see: "ten line-ups tested again", moves: ["'more testing' second scan slip slides in", "pull back: the line-up copies into ten rows", "'own mistakes' second scanner (different colour edge) sweeps down", "healthy dim row by row; one stays amber", "'90%' slip stamps '10 of 11, about 90%'"], hero: true}
+  B05.3: {t: [74.3, 81.7], see: "a second, smaller group: people with symptoms", moves: ["rows slide up; a group of 100 with a thermometer slip enters", "'symptoms or risk factors' several turn red", "'more than 9%' its positives light, mostly red; arrow slip 'higher than 9%'"]}
+  B05.4: {t: [81.7, 86.5], see: "back to the phone", moves: ["groups fold back into the phone", "'how rare' a new slip slides beside it: 'How rare is this, in people like me?'", "last 0.5 s the slip leaves: frame matches frame 0 for the loop"]}

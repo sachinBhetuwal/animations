@@ -1,0 +1,121 @@
+# Every claim the video may speak or show. verified = a source opened this session (2026-11-29).
+
+- id: F1
+  claim: >-
+    In a real test with 72 passengers and their carry-ons in a mock Boeing 757 cabin
+    (12 rows of 6, one aisle), boarding in back-to-front blocks of rows took 6:54, strict
+    row-by-row back-to-front 6:11, random order with assigned seats 4:44,
+    window-middle-aisle 4:13, and the Steffen method 3:36.
+  sources: [steffen2012, physicsworld]
+  check: F1
+  verified: true
+  note: >-
+    Blocks (what airline zones look like) were the slowest. "Random" still had assigned seats:
+    never call it a free-for-all. One small mock cabin, filmed for TV ("This vs That").
+
+- id: F2
+  claim: >-
+    Random order beat back-to-front blocks by over two minutes (130 s) in that test, and
+    the Steffen method was almost twice as fast as blocks.
+  sources: [steffen2012]
+  check: F2
+  verified: true
+
+- id: F3
+  claim: >-
+    Steffen's 2008 computer simulation found strict back-to-front "very likely the second worst
+    method" (only front-to-back was worse), slower than random boarding.
+  sources: [steffen2008, sciam]
+  check: F3
+  verified: true
+  wording: "Say 'a physicist simulated it' or 'an astrophysicist at Fermilab', no date needed"
+
+- id: F4
+  claim: >-
+    Back-to-front is slow because everyone in a zone heads for the same few rows: only the
+    lead passenger or two can stow a bag while the rest wait behind them. Random order spreads
+    people along the aisle, so several stow bags at once.
+  sources: [steffen2008, steffen2012, sciam]
+  verified: true
+  wording: "When everyone heads for the same few rows, one or two stow a bag and the rest wait."
+
+- id: F5
+  claim: >-
+    The big delay is a person stopped in the aisle with a bag (about 5 s per blockage in the
+    72-person test); everyone behind them waits.
+  sources: [steffen2012, steffen2008]
+  check: F5
+  verified: true
+  note: >-
+    Do NOT say walking time is negligible: the 2012 paper calls walking the cabin length a
+    major factor. Say "a few seconds", not a measured stow time.
+
+- id: F6
+  claim: >-
+    The fastest order seats people two rows apart, windows first (then middles, then aisles),
+    one side at a time, so many passengers stow bags at the same moment.
+  sources: [steffen2008, steffen2012]
+  verified: true
+  note: >-
+    "Two rows apart" / "every second row" (12A, 10A, 8A...). The name "Steffen method" comes
+    from the 2012 paper. Ideal order assumes people follow it; real passengers often don't (sciam).
+
+- id: F7
+  claim: >-
+    In the 2008 simulation the optimal order was nearly five times faster than the worst
+    method (front-to-back) and more than twice as fast as random.
+  sources: [steffen2008]
+  check: F7
+  verified: true
+
+- id: F8
+  claim: >-
+    On MythBusters (2014), back-to-front was the slowest of six methods (24:29); random with
+    assigned seats took 17:15; no assigned seats was fastest (14:07) but passengers liked it least.
+  sources: [mythresults, aol2014]
+  check: F8
+  verified: true
+  note: >-
+    173 seats, not 173 volunteers. Business class boarded first in every run. Optional line.
+
+- id: F9
+  claim: >-
+    Mathematicians who modelled boarding with space-time geometry showed no back-to-front
+    policy can be more than 20% better than random, and it can be worse.
+  sources: [bachmat2006, bachmat-elkin, nature2005]
+  verified: true
+  note: optional; too abstract for the main line.
+
+- id: F10
+  claim: >-
+    Most airlines board by status and fare (zones), partly because boarding early means bin
+    space, and that sells.
+  sources: [afar2023, skift2019, ap2013, southwest2026]
+  verified: true
+  note: >-
+    No revenue figure found: don't quote one. United dropped WilMA in 2017 and brought it back
+    in Oct 2023; Southwest ended open seating 27 Jan 2026.
+
+- id: F11
+  claim: >-
+    Boarding a 737-size plane takes about 25 minutes (American Airlines, 2013); one study put
+    each extra minute at the gate at about $30.
+  sources: [ap2013, steffen2012]
+  verified: true
+  note: figures are from 2008-2013; say "about" and don't present them as today's.
+
+- id: F12
+  claim: >-
+    America West dropped back-to-front for "reverse pyramid" in 2003 and cut boarding by over
+    two minutes (about 20%).
+  sources: [vandenbriel2005]
+  verified: true
+  note: optional.
+
+- id: F13
+  claim: >-
+    Our own animation model (research/sim.py: 30 rows, one aisle, bag + seat delays) gives the
+    same order: front-to-back slowest, then back-to-front, random, window-middle-aisle, Steffen.
+  check: F13
+  verified: true
+  note: the video's animated race may run on it; it shows ranking, not real minutes.

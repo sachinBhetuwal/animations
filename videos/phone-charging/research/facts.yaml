@@ -1,0 +1,113 @@
+# Every claim the video may speak or show. verified = a source opened this session (2026-11-29).
+
+- id: F1
+  claim: >-
+    With a compatible fast charger, a phone charges from 0% to 50% in about 30 minutes and
+    reaches about 80% quickly, before switching to a much slower second stage for the last 20%.
+  sources: [apple-fastcharge, apple-liion]
+  check: F1
+  verified: true
+  note: >-
+    Apple's official spec is "up to 50% battery in around 30 minutes" (or 20 minutes on some newer
+    models with a 40W+ adapter) and fast charging up to "about 80%". Do not claim a single exact
+    minute count for every phone model; say "about half an hour to reach 50%" or "the last 20%
+    can take nearly as long as the first 80%".
+
+- id: F2
+  claim: >-
+    In standard lithium-ion charging (CC-CV), the first stage (constant current) fills the first
+    70–80% of the battery in roughly half the total charge time, while the second stage
+    (constant voltage, where current tapers down to 3–5%) takes roughly the other half just to
+    fill the last 20–30%.
+  sources: [bu409, wiki-liion]
+  check: F2
+  verified: true
+  note: >-
+    At a 1C charge rate (BU-409), Stage 1 reaches ~70–80% in under an hour, while Stage 2
+    saturation takes another 1–1.5+ hours (total 2–3 hours). On a fast-charging phone, 0–80% is
+    typically ~45–60 min and 80–100% is another ~40–60 min.
+
+- id: F3
+  claim: >-
+    During charging, lithium ions travel from the positive side (cathode) to the negative side
+    (anode) and slip between thin stacked sheets of carbon (graphite) in a process called
+    intercalation—at full charge reaching at most one lithium ion for every six carbon atoms (LiC6).
+  sources: [wiki-liion, rsc-plating]
+  check: F3
+  verified: true
+  wording: >-
+    Keep the main explanation in everyday words ("thin layers of carbon, like floors in a parking
+    garage"); no need to say the word "intercalation" or "LiC6" out loud unless late and brief.
+
+- id: F4
+  claim: >-
+    When the battery is nearly empty, most spots between the carbon layers are open, so ions can
+    slip straight into the first empty spot they reach at high speed. As the layers fill past
+    about 70–80%, the front spots are taken and incoming ions have to squeeze deeper inside to
+    find an open spot.
+  sources: [rsc-plating, ensm-plating]
+  check: F4
+  verified: true
+  note: >-
+    This is solid-state diffusion congestion in the graphite particles. The parking-garage /
+    auditorium-seats analogy maps one-to-one onto open vs crowded intercalation sites.
+
+- id: F5
+  claim: >-
+    If the charger kept pushing ions in at full speed when the carbon layers are nearly full,
+    the ions couldn't slip inside fast enough and would pile up on the outside as raw metallic
+    lithium (lithium plating).
+  sources: [rsc-plating, ensm-plating, bu409]
+  verified: true
+  note: >-
+    Happens when the local anode potential drops to or below 0 V vs Li/Li+ because intercalation
+    cannot keep up with the incoming current.
+
+- id: F6
+  claim: >-
+    Metallic lithium plated on the outside of the carbon traps lithium permanently (stealing
+    battery capacity) and can grow into tiny metallic needles (dendrites) that can short-circuit
+    the cell and cause dangerous heat.
+  sources: [ensm-plating, rsc-plating]
+  verified: true
+  note: >-
+    Do not exaggerate into "your phone will explode if you charge to 100%": the phone's charging
+    chip slows the current down specifically so plating does NOT happen.
+
+- id: F7
+  claim: >-
+    Once the cell reaches its voltage ceiling (around 4.2 to 4.4 volts), the charger holds the
+    electrical push (voltage) steady and lets the flow of ions (current) taper down to a trickle
+    until full, then shuts off completely.
+  sources: [bu409, wiki-liion, apple-liion]
+  check: F7
+  verified: true
+  note: >-
+    Apple calls the 80–100% phase "trickle charging" in consumer docs, whereas battery engineers
+    call it the Constant-Voltage (CV) saturation taper and reserve "trickle/float charge" for
+    keeping a full battery on current (which Li-ion never does—it cuts off at 100%). Safe wording:
+    "slows to a trickle" (verb/noun for the slow taper), never "keeps trickle-charging after 100%".
+
+- id: F8
+  claim: >-
+    Using a higher-wattage charger can speed up the first stage, but it barely speeds up the
+    last 20%, because the bottleneck at the end is how fast ions can diffuse into the crowded
+    carbon layers—not how much power the wall brick can supply.
+  sources: [bu409, apple-fastcharge]
+  check: F8
+  verified: true
+  note: >-
+    BU-409 explicitly notes: "Increasing the charge current does not hasten the full-charge state
+    by much. Although the battery reaches the voltage peak quicker, the saturation charge will
+    take longer accordingly."
+
+- id: F9
+  claim: >-
+    Separately from the physical slowdown, phones also offer software settings (like iPhone's
+    Optimized Battery Charging or an 80% Charge Limit) that pause charging at 80% overnight so
+    the battery doesn't sit full and stressed for hours.
+  sources: [apple-80limit, bu409]
+  verified: true
+  note: >-
+    Useful as a brief distinction or sting so viewers don't confuse the software 80% pause with
+    the physical 80–100% slowdown that happens even when charging straight to 100%.

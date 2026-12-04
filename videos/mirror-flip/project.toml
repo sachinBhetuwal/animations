@@ -1,0 +1,25 @@
+[video]
+slug = "mirror-flip"
+title = "Does a mirror really flip left and right?"
+length_seconds = [60, 90]
+max_seconds = 120
+format = "9:16"
+
+[voice]
+backend = "gemini"
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+
+[captions]
+style = "glass"
+keywords = ["backwards", "upside", "you", "front", "turned"]
+
+[profiles.final]
+size = [720, 1280]
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "approved 2026-12-01"
+B_script = "approved 2026-12-01"

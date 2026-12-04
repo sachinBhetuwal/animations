@@ -1,0 +1,109 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened.
+# Math claims are recomputed in checks.py (sympy); its PASS line is cited as `check:`.
+# F1 verified 2026-11-20 (sphere-area pilot); F7-F14 verified 2026-11-21 by fact-check subagents.
+# Dropped with 4πr²: pilot F2-F6 (cancel-for-area, 4πr², four great circles, tomb, 2:3).
+
+- id: F1
+  claim: >-
+    Cut a sphere and the cylinder that just fits around it with two parallel planes
+    perpendicular to the axis: the band on the sphere has the same area as the band on the
+    cylinder, 2*pi*r*h (Archimedes' hat-box theorem).
+  sources: [mathworld-hatbox, mathworld-segment, wiki-sphere-cylinder]
+  check: F1
+  verified: true
+
+- id: F7
+  claim: >-
+    A sphere (Gaussian curvature 1/R^2) cannot be mapped onto a plane (curvature 0) without
+    stretching or squashing, even locally (Gauss's Theorema Egregium), so every flat map of
+    the Earth distorts something.
+  sources: [wiki-egregium, wiki-mapproj]
+  verified: true
+  wording: '"To make a flat map, you have to stretch something." Orange peel: "it tears".'
+  note: >-
+    Not "without tearing or stretching": torn pieces are still curved. The orange peel is a
+    teaching analogy, not a sourced demo.
+
+- id: F8
+  claim: >-
+    Lambert's cylindrical equal-area projection (J. H. Lambert, 1772): pushing every point of
+    the globe straight out, perpendicular to the axis, onto a cylinder touching the equator
+    (x = lambda, y = sin phi) preserves area.
+  sources: [wiki-lambert-cea, mathworld-cea, esri-cea, wiki-sphere-cylinder]
+  check: F8
+  verified: true
+  note: >-
+    "Straight out sideways" is our reading of the formulas, not a quote. Snyder (USGS PP 1395)
+    cited via Wikipedia only (PDF was 403).
+
+- id: F9
+  claim: >-
+    Greenland is 2,166,086 km^2; Africa about 30.3 million km^2, about 14 times bigger. On the
+    Mercator projection Greenland appears about the same size as Africa.
+  sources: [wiki-mercator, wiki-greenland, wiki-africa]
+  check: F9
+  verified: true
+  note: Show the Mercator map by name in the visuals; do not say "most classroom maps".
+
+- id: F10
+  claim: >-
+    Mercator's 1569 world map was made "for the use of sailors": it is conformal, so a
+    straight line on it is a line of constant compass bearing (rhumb line). To keep that, it
+    stretches the land more and more toward the poles.
+  sources: [wiki-mercator]
+  verified: true
+  note: >-
+    It only became the standard navigation projection in the 18th century; don't say sailors
+    used it at once. Mercator did not publish the maths.
+
+- id: F11
+  claim: >-
+    Mercator's area scale is sec^2(latitude): 4x at 60 deg, about 10x at 72 deg (mid
+    Greenland); the poles are infinitely far and cannot be shown.
+  sources: [wiki-mercator]
+  check: F11
+  verified: true
+  note: '"Four times too big at sixty degrees north" is safe; avoid a single "x12" for Greenland.'
+
+- id: F13
+  claim: >-
+    On Lambert's map at latitude phi, east-west scale is 1/cos(phi) and north-south scale is
+    cos(phi): stretch and squash cancel, area scale 1; shapes near the poles are flattened.
+    About 3x each way at Greenland (70-72 deg). No projection is both equal-area and conformal.
+  sources: [mathworld-cea, wiki-lambert-cea, wiki-mapproj]
+  check: F13, F13b
+  verified: true
+
+- id: F14
+  claim: >-
+    Archimedes (On the Sphere and Cylinder, c. 225 BC) proved a sphere's surface equals the
+    side of the circumscribing cylinder; band for band (the hat-box theorem) follows from his
+    segment theorems, and it is what makes Lambert's projection equal-area.
+  sources: [wiki-sphere-cylinder, mathworld-hatbox]
+  verified: true
+  wording: '"over two thousand years old"; "Archimedes proved that a ball and the can around it have the same surface, slice for slice."'
+  note: Credit Archimedes with the result, Lambert with the map. Don't say Archimedes made a map.
+
+- id: F16
+  claim: >-
+    On 4 September 2026 the UN General Assembly adopted the non-binding "Correct the map"
+    resolution, 164 in favour, 1 against (United States), 6 abstentions. Led by Togo for the
+    African group. It encourages governments, schools, international organisations and tech
+    companies to use Equal Earth and other equal-area maps when relative size matters; it does
+    not ban Mercator.
+  sources: [un-news-correct-map, guardian-un-vote]
+  verified: true
+  wording: '"the UN voted, 164 to 1, to stop making Africa look small" (UN News headline: "Stop making Africa look small"); "the map the UN named" = Equal Earth.'
+  note: >-
+    Verified from UN News only; the Guardian page (user's link) could not be fetched. Don't say
+    the UN "banned" or "replaced" Mercator, or "phase out" (Wikipedia's framing, not UN News').
+
+- id: F17
+  claim: >-
+    Equal Earth (Savric, Patterson, Jenny, 2018) is an equal-area pseudocylindrical world map:
+    every area at true relative size, shapes distorted, edges curved (inspired by Robinson).
+  sources: [wiki-equal-earth]
+  verified: true
+  note: >-
+    "Curvier cousin, same deal" = also equal-area; it is not built by Lambert's sideways push,
+    so never say it uses the same construction.

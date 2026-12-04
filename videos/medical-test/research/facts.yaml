@@ -1,0 +1,36 @@
+- id: F1
+  claim: In this example (1 in 1,000 have it, test right for 99 of 100 sick and 99 of 100 healthy, no other clues) a positive means about a 9% chance, roughly 1 in 11.
+  sources: [wiki-sens, wiki-ppv]
+  check: F1
+  verified: true
+  note: an illustration, never a statement about any real test
+- id: F2
+  claim: Of 1,000 such people, on average about 1 is sick and very likely positive; about 10 of the 999 healthy also test positive, so about 11 positives.
+  sources: [wiki-baserate]
+  check: F2
+  verified: true
+  note: averages ("about", "you'd expect"); a real group of 1,000 varies
+- id: F3
+  claim: Here "99% accurate" means right for 99 of 100 sick people and 99 of 100 healthy people.
+  sources: [wiki-sens]
+  verified: true
+  note: never say a positive result is 99% (or 1%) likely to be wrong
+- id: F4
+  claim: If a second test whose errors are independent of the first (same 99/99) is also positive, the chance is about 90%.
+  sources: [wiki-ppv, wiki-prepost, balayla]
+  check: F4
+  verified: true
+  note: repeating the same test may not be independent; Balayla is a preprint
+- id: F5
+  claim: A positive screening result usually is not a diagnosis; it leads to follow-up testing.
+  sources: [nhs, govuk, nci]
+  verified: true
+- id: F6
+  claim: Tested because of symptoms or risk factors that make the disease likelier, a positive means a higher chance than 9%, sometimes much higher.
+  sources: [wiki-prepost, aafp]
+  verified: true
+- id: F7
+  claim: In a 2014 survey at a Boston-area hospital, 14 of 61 doctors and medical students answered a similar question correctly (1 in 1,000, 5% false positives).
+  sources: [manrai, sciencenews]
+  verified: true
+  note: say "similar question", not "this question"; do not say Harvard doctors; small convenience sample

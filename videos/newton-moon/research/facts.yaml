@@ -1,0 +1,101 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source checked this session.
+# Number claims are also recomputed in checks.py; its PASS line is cited as `check:`.
+
+- id: H1
+  claim: >-
+    In 1665 plague closed Cambridge and Newton went home to Woolsthorpe, his family farm in
+    Lincolnshire (two long stays, 1665 to spring 1667).
+  sources: [mactutor-newton, nt-woolsthorpe]
+  verified: true
+
+- id: H2
+  claim: >-
+    In 1726, about sixty years later, Newton told William Stukeley that the idea came when an
+    apple fell: why does it always fall straight down? He concluded the Earth draws it.
+  sources: [stukeley-ms, wiki-newton-apple]
+  verified: true
+  wording: >-
+    Frame as "Newton later said". Stukeley WROTE it in 1752 (Royal Society MS/142, printed
+    1936), so never "published in 1752". The Woolsthorpe tree is only "said to be" the one.
+
+- id: H3
+  claim: >-
+    John Conduitt (married to Newton's niece) records Newton reasoning that gravity is not
+    limited to a certain distance from Earth: why not as high as the Moon?
+  sources: [conduitt-ms]
+  verified: true
+  wording: The hook line paraphrases this; "question of the century" is our framing, not a quote.
+
+- id: H4
+  claim: >-
+    The apple did not hit him on the head; neither Stukeley nor Conduitt says so. The head
+    version is a later embellishment (De Morgan credits Isaac D'Israeli).
+  sources: [sfu-apple, history-apple]
+  verified: true
+  wording: Say "added much later"; do not give a year.
+
+- id: H5
+  claim: >-
+    The idea took about twenty years to mature: Hooke's 1679 letter (inverse square),
+    Halley's 1684 question, the Principia in 1687.
+  sources: [mactutor-newton, wiki-newton-apple]
+  verified: true
+  note: The video must not imply the theory was finished under the tree in 1666.
+
+- id: M1
+  claim: The Moon is about sixty Earth radii from Earth's centre (Newton settled on about 60½, used 60).
+  sources: [principia-b3p4, osu-gravity]
+  check: M1
+  verified: true
+
+- id: M2
+  claim: If gravity fades with the square of distance, at the Moon it is 60 × 60 = 3,600 times weaker.
+  sources: [principia-b3p4, feynman-7]
+  check: M2
+  verified: true
+
+- id: M3
+  claim: >-
+    An apple falls about 4.9 m in its first second. The Moon falls about 1.4 mm off its
+    straight path each second, so in one minute it falls about 4.9 m: as far as the apple
+    falls in one second. Newton makes this exact comparison (15 1/12 Paris feet).
+  sources: [principia-b3p4, osu-gravity, feynman-7]
+  check: M3a, M3b, M3c, M3d, M3e
+  verified: true
+  wording: Say "about 4.9 metres", never "16 feet" (mixes Paris and English feet).
+  framing: >-
+    Draft 4 (2026-11-25): never present the equal 5 m as a coincidence or proof by itself ("the
+    numbers match" removed). It follows from the weaker pull: 3,600 times weaker means 60 times
+    longer for the same drop (fall grows with time squared, 60 x 60 = 3,600), so one minute vs one
+    second. What the video concludes is "same law", not "same pull": the pull at the Moon is
+    3,600 times weaker. The check is Newton's predicted fall vs the Moon's measured one.
+
+- id: M4
+  claim: >-
+    Decades later Newton recalled doing this sum in the plague years and finding them
+    "answer pretty nearly"; historians think the early numbers did not fit so well
+    (Earth's radius he used was too small).
+  sources: [whiteside-1964, physics-info-quote, feynman-7]
+  verified: true
+  note: OPTIONAL line. Never say the 1666 test "worked". The clean match is the Principia (1687).
+
+- id: M5
+  claim: >-
+    The Moon keeps missing because it moves sideways at about 1 km/s: it falls toward Earth
+    and the ground curves away beneath it.
+  sources: [feynman-7, osu-gravity]
+  check: M4
+  verified: true
+
+- id: M6
+  claim: >-
+    In a draft written around 1685 (published 1728 as A Treatise of the System of the World),
+    Newton imagined throwing a stone from a mountaintop harder and harder until it falls all
+    the way around the Earth. (Near the surface that takes about 7.9 km/s, ignoring air.)
+  sources: [wiki-principia, wiki-cannonball]
+  check: M6
+  verified: true
+  wording: >-
+    Newton's word is a STONE, not a cannonball. Say "around 1685". The 7.9 km/s figure is
+    modern, not Newton's; optional. Draft 3 shows a cannon (the usual modern picture of the
+    thought experiment) and the VO never attributes the cannon to Newton.

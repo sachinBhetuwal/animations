@@ -1,0 +1,1 @@
+- 2026-12-01: User approved the delivered video and cover ("Approve both").

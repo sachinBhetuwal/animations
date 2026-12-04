@@ -1,0 +1,464 @@
+# The ONE shot plan for braess-paradox (Gate C). Build reads this file; deviations go in `built:`.
+# Times: `t` = [start, duration] in build/readthrough.wav (draft 4 Gemini voice, 130.9 s); motion
+# times are seconds from the beat's start. Beats after B03.1 shift +1.0 s in the video (HOLD).
+# Draft 4 (2026-11-28): the beats with a `signs:` line were rewritten for the in-model times (stills:
+# board/signs_v4/, NOT yet approved). Plain-second cues in the other lines are still draft 3's and
+# are retimed with the scenes after the sign stills are approved.
+# Units: scene units (frame 8 x 14.22), z up, world +y = screen up. Angles in degrees.
+
+global:
+  quality_bar: >-
+    A lit miniature model of two places, morning light. Final renderer, PBR materials, shadows,
+    textured ground and facades, water, real horizon. Cars are the actors: they are in motion in
+    every beat. A new event on screen at least every 1.5 s.
+  environment: >-
+    TOWN: textured countryside (patchwork fields, grass, dirt, hedges, model trees, houses), two
+    water inlets with sandy banks, sailing boats, a barn (right loop), a windmill (left loop), a
+    16-house village at home, towers either side of an avenue at work, hazed far fields, low hills far off.
+    CITY: a Manhattan crosstown block: asphalt with lane paint and crossings, kerbs and pavements,
+    brick/stone/glass towers with window textures, roof water tanks and plant, parallel streets and
+    cross avenues, yellow cabs.
+  lighting: >-
+    A low golden key with long cast shadows, weak sky fill so shadows stay cool and dark, a blue rim
+    from behind (values: look.py extra.light). TOWN: sun low from the left. CITY: sun from the right,
+    higher, so the middle street stays lit and the side streets fall into shadow. S04 trap: key cools
+    and dims about 20 % while the jam is on; S05 restores it.
+  materials: >-
+    car paint satin (our own generated cars, eight body styles); car glass dark glossy; tyres matte; bridge steel painted gold satin; asphalt
+    matte; water low roughness; glow strips unlit with a little bloom.
+  lettering: >-
+    Nothing floats over the picture (user, 2026-11-28). Names are green street signs (W 42 St,
+    HOME, WORK, BRAESS'S PARADOX); the question is paint on the asphalt; numbers follow `times`.
+    Only the captions are 2D.
+  times: >-
+    Draft 4 (builders in signs.py, placements in board/signs_v4.py). A time that never changes is
+    PAINT: "45 MIN" in light blue along each long road (right road: the arc after home; left road:
+    the arc before work), "0 MIN" in white along the shortcut. A time that changes is LAMPS: one
+    dot-matrix sign per bridge, standing in the river on its outer side: the minutes, "MIN", and six
+    car places, one lit per car on the deck (3 lit = 20, 6 lit = 40; minutes = 40 x cars / 6,
+    rounded). Amber = open, red = jammed, green = cleared. It replaces the old car-count signs.
+    A TRIP is an addition on one billboard behind the village, header "TRIP MINUTES": bridge parts
+    amber (red when jammed), long-road part blue, total white / red / green. Each part lights as the
+    car reaches the place it comes from. Up to two rows, so two trips are compared one under the
+    other: 20+45=65, then 40+40=80, then 40+45=85.
+  motifs:
+    - "gold = the narrow bridges (structure paint, edge strips, their minutes)"
+    - "blue = the long roads (edge strips, painted 45, the 45 in a sum)"
+    - "mint = the shortcut (edge strips)"
+    - "red = jammed, green = clear (deck strips only, never car paint)"
+    - "your car: white with a thin ring under it (abstract line)"
+    - "16 drivers in town: before 4 on each bridge + 4 on each long road; after 8 on each bridge"
+    - "striped barriers close a street in frame 0 and close the shortcut in B05.1"
+    - "the trip billboard: 20+45=65 -> 40+40=80 under it -> 40+45=85 -> 20+45=65 in green"
+  town_layout_built: >-
+    2026-11-28, replaces town_layout below and every position and count in the beats: road shape
+    "round the mountains" (board/layout_sketches/). Two slim narrow ways with a bridge each, two
+    broad two-lane roads (three times as wide, about 3.5 times as long) winding round a mountain each,
+    a short shortcut. One river: in from the left, under the first bridge, down the middle, under the
+    second, out to the right; the shortcut crosses it on a low deck. Counts 3 then 6 per narrow way;
+    six cars on a long road in the split flow. Stills: board/layout_v3/. Cameras: scenes/cameras.py,
+    scenes/views.py.
+  town_layout: >-
+    home S (0, 3.6), A (-2.4, 0.52), B (2.4, -0.52), work E (0, -3.6). Left way: narrow bridge
+    S->A (over the left inlet), long road A->E (big arc out to x = -3.2). Right way: long road S->B
+    (arc out to x = +3.2), narrow bridge B->E (over the right inlet). Shortcut A->B straight.
+    Draw it no other way: the argument depends on it (reference/script-craft.md 3.3).
+  transitions: >-
+    No cuts inside a place. City -> town (B01.3): the towers sink into the ground and the town rises
+    in the same footprint, camera cranes up. Town -> city (B05.2): the reverse. Last frame = frame 0.
+  camera_language:
+    - "TOWN_WIDE: phi 36, theta -90, zoom 0.9, fd 34, pin (0,0,0) -> px (480, 830)"
+    - "TOWN_FORK: phi 46, theta -90, zoom 1.5, pin (0, 2.2, 0) -> px (480, 860)"
+    - "BRIDGE_CLOSE: phi 50, theta -76, zoom 2.1, pin middle of the left bridge -> px (470, 860)"
+    - "CITY_HOOK: phi 52, theta -90, zoom 1.0, fd 24, pin (0, 0.5, 0) -> px (470, 900)"
+    - "moves ease in-out (smooth), 0.8-1.6 s, landing on the bracketed word; no orbit faster than 8 deg/s"
+  models: "houses, lamp posts and cones from Kenney CC0 packs (assets/CREDITS.md), repainted; cars, trees, towers, bridges, barriers and signs are generated"
+  render_cost: >-
+    Static world built once per set (ground, water, roads, bridges, scenery). Cars: one merged mesh
+    per material, moved by rewriting its points each frame (fixed topology). 720x1280@30 final.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 5.25]
+    vo: "New York once closed 42nd Street, and traffic got better."
+    intent: "a famous street, shut, and things improve: wait, what?"
+    composition: {TOP: "green street sign 'W 42 ST' on its post (3D prop, upper left)", STAGE: "the middle street packed with yellow cabs and cars", CAPTION: "kit captions"}
+    set: "CITY; middle street full, 3 lanes bumper to bumper, side streets busy"
+    camera: "low over the cabs, looking up 42nd Street (frame 0); rise and tilt down as the barriers land (positions: board/lookdev.py)"
+    motion:
+      - "from frame 0: middle-street cars creep, side-street cars crawl, signal heads blink"
+      - "[closed 42nd Street] 1.16: two striped barrier rows drop from above and slam across the near end (0.35 s, small bounce, dust puff); cars behind stop"
+      - "1.8-3.4: the cars beyond the barriers drive off up the street and turn out at the cross avenue, near lanes empty first"
+      - "[got better] 3.79: parallel streets speed up from crawl to free flow (x4), green strip runs along them"
+    light: "none"
+    media: "none"
+    overlays: "none; the sign is a prop in the scene"
+    enter: [city, cars, sign, barriers]
+    exit: []
+    transition_in: "first frame: already jammed and moving"
+    transition_out: "street empty and closed, others flowing"
+    sfx: "traffic bed; barrier slam on 'closed'"
+    hero_moment: true
+    risks: "sign must be readable at 360 px wide; cabs must read as cars"
+    why: "frame 0 is a poster: one packed street, one name, barriers on their way"
+    built: "preview (board/motion.py): barriers stay out of frame until 0.6 and slam on 'closed' (frame 0 has none, unlike hero_s01); cars beyond them drive straight up the street instead of turning off; the rise ends higher than the still so both side streets show; one parallel street, seen straight down, starts bumper to bumper and streams away with its gaps opening on 'better'"
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [5.50, 1.01]
+    vo: "How can that work?"
+    intent: "hold the puzzle"
+    composition: {STAGE: "the empty closed street between flowing ones"}
+    camera: "from the high view straight down to the painted question mark in one move; no dip to the barriers (user, 2026-11-28)"
+    motion:
+      - "[How can that work?] 0.04: a large yellow '?' is painted onto the empty asphalt (wipes on in 0.5 s); barrier lamps flash"
+      - "side-street cars keep flowing"
+    overlays: "none; '?' is road paint"
+    enter: [question_mark]
+    exit: ["question_mark at the end of the beat"]
+    transition_in: "continuous"
+    transition_out: "camera starts back"
+    sfx: "short riser"
+    why: "the question is on screen, readable on mute"
+    built: "preview: one crane from the drone view to the painted ?, the street sign fading as it leaves; clip runs 0.7 s past the line"
+
+  - beat: B01.3
+    scene: s01_hook
+    t: [6.75, 5.71]
+    vo: "Close one road, and the others should get more crowded. But watch this little town."
+    intent: "the obvious guess, then the doorway"
+    composition: {STAGE: "city, then the town"}
+    camera: "fly low along a jammed side street; crane up and out into the wide town view (positions: board/lookdev.py)"
+    motion:
+      - "0.0-2.0: displaced cabs swing off the closed street into the two parallel streets"
+      - "[more crowded] 2.50: parallel streets compress into queues, red strips grow along them (what the viewer expects)"
+      - "3.2: red fades"
+      - "[this little town] 5.02: towers sink into the ground, fields and water rise into view, bridges and roads draw in; ends on TOWN_WIDE"
+    light: "sun swings from city angle to town angle during the crane"
+    enter: [town]
+    exit: ["city (sinks)"]
+    transition_in: "continuous"
+    transition_out: "TOWN_WIDE with all roads in plain asphalt, no coloured strips yet"
+    sfx: "whoosh into birdsong"
+    why: "one picture replaces New York"
+    built: "the two side streets squeeze up from free flow to bumper to bumper with red edge strips (no cabs swing off the closed street: there is no cross street to turn into). City to town: towers sink, the street dissolves over the town, the town rises the last stretch (about 0.8 s)."
+
+  - beat: B02.1
+    scene: s02_network
+    t: [12.72, 4.84]
+    vo: "Every morning, everyone drives from home to work, and there are two ways to go."
+    intent: "home at top, work at bottom, two ways"
+    composition: {STAGE: "whole town", overlays: "'home' above the top houses, 'work' under the bottom office blocks"}
+    camera: "close on the houses as cars pull out; pull back to the whole town (positions: board/lookdev.py)"
+    motion:
+      - "0.0: morning light brightens; the HOME sign stands up beside the houses"
+      - "[everyone drives] 1.07: 16 cars roll out of home one after another (0.12 s apart); the WORK sign stands up at 1.8"
+      - "[two ways] 4.04: a white strip runs down the left way, then (0.4 s later) down the right way"
+    overlays: "home / work, no boxes"
+    enter: [home_label, work_label, cars]
+    exit: ["white strips at the end"]
+    transition_in: "continuous"
+    transition_out: "cars flowing, split 8 / 8"
+    sfx: "soft engines; two ticks for the two ways"
+    hero_moment: true
+    why: "the whole stage is understood in one view"
+    built: "cars start from an empty town and fill both ways in a sped-up flow; HOME rises on the close view, then HOME and WORK stand at their sites once the camera is wide."
+
+  - beat: B02.2
+    scene: s02_network
+    t: [17.81, 4.17]
+    vo: "Each way has one narrow bridge, and one long, wide road."
+    intent: "two kinds of road, one of each per way; order differs"
+    camera: "high three-quarter on the left bridge; swing to the right long road (positions: board/lookdev.py)"
+    motion:
+      - "[narrow bridge] 1.12: both bridges jump up 0.15 and settle, gold edge strips draw along them (left then right)"
+      - "[long, wide road] 2.86: blue edge strips sweep along both long arcs from start to end (0.9 s)"
+    overlays: "none"
+    enter: [gold_strips, blue_strips]
+    exit: []
+    sfx: "two chimes (metal, then low road hum)"
+    why: "colour is taught once and kept"
+    built: "the bridges' pylons hop; road and cars on the deck hop with the same beat."
+
+  - beat: B02.3
+    scene: s02_network
+    t: [22.23, 7.98]
+    vo: "The long road always takes 45 minutes, however many cars use it. A bridge is different: the more cars, the longer it takes."
+    intent: "the only two rules"
+    composition: {STAGE: "a long road with its painted 45, then the left bridge with its sign"}
+    camera: "high over the left road's lower arc (still 1_road45); across to the left bridge from the south, sign beside it (still 2_bridge40)"
+    signs: "stills 1_road45, 2_bridge40"
+    motion:
+      - "[always takes 45 minutes] 0.71: '45 MIN' wipes onto the left road's lower arc (1.40); four cars glide across it at one steady speed"
+      - "[however many] 2.48: two more cars join; the paint and the speed do not change"
+      - "4.58: to the left bridge; its sign rises with one place lit, 7 MIN"
+      - "[more cars] 6.20: cars pile on one by one; places light 2 -> 6"
+      - "[longer it takes] 7.18: the number climbs with them 13, 20, 27, 33, 40; deck strip and sign turn red at 6"
+    enter: [road_paint_45, bridge_sign]
+    exit: []
+    sfx: "smooth hum; brake squeal + idle"
+    why: "one number never moves, the other climbs with the cars"
+    built: "the left road's steady cars are the morning flow still on it; three more join between them. The bridge sign's number follows the cars as they drive on."
+
+  - beat: B02.4
+    scene: s02_network
+    t: [30.46, 11.20]
+    vo: "So drivers split up. With half the cars on it, a bridge takes 20 minutes. 20 on the bridge, plus 45 on the road: your trip takes 65 minutes."
+    intent: "how a trip adds up"
+    camera: "high over the fork at home as drivers split; pull back to the wide view (stills 3_sum_building, 4_sum65)"
+    composition: {STAGE: "whole town", TOP: "trip billboard"}
+    signs: "stills 3_sum_building, 4_sum65"
+    motion:
+      - "[split up] 0.88: the stream from home divides, left and right alternating; both 45s stay painted"
+      - "[20 minutes] 4.66: both bridge signs show three places lit and settle on 20"
+      - "[20 on the bridge] 6.06: your ringed car crosses the left bridge; the billboard rises behind the village and lights '20'"
+      - "[45 on the road] 7.80: the car runs onto the painted 45; '+ 45' lights in blue"
+      - "[65 minutes] 10.24: the car arrives at work; '= 65' lights"
+    enter: [bridge_signs, billboard, your_car]
+    exit: []
+    sfx: "four quick ticks; soft bell on 65"
+    hero_moment: true
+    why: "the viewer watches 65 being made from two places on the map"
+    built: "your car is one of the split flow's own cars (the flow's speed is warped to its three moments), so it passes through nobody; the left sign falls 33, 27, 20 as the six cars leave."
+
+  - beat: B03.1
+    scene: s03_shortcut
+    t: [41.91, 9.24]
+    vo: "Then the city builds a shortcut, linking one bridge to the other. It takes almost no time to cross."
+    intent: "a tempting new road"
+    camera: "look along the falling shortcut from its west end; rise to straight above as it lands, then settle over it (still 5_shortcut0)"
+    signs: "still 5_shortcut0"
+    motion:
+      - "0.0: the billboard and bridge signs sink away; dust puffs mark the two ends A and B"
+      - "[a shortcut] 2.36: the new road slab drops from the sky and lands between A and B (0.5 s), dust ring, camera shake 0.03"
+      - "[one bridge to the other] 4.42: mint edge strips draw from the end of the left bridge to the start of the right bridge"
+      - "[almost no time] 7.15: '0 MIN' wipes onto the new road (7.51) and one car flicks across it; HOLD: the next car noses to junction A"
+    enter: [shortcut, road_paint_0]
+    exit: []
+    sfx: "silence, then the drop hit"
+    hero_moment: true
+    why: "the physical arrival of the villain"
+    built: "one car flicks over the new road, another noses up to the junction."
+
+  - beat: B03.2
+    scene: s03_shortcut
+    t: [51.40, 6.72]
+    vo: "Now you can cross one bridge, cut over, cross the other, and skip the long roads."
+    intent: "the new route, traced once"
+    camera: "ride behind your car across bridge one, then along the shortcut (positions: board/lookdev.py)"
+    motion:
+      - "0.3: your white car with its ring appears at home"
+      - "[one bridge] 1.21: it crosses the left bridge, mint trail behind it"
+      - "[cut over] 2.09: along the shortcut"
+      - "[the other] 3.36: over the right bridge to work"
+      - "[skip the long roads] 4.30: both long roads dim to 35 % and their blue strips fade"
+    enter: [your_car, trail]
+    exit: ["trail fades at the end"]
+    sfx: "three notes rising with the three legs"
+    why: "the route is seen before anyone chooses it"
+    built: "the ride rises over the bridge's pylons, then lowers on the shortcut; your car is the target, drawn above the captions; then a high view while the long roads dim."
+
+  - beat: B03.3
+    scene: s03_shortcut
+    t: [58.37, 9.44]
+    vo: "Even with every car in town on it, a bridge takes just 40 minutes. Still quicker than the 45 minute road. So which way would you go?"
+    intent: "the comparison, then the viewer's choice"
+    camera: "high view of both first legs (still 6_race40_45); drop behind your car at the fork"
+    signs: "still 6_race40_45"
+    motion:
+      - "0.0: long roads come back; the left bridge fills"
+      - "[every car in town] 0.65: two thin rings start together: gold on the packed left bridge, blue on the right road beside it; the left sign lights all six places"
+      - "[40 minutes] 3.74: the sign settles on 40, still amber (not yet a jam in the story)"
+      - "[the 45 minute road] 5.91: the painted 45 of the right road glows; the bridge car reaches the junction first, the road car just after"
+      - "7.85: your car rolls up to the fork at A and stops"
+      - "[would you go?] 8.65: two thin arrows, mint along the shortcut and blue along the long road, blink alternately"
+    enter: [bridge_sign, rings, arrows]
+    exit: [arrows]
+    sfx: "indicator tick-tock"
+    why: "the viewer commits to the tempting answer"
+    built: "the finish flags are gone (not in the approved still); the bridge sign sinks before the camera drops to the fork, where it would hide your car."
+
+  - beat: B03.4
+    scene: s03_shortcut
+    t: [68.06, 3.85]
+    vo: "You'd take the shortcut. And so would everyone else."
+    intent: "you did it, and so did all"
+    camera: "behind your car turning onto the shortcut; crane up to show the stream following (positions: board/lookdev.py)"
+    motion:
+      - "[the shortcut] 0.42: your car swings onto the shortcut, mint arrow fills"
+      - "1.5: beat of stillness on the fork, one more car follows"
+      - "[everyone else] 3.00: the whole stream swings after it; long roads drain car by car"
+    enter: []
+    exit: [arrows]
+    sfx: "one blinker, then many engines"
+    why: "the choice multiplies visibly"
+    built: "the follow arrow is painted on the road, so your car drives over it."
+
+  - beat: B04.1
+    scene: s04_trap
+    t: [72.16, 2.07]
+    vo: "But look at the bridges."
+    intent: "turn"
+    camera: "swoop toward the left bridge; settle low at the end of the jammed right bridge (positions: board/lookdev.py)"
+    motion:
+      - "[look at the bridges] 0.30: cars arrive at both bridges; the sun cools; both gold strips flash twice"
+    light: "key 1.0 -> 0.8, cooler"
+    enter: []
+    exit: ["long-road strips"]
+    sfx: "music stops; low hit"
+    why: "attention moves to where the trap is"
+    built: "cars pour on from the stream; decks turn red as the camera settles (as in the approved still)."
+
+  - beat: B04.2
+    scene: s04_trap
+    t: [74.48, 5.71]
+    vo: "Before, each driver crossed just one. Now every driver crosses both."
+    intent: "THE click"
+    composition: {STAGE: "town; one ghost car, then one real car", signs: "BEFORE / NOW on the big sign"}
+    camera: "map push on the left side (the remembered car), pan to the middle for your car and both bridges (positions: board/lookdev.py)"
+    motion:
+      - "0.0: other cars leave; the big sign rises showing BEFORE; shortcut strips off"
+      - "0.4-2.0: a pale ghost car drives home -> left bridge -> left long road -> work"
+      - "[just one] 1.91: the left count sign rises showing 1, the only bridge it touched"
+      - "3.4: ghost fades; shortcut lights mint; the big sign flips to NOW"
+      - "3.7-6.0: your car drives bridge 1 (its sign shows 1), shortcut, bridge 2"
+      - "[both] 5.27: the right count sign rises showing 1 and both bridges flash gold together"
+    enter: [ghost_car, tally]
+    exit: [ghost_car, tally, "before/now"]
+    sfx: "one bell, then two bells"
+    hero_moment: true
+    why: "the whole paradox as one picture: one bridge vs two"
+    built: "the old '1' count signs are gone with the car counts: each bridge washes gold once the car in question has crossed it."
+
+  - beat: B04.3
+    scene: s04_trap
+    t: [80.44, 5.33]
+    vo: "So each bridge gets twice the cars, and 20 minutes becomes 40."
+    intent: "consequence"
+    camera: "high close view of the left bridge with its sign; pull back to both bridges (positions: board/lookdev.py)"
+    composition: {STAGE: "both bridges, each with its sign"}
+    signs: "uses the bridge signs of stills 4_sum65 and 7_sum80"
+    motion:
+      - "0.0: both bridge signs rise showing 20, three places lit"
+      - "[twice the cars] 1.28: three more cars pile onto each bridge one by one; places light 3 -> 6"
+      - "[becomes 40] 4.05: both numbers roll to 40 (4.71); decks and signs turn red, queues back up to home and to junction B, brake lights on"
+    enter: [bridge_signs]
+    exit: []
+    sfx: "ticks accelerating; horn chord"
+    why: "twice is counted, not claimed"
+    built: "car places fill during 'twice the cars' while the number holds 20, then rolls to 40 on 'becomes'."
+
+  - beat: B04.4
+    scene: s04_trap
+    t: [86.02, 6.64]
+    vo: "Two bridges, 40 minutes each. That 65 minute trip now takes 80."
+    intent: "the cost, after a pause"
+    camera: "wide view turned a little east, pushing in toward the billboard on 80 (still 7_sum80)"
+    composition: {STAGE: "both jammed bridges and their signs", TOP: "billboard, two rows"}
+    signs: "still 7_sum80"
+    motion:
+      - "0.0: the billboard rises with the old trip on its top row, 20 + 45 = 65, dimmed"
+      - "[Two bridges] 0.04: one car's way is traced: '40' lights on the second row as it passes the first bridge, '+ 40' at the second (0.94)"
+      - "[That 65] 2.96: the old row brightens, 65 holding through the pause"
+      - "[80] 6.27: '= 80' lights in red, camera thump; the old row dims"
+    enter: [billboard]
+    exit: []
+    sfx: "silence, then the boom on 80"
+    hero_moment: true
+    why: "the payoff number on the strongest jam picture"
+    built: "one billboard serves B04.4-B04.6, between the places of stills 7 and 8."
+
+  - beat: B04.5
+    scene: s04_trap
+    t: [92.91, 7.61]
+    vo: "So why not go back to your old way? You'd still sit 40 minutes on a packed bridge, then drive the 45 minute road."
+    intent: "answer the objection"
+    camera: "high behind your car on the red bridge with its sign in frame; then from the south over the left road's lower arc"
+    signs: "ends on still 8_sum85's picture"
+    motion:
+      - "[go back] 1.00: your car leaves the queue's route; a thin white arrow shows the old way (left bridge, then left road); the billboard keeps 40 + 40 = 80 on top"
+      - "[40 minutes on] 3.82: your car crawls in the red queue; the left sign flashes 40 and '40' lights on the second row"
+      - "[the 45 minute road] 6.52: it turns onto the left road and trails round over the painted 45; '+ 45' lights in blue"
+    enter: [arrow, billboard]
+    exit: [arrow]
+    sfx: "indicator, idle, long hum"
+    why: "both pains seen on one car"
+    built: "no ride behind the car (it cut the bridge sign off): the approved bridge-and-sign view, billboard down, then the view of still 8."
+
+  - beat: B04.6
+    scene: s04_trap
+    t: [100.77, 9.26]
+    vo: "That's 85 minutes, even slower. So everyone picks what's quickest for them, and everyone loses."
+    intent: "nobody is foolish, everybody loses"
+    camera: "from the south on the old way with the billboard over the village (still 8_sum85); rise to the wide view of the whole jam"
+    signs: "still 8_sum85"
+    motion:
+      - "[85 minutes] 0.42: your car reaches the end of the long road; '= 85' lights under 80"
+      - "[even slower] 1.90: a red ring on your car while two shortcut cars pull into work ahead of it"
+      - "[So everyone picks] 3.42: your ring jumps back to a car in the shortcut queue"
+      - "[quickest for them] 5.57: one thin mint arrow flicks over car after car, all pointing to the shortcut"
+      - "[loses] 8.65: wide view of the whole jam, every deck red, both signs 40"
+    enter: [arrows]
+    exit: [arrows]
+    sfx: "horns swell, then drop out"
+    hero_moment: false
+    why: "the equilibrium as a held picture"
+    built: "closer on the shortcut queues from 'so everyone picks' (billboard sinks), then the whole jam on 'loses'."
+
+  - beat: B05.1
+    scene: s05_sting
+    t: [110.28, 9.33]
+    vo: "Now close the shortcut. Drivers split up again, the bridges drop to 20 minutes, and your trip is back to 65."
+    intent: "payoff: undo it"
+    camera: "low along the shortcut as the barriers slam; pull back to the wide view for 20, 20 and 65 (still 9_back65)"
+    composition: {STAGE: "whole town, barriers on the shortcut", TOP: "billboard, one row"}
+    signs: "still 9_back65"
+    motion:
+      - "[close the shortcut] 0.50: three rows of the striped barriers of frame 0 drop across the shortcut (both ends and the middle, over the 0) and slam; the painted 0 and the mint strips go dark"
+      - "1.3-2.9: pause, cars on the shortcut drive off it; sun warms again"
+      - "[split up] 3.08: the stream divides left and right; decks turn green, queues dissolve"
+      - "[20 minutes] 5.38: both signs drop three lit places and roll to 20 in green"
+      - "[back to 65] 7.93: the billboard shows one row, 20 + 45 = 65, total in green (8.41)"
+    light: "key back to full, warm"
+    enter: [barriers, bridge_signs, billboard]
+    exit: []
+    sfx: "the same slam as frame 0; release, music returns"
+    hero_moment: true
+    why: "same verb, same prop as the opening"
+    risks: "cars must visibly turn off past the first barrier so the north bridge does not look shut too (review_c10)"
+    built: "no cones; bridge signs down while the camera is low on the closing shortcut, back up in the wide view."
+
+  - beat: B05.2
+    scene: s05_sting
+    t: [119.86, 6.26]
+    vo: "It's called Braess's Paradox, and it helps explain 42nd Street, when it closed for Earth Day."
+    intent: "name it, return to New York"
+    camera: "low behind the shortcut, the name sign against the sky; cut-free descent into 42nd Street (positions: board/lookdev.py)"
+    motion:
+      - "[Braess's Paradox] 0.64: the trip sign flips over into a green sign: BRAESS'S PARADOX"
+      - "3.4: the name fades"
+      - "[42nd Street] 3.61: the town sinks, the towers rise; the sign 'W 42 ST' swings up; the middle street is closed and empty"
+      - "5.0-6.5: parallel streets flow freely"
+    overlays: "green name sign on the big sign's posts"
+    enter: [name, city]
+    exit: [name, town]
+    sfx: "airy chord; city bed returns"
+    why: "the name comes only once the viewer cares"
+    built: "the name sign stands up on its own posts behind the shortcut (no flip from the trip sign); town to city mirrors the opening swap."
+
+  - beat: B05.3
+    scene: s05_sting
+    t: [126.37, 4.29]
+    vo: "Sometimes, the cure for traffic is one road less."
+    intent: "the line a friend repeats; loop"
+    camera: "drift across the closed street; ease to exactly the frame-0 view (positions: board/lookdev.py)"
+    motion:
+      - "0.0-3.2: closed middle street, traffic flowing past on parallel streets and cross avenues"
+      - "[one road less] 2.84: the barriers flash once; the street stays closed and clear while the word lands"
+      - "4.3-4.86 (after the line): the barriers lift and cabs rush back, reaching the frame-0 jam on the last frame (loop)"
+    enter: [cars]
+    exit: []
+    sfx: "traffic bed matches the first frame"
+    why: "last frame equals frame 0, so the loop restarts the story"
+    built: "seen from high enough to show the side streets running past the closed one, a stream of cabs on the near cross avenue; barrier lamps flash on 'one'; barriers lift on 'less' and the cabs rush back to frame 0. The video runs 0.9 s past the line for the loop."

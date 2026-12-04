@@ -1,0 +1,72 @@
+# Gate state and settings for airplane-lift.
+
+[video]
+slug = "airplane-lift"
+title = "Why Airplane Wings Really Lift"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"
+voice = "Sadaltager"
+model = "gemini-3.8-flash-tts"
+style = "Read the transcript exactly as written, word for word, nothing added. Narrating a short science video for curious viewers. Warm, confident and conversational. Natural pace; let key words land; brief pauses at commas and full stops. Questions sound like genuine questions."
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["wrong", "down", "downward", "up", "tilt", "tilted", "upside"]   # drawn in gold
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-26 (angle 1: Myth-Busting Wind Tunnel)"
+B_script = "approved 2026-11-26; beats reordered and approved 2026-11-27"
+C_storyboard = "approved 2026-11-27"
+E_final = "approved 2026-11-27 (deliver/youtube.mp4 with mix v4 and the poster cover)"   # re-deliver with deliver_fix.py, not `vid deliver`
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [cover] and [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # approved poster cover (short-deliver)
+
+[metadata]
+titles = [
+  "Why airplane wings really lift",
+  "What school got wrong about flying",
+  "How can a plane fly upside down?",
+]
+description = """The school story says air splits at the front of a wing and the top air has to race to meet the bottom air at the back. It doesn't happen: on a lifting wing the top air gets to the back well before the bottom air.
+
+What holds the plane up is that the wing, tilted into the airflow, bends the air downward, and the air pushes the wing up. The same bending speeds up the air on top and lowers the pressure there, while higher pressure pushes from below: two descriptions of one force. It is also why a flat paper plane flies, and why a stunt plane can fly upside down with its nose tilted up. Even a small single-engine plane throws over three tons of air downward every second.
+
+The wind-tunnel airflow is computed from the ideal (potential) flow around the wing and drawn as smoke; the models and sets were built for this video."""
+instagram = """Why do airplanes really fly? Not because the top air races to catch up. The tilted wing throws air down, and the air pushes the wing up."""
+hashtags = ["#physics", "#aviation", "#aerodynamics", "#airplane", "#science", "#shorts"]
+music_credit = 'Original beat built from sampled drums: "Acoustic Kit Two Handed" (Renoise, CC0), Mixkit sound effects (Mixkit Free License) and a public-domain cymbal from Wikimedia Commons.'
+
+
+[mix]                 # run sound/make_beat.py first (it writes the stems and both TOMLs)
+sfx_cues = "sound/sfx_air.toml"
+music_automation = "sound/music_automation_beat.toml"
+bed_db = 14.0          # beat level before ducking, dB under the voice
+duck_db = 3.0
+attack = 0.15
+release = 0.4
+fade_in = 0.0
+fade_out = 0.0
+loop = true

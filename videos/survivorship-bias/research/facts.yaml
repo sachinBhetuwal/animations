@@ -1,0 +1,120 @@
+# Every claim the video may speak or show. Page numbers are the printed pages of CRC 432.
+- id: F1
+  claim: >-
+    Abraham Wald was a Jewish mathematician, born in 1902 in Austria-Hungary (now Romania), who
+    left Austria for the United States in 1938.
+  sources: [mactutor-wald, wiki-wald]
+  verified: true
+  wording: "'Abraham Wald, a mathematician who had fled Nazi-occupied Austria'"
+
+- id: F2
+  claim: During the war Wald worked in the Statistical Research Group at Columbia University.
+  sources: [mactutor-wald, mangel-samaniego, wald-crc432]
+  verified: true
+
+- id: F3
+  claim: >-
+    In 1943 Wald wrote eight memos on estimating a plane's vulnerability from the damage on the
+    planes that returned. They were reprinted in 1980.
+  sources: [wald-crc432, mangel-samaniego]
+  verified: true
+  note: Only the year is known here; no month or day.
+
+- id: F4
+  claim: >-
+    In one of Wald's worked examples, 400 planes fly a mission and 359 come back (so 41 do not).
+  sources: [wald-crc432]
+  check: F4
+  verified: true
+  note: >-
+    pp. 62-65; the memo calls the example hypothetical. 41 is our subtraction. Never present these
+    as real combat records. User (2026-11-25): don't say "made-up numbers" aloud.
+  wording: "Say 'In one of his examples'; keep an 'example numbers' label on screen"
+
+- id: F5
+  claim: The returning planes in that example carry 202 hits in all.
+  sources: [wald-crc432]
+  check: F5
+  verified: true
+  note: p. 64.
+
+- id: F6
+  claim: >-
+    The engines are about 27% of the target area (35 of 130 sq ft) but took 39 of the 202 hits
+    seen on survivors (19%).
+  sources: [wald-crc432]
+  check: F6
+  verified: true
+  note: >-
+    pp. 63-65. The example plane has two engines. Area means the area facing the attack; it is not
+    skin area.
+
+- id: F7
+  claim: >-
+    If an engine hit were no more dangerous than any other, the survivors' engines would show
+    about 54 of the 202 hits. They show 39.
+  sources: [wald-crc432]
+  check: F7
+  verified: true
+  note: >-
+    Our arithmetic on Wald's numbers, under his assumption that hits fall in proportion to area.
+    Do not say the 15-hit gap is the number of hits the lost planes took.
+  wording: "'You'd expect about 54'"
+
+- id: F8
+  claim: >-
+    Wald's estimate in that example: one hit downs the plane with probability .39 on an engine,
+    .15 on the fuel system, .05 on the fuselage and .02 elsewhere.
+  sources: [wald-crc432]
+  check: F8
+  verified: true
+  note: >-
+    p. 65, printed figures. He rounds the overall value to .850 first; unrounded, fuselage comes
+    out .06 and fuel .16, with the same ranking. Hypothetical data.
+  wording: "'about 2 times in 5' (engine) and 'about 1 in 20' (fuselage)"
+
+- id: F9
+  claim: >-
+    With those figures, about 7 in 10 of the lost planes were brought down by an engine hit.
+  sources: [wald-crc432]
+  check: F9
+  verified: true
+  note: Our derivation, not printed in the memo. Optional line; on screen mark it as an estimate.
+  wording: "'by these figures, about 7 in 10'"
+
+- id: F10
+  claim: >-
+    Engines did not have the fewest holes in raw count (the fuel system had 31, engines 39). The
+    signal is holes compared with size.
+  sources: [wald-crc432]
+  check: F10
+  verified: true
+  note: Never say 'armour where there are no holes' or 'engines had the fewest holes'.
+  wording: "'fewer holes than their size predicts'"
+
+- id: F11
+  claim: >-
+    The well-known picture of a plane covered in red dots is a modern illustration with
+    hypothetical data, not a wartime record.
+  sources: [commons-diagram, moll-dots]
+  verified: true
+  note: >-
+    McGeddon's 2016 Commons image, outline based on a Lockheed PV-1 Ventura, CC BY-SA 4.0. We draw
+    our own plane and dots, and do not call any picture 'Wald's diagram'.
+
+- id: F12
+  claim: >-
+    Survivorship bias is judging from only what made it through a selection, and overlooking what
+    did not.
+  sources: [wiki-survivorship, cfi-survivorship]
+  verified: true
+  note: Wald did not name it. Say 'today we call this', and 'classic example'.
+
+- id: F13
+  claim: >-
+    Wald's memos note that conclusions like his can help guide where protective armour should go.
+  sources: [wald-crc432]
+  verified: true
+  note: >-
+    p. 89, about the Part VIII method (a different example). No source opened shows the military
+    moved any armour in WWII; never claim it did, or that lives were saved.

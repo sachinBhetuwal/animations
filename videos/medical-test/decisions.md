@@ -1,0 +1,27 @@
+# Decisions: medical-test
+
+- 2026-12-01: User picked the medical test paradox; wants a strong hook and narration that holds viewers to the end.
+- 2026-12-01: Script draft 3 (after fact check and cold read). 
+- 2026-12-01: User: "Keep every line". Angle and draft 3 wording approved, symptoms line stays, audit fixes stand.
+- 2026-12-01: Gemini Puck take, one request: sound/audition/Puck/take.wav (86.5 s, ~190 wpm by script words; take_check OK). First take (104 s, ~158 wpm) kept in Puck_v1_slow. Vosk doubts at 0:04, 0:24, 0:47. AWAITING the user's listen (Gate B voice).
+- 2026-12-01: User: "Approve voice". Gate B approved: draft 3 wording + Puck take (86.5 s).
+- 2026-12-01: Look 'night desk' (look.py): designed 2D, walnut desk, phone + lab slips, 1,000 pictograms. Stills board/hero_s0*.png and board/shots.yaml shown; AWAITING the user (Gate C step 1).
+- 2026-12-01: User: "Change the look" (night desk rejected, no reason given). Three mock-ups in board/look_options.png (A notebook, B bold poster, C dark glow); AWAITING the pick.
+- 2026-12-01: User: likes the light background, wants a real phone as before and high quality animation. Moved to a lit 3D studio table (board/world3d.py, board/lookdev3d.py): 3D phone, paper cards, 3D figures. Supersedes night desk (look.py colours and shots.yaml wording still to update). AWAITING the user.
+- 2026-12-01: User: "Animate the opening" (light 3D stills approved). Motion preview in board/motion.py.
+- 2026-12-01: Opening preview build/opening_preview.mp4 (14.5 s) shown; AWAITING the user. Friction: voice_cut keyed "%" words differently, so the first render made 2 new Gemini requests (08:21, 08:22); fixed, approved take used.
+- 2026-12-01: User: "good, make the bg a bit different colored, and design the phone's ui better". Lavender table (#C6C0EC; sage and peach in board/bg_options.png), new app screen. build/opening_preview_v2.mp4; AWAITING the user.
+- 2026-12-01: Background: user says "lavender" (files had been left on sage). Opening re-rendered: build/opening_preview_v2.mp4, stills updated. AWAITING the user's verdict on the clip.
+- 2026-12-01: User: "Build the town" (opening v2 accepted). Building scenes/s02_town.py.
+- 2026-12-01: S02 town built (scenes/s02_town.py, sound/s02_track.py): build/s02_preview.mp4 (11.9 s), joined with the opening in build/so_far.mp4 (26.6 s). AWAITING the user.
+- 2026-12-01: User: "Build false alarms" (town accepted). Building scenes/s03_alarms.py.
+- 2026-12-01: S03 false alarms built (scenes/s03_alarms.py, sound/s03_track.py): build/s03_preview.mp4 (11.3 s); build/so_far.mp4 now 38 s. A frame round exactly 100 healthy people shows "1 in 100". AWAITING the user.
+- 2026-12-01: User: "Build the answer" (false alarms accepted). Building scenes/s04_answer.py.
+- 2026-12-01: S04 answer built (scenes/s04_answer.py, sound/s04_track.py): build/s04_preview.mp4 (16.5 s); build/so_far.mp4 now 54.5 s. Guess cards return and "under 10%" turns green; survey shows 61 figures, 47 crossed, on its own card. AWAITING the user.
+- 2026-12-01: User: "Build the ending" (answer accepted). Building scenes/s05_second.py.
+- 2026-12-01: S05 ending built (scenes/s05_second.py, sound/s05_track.py); loops to frame 0. Full draft build/full_preview.mp4 (1080x1920, about 83 s). AWAITING the user. Not done: vid qa, final mix, independent video review, deliver package.
+- 2026-12-01: Checks run: vid qa (build/final/mixed.mp4) no blockers, seams < 2/255, loop 1.13; independent video review FAIL (qa/review_final.md). Pipeline now: scenes/s01_guess.py added, vid render final, sound/master.py instead of vid mix. Fixes AWAITING the user (qa/issues.md).
+- 2026-12-01: User: "Keep opening, fix rest". Review bugs fixed (lower drops, wider wide shots, eleven behind "useless?", teal ripple, poised scanner, extra hops). New draft build/full_preview_v2.mp4; vid qa no blockers. No second review round. AWAITING the user (Gate E not recorded; deliver not run).
+- 2026-12-01: User: "Make upload package". deliver/ built (youtube.mp4, instagram.mp4, cover.png, captions.srt, metadata.md), QA no blockers, decodes clean. Cover "99% SICK?" (board/thumb.py, thumb_letter.py) NOT yet approved. Gate E AWAITING the user. Nothing uploaded.
+- 2026-12-01: User: "Approve both". Gate E approved: deliver/ video and cover "99% SICK?". Removed the generic CC BY checklist line from metadata.md (own soundtrack). Nothing uploaded.
+- 2026-12-01: User: "Save it as usual": deliver/ copied to ~/Videos/medical-test/ (checked byte for byte).

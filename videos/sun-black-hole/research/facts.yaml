@@ -1,0 +1,30 @@
+# Quick fact check 2026-11-30. Sources came from web-search summaries; the pages were not opened.
+facts:
+  - id: F1
+    claim: A black hole with the Sun's mass has an event horizon of about 3 km radius (about 6 km across).
+    check: "2*G*M/c^2 with G=6.674e-11, M=1.989e30, c=2.998e8 -> 2954 m"
+  - id: F2
+    claim: >
+      Replace the Sun with a black hole of the same mass and the gravity at Earth's distance is
+      unchanged, so Earth's orbit and year are unchanged. True everywhere outside the old Sun's
+      radius; far inside it the pull is much stronger than the Sun's ever was, and very close to
+      the horizon (under about 9 km from the centre) no stable orbit exists.
+    sources:
+      - https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page26.html
+      - https://chandra.si.edu/graphics/resources/illustrations/shareables/astrofacts12A.pdf
+  - id: F3
+    claim: The real Sun cannot collapse into a black hole; it has too little mass. The video is a what-if.
+    sources:
+      - https://science.thewire.in/?p=372868
+  - id: F4
+    claim: >
+      Without sunlight the surface cools, photosynthesis stops and most life dies. Not every
+      living thing: deep-sea vent and deep underground life do not depend on sunlight and could
+      persist far longer. The last sunlight would arrive about 8 minutes 20 seconds later.
+    sources:
+      - https://supernova.eso.org/exhibition/images/solarsystemlayout-GC
+  - id: F5
+    claim: Earth is about 93 million miles (150 million km) from the Sun and takes about 365 days per orbit.
+wording:
+  - say "going around", not "rotating"
+  - the pull depends on mass AND distance; neither changes in this what-if

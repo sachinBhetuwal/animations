@@ -1,0 +1,54 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "braess-long"
+title = "Why Closing a Road Can Make Traffic Faster (Braess's Paradox, long form)"
+length_seconds = [300, 600]   # soft range, not a target: length follows the approved ideas
+max_seconds = 660            # hard limit (QA fails here)
+format = "16:9"   # first horizontal long-form video: kit/layout.py, short.py, deliver.py are still 9:16 (NOTES.md)
+
+[voice]
+backend = "gemini"    # final: sound/voice_take.py (Puck, two halves) + sound/even_pace.py
+voice = "Puck"
+rate = "+0"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "none"        # 16:9 long form: no burned-in captions; captions.srt is uploaded to YouTube
+keywords = []         # drawn in gold, hand-picked once the script is written
+
+[profiles.draft]
+size = [960, 540]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [1280, 720]    # 720p30 final; delivery upscales to 1920×1080
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-29 (angle 1: Your new shortcut)"
+B_script = "approved 2026-11-29 (draft 3 + Gemini Puck take, rushed beats slowed to <=180 wpm: build/readthrough_gemini_paced.wav, 10:05)"
+C_storyboard = "approved 2026-11-29 (stills board/hero_sheet.png + hook preview board/motion_hook.mp4; fix in Build: cars vanishing at junctions)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)
+
+[metadata]
+titles = ["Why Closing a Road Can Make Traffic Faster",
+          "The City Added a Road. Everyone Got Slower.",
+          "One Road Less: Braess's Paradox, Explained"]
+description = """Your drive to work takes 65 minutes. Then the city opens a brand-new shortcut, and tomorrow everyone's drive takes 80. No crash, no roadworks, not one extra car.
+
+This is Braess's paradox: why adding a road can make every trip slower, why closing it again gives everyone their time back, and the same trick in a weight hanging from two springs. Then the real cities (Stuttgart, New York, Seoul), and how bad it can ever get."""
+instagram = """The city opened a shortcut. Every driver got 15 minutes slower. Nobody did anything wrong. This is Braess's paradox."""
+hashtags = ["#math", "#braessparadox", "#traffic", "#gametheory", "#physics"]
+music_credit = "Original soundtrack and sound effects, synthesised for this video (no third-party music)."

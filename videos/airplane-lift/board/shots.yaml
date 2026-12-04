@@ -1,0 +1,481 @@
+# THE shot plan (Gate C). Times and "word@s" cues from build/readthrough.json (final voice); "@s" =
+# seconds after the beat starts. Units: scene units, z up, air blows +x, the wing's quarter chord at
+# the origin, chord 4.4. Camera: phi from +z, theta azimuth (-90 = dead side-on), z = zoom,
+# fd = focal distance, pin = world point -> STAGE_CORE centre. Easing: smooth, in3, out4, back, linear.
+# Code: flow.py (air), fiber.py (smoke), tunnel.py (room, wing, marks), aircraft.py, lake.py,
+# skies.py. Stills: board/lookdev.py.
+
+global:
+  quality_bar: >-
+    Lit 3D props in real places (a working wind tunnel, an open sky over a cloud sea, a lake). The
+    air is always visible as fine fibre-like smoke that moves with the true flow. Something new
+    happens at least every 1.2 s; camera moves land on bracketed words.
+  environment: >-
+    Tunnel: far wall of perforated acoustic panels in bolted steel frames (no height scale: user choice), steel
+    floor plates with vents, ceiling light strips, steel ribs, a brass-nozzled smoke rake upstream. The wing is mounted on a bolted turntable in the far
+    wall, throwing a shadow down and along that wall (strong before the smoke starts, half strength under it,
+    with a dark contact patch at the root) and a soft one on the floor. The rake and the paper
+    plane's sting stand on bolted base plates with a dark contact patch (tunnel.footing).
+    Sky (B01.2, B03.6): sky/clouds.c volumetric cloud sea on a camera-facing card. Lake (B03.3):
+    lake.py (water, far shore, sky, wooden canoe and paddle).
+  lighting: >-
+    Tunnel (tunnel.lights; user choice 2026-11-26 "warm light on wing"): the far wall darker with a warm
+    pool baked behind the wing, falling off to the edges; strip-light panorama (0.55), warm key from
+    upper front with shadows (2.1), warm point light by the wing (22), amber rim from the right (0.7),
+    dim blue bounce (0.3). Sky: skies.flight_lights. Camera: agx, exposure 1.2, bloom 0.08, SSAO 0.5.
+  materials: >-
+    Wing: brushed aluminium (metallic 0.85, rough 0.30) with panel seams, rivets, black de-icing
+    boot, red chord stripe, gold/black check band, red-and-white banded underside (seen only when
+    inverted); dark bolted end cap with a pale profile rim. Smoke, arrows, dashed guides, glows: unlit.
+  flow_rules: >-
+    Smooth like a fluid simulation, never wavy or curly (user, 2026-11-27): the exact flow solution carries long
+    filaments that spread a little with age and melt into a thin soft band behind the tail.
+    No drawn streamlines (user). Smoke thins where it would paint over the wing (fiber veil: 72 % in side views,
+    about 93 % in the 3/4 views). One main smoke sheet at y -0.95 (side views) plus a faint far sheet
+    in 3/4 views. Strands slide along time-of-flight at 2.2 flight-seconds per video second, so air
+    over the top visibly runs faster. When air is thrown down (B03.4, B04.1, B04.3, B04.4) the smoke is focused (fiber focus 1): bright and calm
+    in the air that passes close to the wing, thin elsewhere, so the bend itself shows. Dyed puffs (gold top, cyan bottom) are windows in time of
+    flight: their shapes are the potential-flow solution, never keyframed.
+  motifs:
+    - "gold = air over the top and the lift arrow; cyan = air underneath"
+    - "dashed diagram = the school story (a claim); smoke = what really happens"
+    - "red = wrong (cross, finish line)"
+    - "thin white down arrows, under the bent smoke = air thrown down"
+    - "one wing persists from frame 0 to the loop"
+  transitions: >-
+    No cuts inside the tunnel. Sky and lake excursions open with a 0.35 s match-move wipe: the camera
+    whips along the flow (x) and the new set slides in from the right, and back the same way. Loop:
+    B04.4 ends exactly on frame 0.
+  camera_language:
+    - "hook and loop: 3/4 view phi 78, theta -70, fd 20"
+    - "explaining: near side view phi 85.5, theta -83, fd 34 (a true cross-section with a little depth)"
+    - "orbit under 6 deg/s while captions are read; wing at least 60 % of STAGE_CORE width"
+    - "geometry never rescaled; the camera moves"
+  hold: 0.1
+  render_cost: >-
+    Lake: about 4 s a frame at 720p (water mesh), about 10 min for B03.3. Wing, room and rake built once. Smoke repainted every frame (2400 x 1770 sheet, about 2 s a frame
+    in numpy; final renders use 100 px per unit, about 0.8 s: 87 s of video about 35 min). Flow maps
+    solved once per wing pose (8 s, cached); pitching shots crossfade between poses 1 deg apart.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.0, 4.0]
+    vo: "The reason you were taught airplanes fly is completely wrong."
+    intent: "the familiar longer-path picture is broken in front of you"
+    composition: {STAGE: "wing in 3/4 view, ~85 % of width", CAPTION: kit}
+    set: "tunnel, wing at 8 deg, smoke already streaming (frame 0 moving)"
+    camera: "frame 0 phi 80, theta -74, z 1.12, pin (0.35,0,-0.3) -> hero phi 78, theta -70, z 1.2 over 0-4.0, out4"
+    motion:
+      - "@0.0-1.1 smoke races left to right; camera pushes in"
+      - "[reason you were taught] @0.09-1.1: a pale dashed 'longer path' draws itself in a high arch clear of the wing (1.2 u above the profile), nose to tail"
+      - "cue airplanes@1.14: a gold dot runs along the dashes 1.14-2.2"
+      - "[completely wrong] @2.64: the dashed path turns red, jolts @2.64, snaps in the middle @3.0, the halves fly apart into open air (the rear one carried up and downstream, never onto the skin); red cross slams in @3.42 (back), camera shakes 0.15 s"
+    light: "key +25 % flash on the snap, 0.12 s"
+    media: none
+    overlays: none
+    enter: [wing, smoke, path, cross]
+    exit: ["path and cross: shatter into dashes blown downstream, 4.0-4.7"]
+    transition_in: "frame 0 (matches the last frame)"
+    transition_out: "continuous: the camera swings round to the side view"
+    sfx: "wind bed; snap; low hit on 'wrong'"
+    hero_moment: true
+    risks: "dashes must sit over the cut end, not float"
+    why: "the hook attacks a picture the viewer already owns"
+    stills: [key_B01.1_a, key_B01.1_b, hero_s01]
+    built: "approved preview code; at the break every red piece now rises as it blows away, so none crosses the wing (review_c6)"
+
+  - beat: B02.1
+    scene: s01_hook
+    t: [4.25, 7.39]
+    vo: "In school, you probably heard the race story: air splits at the front, the top air has to race to meet the bottom air at the back."
+    intent: "state the myth fairly, as a diagram"
+    composition: {STAGE: "cross-section, wing ~75 % of width", CAPTION: kit}
+    set: "side view, smoke dimmed to 45 %"
+    camera: "side view z 1.05 -> 1.14, pin (0.95,0,-0.1), smooth over 0-3.0; then held with a 2 deg orbit"
+    motion:
+      - "[In school] @0.15: camera swings from 3/4 to side view 0.15-1.6"
+      - "cue story@1.98: smoke dims to 45 %"
+      - "[air splits at the front] @2.84: two dots (gold, cyan) arrive at the nose and part @3.48; their dashed routes draw behind them"
+      - "[race to meet the bottom air] @5.49: finish line drops in @5.49; dots run level, both to the line, arriving together @6.96 with a ping; routes complete"
+    light: none
+    media: none
+    overlays: none
+    enter: [two dots, routes, finish line]
+    exit: []
+    transition_in: "continuous from the hook: one camera swing from 3/4 to side view; wing near end eases from y -1.9 to -0.75 and the smoke sheet from y 0.1 to -0.95 during it"
+    transition_out: "held: the dots sit on the line"
+    sfx: "ticking race; ping at the finish"
+    hero_moment: false
+    risks: "the diagram must read as a claim, not as the real flow (dashed vs smoke)"
+    why: "B02.4 replays the same nose and line with real air"
+    stills: [key_B02.1_a, key_B02.1_b]
+    built: ""
+
+  - beat: B02.2
+    scene: s01_hook
+    t: [11.89, 2.67]
+    vo: "Sounds neat. Except it doesn't happen."
+    intent: "the story is simply false"
+    composition: {STAGE: "same", CAPTION: kit}
+    set: "dots on the finish line, routes drawn"
+    camera: "held; 0.2 s punch-in (z 1.2 -> 1.28) on 'doesn't'"
+    motion:
+      - "[Sounds neat] @0.04: the dots pulse twice, routes brighten"
+      - "[Except it doesn't happen] @1.01: everything freezes (smoke too) @1.01; cracks run along the routes @1.67; they shatter into dashes @1.85; red cross slams over the line @2.21; shards blow downstream"
+    light: "red flash 0.1 s on the cross"
+    media: none
+    overlays: none
+    enter: [cross, shards]
+    exit: ["dots, routes, line, cross: blown away by 2.67, into the whip"]
+    transition_in: "continuous"
+    transition_out: "shards blow downstream, whip along +x into the sky"
+    sfx: "record stop; glass break; hit"
+    hero_moment: false
+    risks: ""
+    why: "one clean break before showing the truth"
+    stills: [key_B02.2_a, key_B02.2_b]
+    built: "punch zoom 1.14 -> 1.23 (the approved framing is z 1.14); cracks run from the nose as the dashes tilt and open; every shattered piece leaves on its own side of the wing, near the nose straight out (build review 1); the red X sits on the finish point where the dots met"
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [14.81, 5.63]
+    vo: "If that were true, how do flat paper planes fly? How do jets fly upside down?"
+    intent: "two things everyone has seen contradict it"
+    composition: {STAGE: "paper dart, then jet, one at a time, ~75 % of width", CAPTION: kit}
+    set: "open sky over the cloud sea"
+    camera: "chase on the dart phi 64, theta -112, z 1.28 over skies 'open' (mostly blue sky behind), drifting 4 deg/s; swing to phi 76, theta -108, z 1.05 on the jet @3.4"
+    motion:
+      - "@0.0-1.1 sky rushes in; clouds scroll"
+      - "[how do flat paper planes fly] @1.18: paper dart arrives from the right with the new sky (nose first), bobbing, banking 12 deg; pale vapour fibres stream off its wings"
+      - "cue paper@2.05: the dart tips nose-up 7 deg and climbs"
+      - "[jets fly upside down] @3.91: jet shoots through, rolls 180 deg 3.91-4.77, holds inverted 4.77-5.6 with vapour fibres off both tips"
+    light: "skies.flight_lights day"
+    media: none
+    overlays: none
+    enter: [paper dart, jet, vapour]
+    exit: ["dart: flies on out of the left side @3.0-3.55", "jet: flies out left at beat end"]
+    transition_in: "whip from the broken race story"
+    transition_out: "whip back to the tunnel, landing on the rake view with the smoke off"
+    sfx: "paper flutter; jet pass"
+    hero_moment: false
+    risks: "both models seen close: asset stills first"
+    why: "concrete counter-examples the video pays off in S04"
+    stills: [key_B01.2_a, key_B01.2_b]
+    built: "jet tip vapour redrawn as two crossing soft many-fibred wisps per tip, no twist (build review 1); jet trails start at the tip tanks' tails and stay there through the roll (build review 2); the sky is rendered wider and the clouds stream about 4x faster"
+
+  - beat: B02.3
+    scene: s02_myth
+    t: [20.69, 2.15]
+    vo: "Watch what actually happens in a wind tunnel."
+    intent: "now the real experiment"
+    composition: {STAGE: "rake left, wing centre", CAPTION: kit}
+    set: "smoke off"
+    camera: "phi 82, theta -66, z 0.92, pin (-0.3,0,-0.1) -> side view race framing, 0.46-2.15, smooth"
+    motion:
+      - "cue Watch@0.04: rake nozzles glow in a top-to-bottom run 0.04-0.6"
+      - "[actually happens] @0.67: smoke bursts from the nozzles and floods downstream, front reaching the tail @1.8"
+      - "cue tunnel@1.81: smoke wraps the wing and bends behind it"
+    light: "key ramps from 60 % to 100 % as the smoke starts"
+    media: none
+    overlays: none
+    enter: [smoke]
+    exit: []
+    transition_in: "whip from the sky"
+    transition_out: "arrives in the race framing"
+    sfx: "valve hiss; fan spool-up"
+    hero_moment: false
+    risks: "advancing smoke front uses fiber upto"
+    why: "the audience watches the evidence start"
+    stills: [key_B02.3_a, key_B02.3_b]
+    built: "camera ends wider (z 0.95, pin x 0.3) so the puff arrives whole; the smoke front is carried by the flow's own clock with a soft edge; smoke dims 2.1-3.1 s across the seam; a second sheet fills the gaps in the arriving smoke front and softens its edge (build review 4)"
+
+  - beat: B02.4
+    scene: s02_myth
+    t: [23.09, 6.44]
+    vo: "Air over the top doesn't wait to catch up. It rockets past the tail long before the bottom air gets there."
+    intent: "the top air wins by a mile"
+    composition: {STAGE: "same race framing", CAPTION: kit}
+    set: "full smoke at 60 % density, finish line back"
+    camera: "side view, z 1.14, pin x eases 0.95 -> 1.22 so the gold puff stays inside x 880; slow push on it after 3.0, back out 4.9-6.4"
+    motion:
+      - "@0.0-0.9 a gold-and-cyan puff leaves the rake as one"
+      - "[Air over the top doesn't wait] @0.04: finish line drops in @0.34; puff splits on the nose @1.18"
+      - "cue wait@1.57: gold surges up the curve, cyan crawls underneath"
+      - "[rockets past the tail] @3.04: gold crosses the line @3.6 with a flare and ping; line flashes"
+      - "puffs are time-lines about 4.5 u tall at 0.32 background density; cue before@4.87: camera pulls back showing cyan still under mid-wing; cyan crosses @6.1 with a dull tick"
+    light: "gold flare on crossing"
+    media: none
+    overlays: none
+    enter: [puffs]
+    exit: ["puffs: stream off right", "finish line: fades"]
+    transition_in: "continuous"
+    transition_out: "puffs gone, smoke returns to full"
+    sfx: "whoosh up; ping; late dull tick"
+    hero_moment: true
+    risks: "time map: puff time of flight = 2.2 x video time, nose at 1.18, gold at the line 3.6"
+    why: "the single most convincing image against equal transit (Babinsky's smoke pulses)"
+    stills: [key_B02.4_a, key_B02.4_b, hero_s02]
+    built: "puff clock slows so gold reaches the line on 3.6 and cyan on 6.1 (1.4 then 0.9 flight-s per s); the background smoke runs on the same clock; puff shows whole from 0.0-0.8 s; finish line drops at 0.7; pull-back to z 0.88, pin (2.2, 0, 0.7) 4.3-5.5 keeps gold in frame; full smoke returns in B03.1; pull-back moved to 3.9-5.1 so gold stays clear of the button rail; air stays at about half density while the puffs race"
+
+  - beat: B03.1
+    scene: s03_deflect
+    t: [29.78, 4.61]
+    vo: "So what actually holds a plane up? Look at the tilt of the wing."
+    intent: "the tilt is the thing to watch"
+    composition: {STAGE: "cross-section", CAPTION: kit}
+    set: "wing eases to zero-lift (-3.9 deg) so the smoke leaves level"
+    camera: "side view z 1.28 -> 1.22, pin (0.75,0,-0.1); push to z 1.34 on 'tilt'"
+    motion:
+      - "[So what actually holds a plane up] @0.04-2.0: wing rotates down to level 0.3-1.6, wake straightens; wing bobs, sags 0.25 u on 'up?'"
+      - "[Look at the tilt of the wing] @3.07: level dashed reference draws @3.1; wing pitches to +8 deg 3.46-4.4 (back), gold chord line grows with it, opening away from the level line; smoke bends behind"
+    light: none
+    media: none
+    overlays: "level reference and chord line (diagram lines; no arc or wedge)"
+    enter: [reference line, chord line]
+    exit: ["lines: fade at beat end"]
+    transition_in: "continuous"
+    transition_out: "camera pulls back toward the wake"
+    sfx: "servo whine on the pitch"
+    hero_moment: false
+    risks: "pitching needs flow maps every 1 deg, crossfaded"
+    why: "cause shown before effect"
+    stills: [key_B03.1_a, key_B03.1_b]
+    built: "starts from B02.4's wide view; sag deepened to 0.65 u and caught with overshoot"
+
+  - beat: B03.2
+    scene: s03_deflect
+    t: [34.64, 7.55]
+    vo: "As the wing slices forward, both its curved top and its angled bottom bend a giant river of air downward."
+    intent: "top AND bottom turn the air"
+    composition: {STAGE: "wing plus wake, shifted left", CAPTION: kit}
+    set: "wing at 8 deg"
+    camera: "side view z 1.22 -> 1.1, pin (0.75,0,-0.1) -> (1.1,0,-0.3), 1.8-5.0, smooth"
+    motion:
+      - "[As the wing slices forward] @0.04: streaks speed up, camera tracks 0.5 u"
+      - "[both its curved top] @1.81: gold dye floods the strands over the top from the left to the nose, then along the curve by 3.1"
+      - "[and its angled bottom] @3.19: cyan dye floods underneath 3.19-4.4"
+      - "[bend a giant river of air downward] @4.57: both dyes pour past the tail and bend down 4.57-6.4; the wake brightens into one broad sheet; @6.94 the whole sheet surges"
+    light: none
+    media: none
+    overlays: none
+    enter: [dyes, bright wake]
+    exit: ["dyes: wash out downstream at beat end"]
+    transition_in: "continuous"
+    transition_out: "whip down the wake into the lake"
+    sfx: "rising wind swell"
+    hero_moment: false
+    risks: ""
+    why: "answers the 'only the bottom' misconception"
+    stills: [key_B03.2_a, key_B03.2_b]
+    built: "gold and cyan have their own advancing fronts on one dye sheet; white smoke never drains: only the dye advances, on the one sheet, carried by the flow's clock; gold front sets off at 0.75 behind a bright pulse down the wake; the smoke's fibres show through the dye bands"
+
+  - beat: B03.3
+    scene: s03_deflect
+    t: [42.44, 5.09]
+    vo: "Think of paddling a boat: push water backward, and the water pushes you forward."
+    intent: "an everyday action and reaction"
+    composition: {STAGE: "canoe side and paddle blade", CAPTION: kit}
+    set: "lake.py"
+    camera: "locked-off, low beside the stern (lake.setup: phi 78.4, theta -102, horizon at y 560 px); the lake is painted for this view, so the paddle and canoe carry the motion"
+    motion:
+      - "[paddling a boat] @0.49: paddle swings in and bites the water 0.49-1.4, splash"
+      - "[push water backward] @1.75: blade sweeps back 1.75-3.0, foam and fine spray streaks fly right; cyan arrow grows @2.35"
+      - "[water pushes you forward] @3.43: canoe surges left 3.43-5.0, bow wave; thin straight gold arrow grows on the dark planking from the stern toward the paddle shaft, pointing left, @3.91 and rides with the boat"
+    light: none
+    media: none
+    overlays: "two diagram arrows"
+    enter: [lake set]
+    exit: ["lake: whip back"]
+    transition_in: "whip along the wake"
+    transition_out: "whip back to the tunnel, arrows keeping their directions"
+    sfx: "paddle dip; water rush"
+    hero_moment: false
+    risks: "no person: the shaft leaves the top of frame and the canoe interior stays hidden"
+    why: "user asked for this analogy"
+    stills: [key_B03.3_a, key_B03.3_b]
+    built: "the canoe's surge is the stroke's own glide; the arrows grow on their words"
+
+  - beat: B03.4
+    scene: s03_deflect
+    t: [47.78, 4.46]
+    vo: "Same physics here. Push air down, and the air pushes the wing up."
+    intent: "lift is the reaction to the downwash"
+    composition: {STAGE: "wing, wake arrows, lift arrow", CAPTION: kit}
+    set: "side view, bright wake"
+    camera: "side view z 1.0, pin (1.4,0,0.1); 2 % push on 'up'"
+    motion:
+      - "[Same physics here] @0.04: smoke focuses onto the air passing the wing (focus 0 -> 1), a pulse runs down the wake"
+      - "[Push air down] @1.36: three white arrows stab down in the wake one after another 1.36-2.3"
+      - "[air pushes the wing up] @2.86: gold lift arrow rises out of the wing 3.0-4.12 (back); wing heaves up 0.3 u @4.12"
+    light: "warm lift of key on 'up'"
+    media: none
+    overlays: "arrows"
+    enter: [down arrows, lift arrow]
+    exit: []
+    transition_in: "whip from the lake"
+    transition_out: "down arrows fade, lift stays"
+    sfx: "three thumps; rising tone"
+    hero_moment: true
+    risks: "arrows inside the button rail at the far right: keep x < 880 px for the first two"
+    why: "the payoff image of the whole video"
+    stills: [key_B03.4_a, key_B03.4_b, hero_s03]
+    built: ""
+
+  - beat: B03.5
+    scene: s03_deflect
+    t: [52.49, 7.19]
+    vo: "Curving that flow also speeds up the air on top, dropping the pressure above while higher pressure pushes from below."
+    intent: "pressure is the same story, not a rival"
+    composition: {STAGE: "cross-section with two pressure clouds", CAPTION: kit}
+    set: "lift arrow stays"
+    camera: "side view z 1.08 -> 1.2, pin back to (0.75,0,-0.1), 0.0-2.0"
+    motion:
+      - "[Curving that flow] @0.04: top strands tint gold and visibly accelerate (2x streak speed) 0.04-3.0"
+      - "cue speeds@1.36: gold streaks race over the crest"
+      - "[dropping the pressure above] @3.46: violet cloud blooms above 3.46-4.5, wing is tugged up 0.15 u"
+      - "[higher pressure pushes from below] @5.29: orange cloud swells below; three orange arrows press up 5.6-6.7; lift arrow thickens"
+    light: none
+    media: none
+    overlays: "pressure clouds (dense, user choice), arrows, 'low' and 'high' lettered beside them (no boxes)"
+    enter: [pressure clouds, push arrows]
+    exit: ["clouds and arrows: fade at beat end"]
+    transition_in: "continuous"
+    transition_out: "whip out of the tunnel into the sky"
+    sfx: "airy suck above; soft thud below"
+    hero_moment: false
+    risks: "glow colours must not turn muddy over smoke"
+    why: "keeps Bernoulli honest"
+    stills: [key_B03.5_a, key_B03.5_b]
+    built: "a gold and a cyan puff race 1.0-3.7 s on 'speeds up'; the steady gold band follows 2.7-3.7; lift arrow drops to 30 % 1.0-3.2 while the puffs pass its foot; air dims less while the puffs race"
+
+  - beat: B03.6
+    scene: s03_deflect
+    t: [59.93, 6.83]
+    vo: "Even a tiny single-engine plane has to throw over three tons of air at the ground every single second."
+    intent: "feel the amount: three huge blocks of air every second"
+    composition: {STAGE: "Cessna in the upper part, three air cubes falling beneath", CAPTION: kit}
+    set: "sky over the cloud sea, true scale: 11.0 m span; 1 t of air = cube of 9.35 m side"
+    camera: "behind the Cessna phi 83, theta -20, fd 60: z 0.69 (pin 0,0,-3.0), span ~55 % of width, through the first cube -> pull back to z 0.47 (pin 0,0,-5.4) 3.4-4.2 as cubes two and three form, ease_in_out_cubic"
+    motion:
+      - "[tiny single-engine plane] @0.34: Cessna flies in, prop spinning, wings rocking"
+      - "cue throw@2.53: faint cool downwash fibres sink and sweep back from the wing into haze, a vortex curling off each tip"
+      - "[over three tons of air] @2.86: three glass cubes of air condense in the falling sheet @3.13 (centre, under the plane) / 3.52 / 4.15 (the first slides up-left, the second lands beside it, the third under both; never overlapping), each lettered '1 ton' on its front face"
+      - "[every single second] @5.41: the three fall away together and the next three condense in their places 5.41-6.4 (one per word)"
+    light: "skies.flight_lights warm"
+    media: none
+    overlays: "'1 ton' lettered on each cube (no boxes)"
+    enter: [Cessna, downwash, cubes]
+    exit: ["all: whip back"]
+    transition_in: "whip"
+    transition_out: "whip into the tunnel, paper dart arriving"
+    sfx: "prop drone; three booms; second tick"
+    hero_moment: false
+    risks: "cube edge 5.4 u at 0.582 u/m (true size beside the span); three cubes cannot fit beside a 55 % span, hence the pull-back to ~40 %"
+    why: "show, then measure: the number is countable volumes at true size (F6)"
+    stills: [key_B03.6_a, key_B03.6_b]
+    built: "wing rock +-15 deg 1.0-2.2; downwash from 1.6; pull-back 3.05-3.75; second cube 3.74; old cubes fall three edges from 5.0 with labels gone by 5.2, new ones 5.45/5.85/6.25; camera bloom off: a propeller blade flared for one frame (build review 4)"
+
+  - beat: B04.1
+    scene: s04_inverted
+    t: [67.01, 4.63]
+    vo: "And that's why a flat paper airplane flies: no curved top needed."
+    intent: "flat wing, tilted, still turns the air down"
+    composition: {STAGE: "paper dart in the smoke, side view", CAPTION: kit}
+    set: "tunnel, thin flat-plate flow"
+    camera: "near side view phi 76, theta -80, z 1.1, pin (1.25,0,0.1) held 0.35 u right of STAGE_CORE centre; whole dart inside the safe width; thin strut to a floor plate"
+    motion:
+      - "[that's why a flat paper airplane] @0.0: dart glides in from the left and settles on a thin sting 0.0-1.6"
+      - "cue flies@2.16: dart pitches 0 -> 8 deg, smoke behind bends down 2.16-3.0"
+      - "[no curved top needed] @2.73: a dashed hump of the 'longer path' appears as one arch clear above the flat wing @3.39 and is crossed out @3.87; the hump dims to 60 % and a lift arrow rises out of the dart's top, a quarter of the way back, @4.2"
+    light: none
+    media: none
+    overlays: "arrow, dashed hump, small cross"
+    enter: [dart, lift arrow]
+    exit: ["dart: leaves right as the wing returns"]
+    transition_in: "whip from the sky"
+    transition_out: "the wing swings in where the dart was"
+    sfx: "paper flutter; pop"
+    hero_moment: false
+    risks: "dart's thin wing must read side-on: keep 10 deg of yaw"
+    why: "pays off the hook's first question"
+    stills: [key_B04.1_a, key_B04.1_b]
+    built: "dart arrives from downstream, nose first; cross 3.55, lift arrow 3.9, dart holds to the beat end; the air takes the dart's shape only where the dart is"
+
+  - beat: B04.2
+    scene: s04_inverted
+    t: [71.89, 4.97]
+    vo: "Flip a stunt plane upside down? The pilot just tilts the nose up into the wind."
+    intent: "inverted flight needs only a nose-up tilt"
+    composition: {STAGE: "wing in side view, banded underside now on top", CAPTION: kit}
+    set: "cambered wing"
+    camera: "phi 80, theta -74, z 1.2, fd 26"
+    motion:
+      - "[Flip a stunt plane upside down] @0.04: wing barrel-rolls 180 deg about the flow axis 0.3-1.7, banded underside swinging up; smoke churns, then leaves going UP (nose is down)"
+      - "cue pilot@2.38: a faint inverted jet silhouette crosses the far wall"
+      - "[tilts the nose up] @3.07: nose pitches from -8 to +12 deg 3.07-4.3 (back); the wake swings from up to down"
+    light: none
+    media: none
+    overlays: none
+    enter: []
+    exit: []
+    transition_in: "wing swings in"
+    transition_out: "continuous"
+    sfx: "whoosh roll; servo"
+    hero_moment: false
+    risks: "during the roll the 2D smoke fades to 30 % and returns"
+    why: "the same wing, so the viewer sees nothing else changed"
+    stills: [key_B04.2_a, key_B04.2_b]
+    built: "the roll turns the wing about mid-span, clear of the turntable, with both ends closed; dart lifts away 0.0-0.55 while the wing arrives from downstream; turntable fades in 0.3-0.85; the jet cue is the sky shot's jet, small, crossing in front of the smoke 2.2-3.9 (a far-wall shadow read as a hole in the smoke); pitch eased over 3.05-4.4, wake brightens as it swings; the jet cue is lit like the tunnel, flown at 0.8 of the lens distance so the wing lamp does not burn it out; the roll passes the flat-on view quicker and keeps more smoke"
+
+  - beat: B04.3
+    scene: s04_inverted
+    t: [77.11, 5.15]
+    vo: "The inverted wing still bends air downward, so lift still points up."
+    intent: "same rule, same lift"
+    composition: {STAGE: "inverted wing, wake arrows, lift arrow", CAPTION: kit}
+    set: "inverted at 12 deg"
+    camera: "phi 81, theta -76, z 1.0, pin (1.35,0,0.1), 0.0-1.5"
+    motion:
+      - "[inverted wing still bends air] @0.25: wake brightens along its downward bend; a gold-cyan puff runs through 0.9-3.0"
+      - "cue downward@2.38: three white arrows stab down"
+      - "[lift still points up] @3.61: gold lift arrow locks on 3.61-4.42 (back) with a click; wing heaves up 0.3 u @4.84"
+    light: "warm lift of key on 'up'"
+    media: none
+    overlays: "arrows"
+    enter: [arrows]
+    exit: ["down arrows: fade at beat end"]
+    transition_in: "continuous"
+    transition_out: "wing starts rolling back"
+    sfx: "three thumps; lock click"
+    hero_moment: true
+    risks: ""
+    why: "mirrors B03.4 so the rule is recognised"
+    stills: [key_B04.3_a, key_B04.3_b, hero_s04]
+    built: "carries B04.2's wake and focus on; air dims only 15 % for the puff; focused smoke keeps half strength away from the wing (also B03.4, B04.4)"
+
+  - beat: B04.4
+    scene: s04_inverted
+    t: [82.51, 4.78]
+    vo: "Not a race across the top, just a tilted wing throwing air at the ground."
+    intent: "one sentence to keep; loop"
+    composition: {STAGE: "wing upright, then the hook view", CAPTION: kit}
+    set: "wing rolls upright"
+    camera: "side view -> hook view (phi 80, theta -74, z 1.12) 3.3-4.78, ease_in_out_cubic"
+    motion:
+      - "[Not a race across the top] @0.04: wing rolls upright 0.0-1.0; the dashed race path flickers over it and is swept away @1.30"
+      - "[tilted wing throwing air] @2.35: down arrows and lift arrow punch in @2.35-3.4, wake surges"
+      - "cue ground@4.33: arrows blow downstream; smoke and camera settle exactly into frame 0 by 4.78"
+    light: none
+    media: none
+    overlays: "arrows"
+    enter: [arrows]
+    exit: ["arrows: gone by the last frame (loop)"]
+    transition_in: "continuous"
+    transition_out: "last frame = frame 0"
+    sfx: "wind bed resolves into the opening"
+    hero_moment: false
+    risks: "smoke phase at the last frame must equal frame 0: puff clock wraps"
+    why: "closes the argument and loops"
+    stills: [key_B04.4_a, key_B04.4_b]
+    built: "the livery stripe returns to the near end at 1.45 s while the wing is seen end on; the smoke clock cross-fades 3.3-4.6 onto the loop clock so the last frame leads into frame 0; hold 0.1; race path 1.0-2.25, after the roll has finished; focus and wake ease off 0.1-0.9; same quicker, smokier roll as B04.2"

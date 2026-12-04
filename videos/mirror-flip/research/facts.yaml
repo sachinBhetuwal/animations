@@ -1,0 +1,40 @@
+- id: M1
+  claim: A flat mirror doesn't swap left with right or top with bottom. It flips one direction only, towards the mirror and away from it; facing it, that's front to back.
+  sources: [baez, wiki-mirror]
+  check: M1
+  verified: true
+  note: directions in the room; a right hand's reflection is a left-handed shape. Side-on, the flipped axis is your left-right.
+- id: M2
+  claim: It looks left-right swapped because we compare it with a person who walked round and turned to face us, and that turn swaps which side their hands are on.
+  sources: [feynman-transcript, gregory]
+  check: M2
+  verified: true
+  note: the most common account, not the only one; say "it looks", never "solved"
+- id: M3
+  claim: Imagine that person got there by flipping head over heels instead. Compared with them, your reflection has left and right in place but head and feet swapped.
+  sources: [mathpages, gregory]
+  check: M3
+  verified: true
+  note: a thought experiment; the reflection never looks upside down by itself. Not Feynman's line.
+- id: M4
+  claim: Writing looks backwards because you turned the page round to show the mirror. On a clear sheet held so you can read it, the mirror shows it reading normally too.
+  sources: [gregory, iflscience, baird]
+  verified: true
+  note: sheet between you and the mirror, you looking through it towards the glass
+- id: M5
+  claim: Point sideways and the reflection points to the same side of the room; point up, up; point at the mirror, it points back at you.
+  sources: [baez, iflscience]
+  check: M5
+  verified: true
+  note: never "the same hand from its point of view"
+- id: M6
+  claim: A mirror on the floor or ceiling flips up and down, by the same rule.
+  sources: [baez, philosophy-now]
+  check: M6
+  verified: true
+- id: M7
+  claim: A card turned to the mirror top over bottom looks upside down, with left and right in place.
+  sources: [gregory]
+  check: M3
+  verified: true
+  note: it is a top-to-bottom mirror image (like a reflection in water), not the word rotated half a turn

@@ -1,0 +1,12 @@
+hero_s01: The Moon looks like it's stuck up there for good,
+hero_s02: time how long the light takes to come back,
+hero_s03: It's the sea.
+hero_s04: it pulls the Moon forward.
+hero_s05: and it swings out higher on the other side.
+hero_s06: that same water is slowly pushing the Moon away.
+key_B01.2_a: The Moon looks like it's stuck up there for good,
+key_B01.2_b: But it's slowly drifting away from us.
+key_B03.2_a: Picture the Earth with no land in the way.
+key_B03.2_b: So the Earth gets pulled away from that far water,
+key_B04.1_a: But the Earth spins once a day,
+key_B04.1_b: and the near one ends up a little ahead of the Moon.

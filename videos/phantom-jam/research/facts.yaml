@@ -1,0 +1,171 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session
+# (2026-11-30: papers read in full by fact-check subagents or by pdftotext here).
+# Math claims are recomputed in checks.py; its PASS line is cited as `check:`.
+
+# --- The ring experiments -------------------------------------------------------------------
+
+- id: F1
+  claim: >-
+    2008 ring experiment (Sugiyama et al.): 22 cars on a flat circle 230 m round, at a driving
+    school track in Gifu, Japan. Drivers were asked to cruise at about 30 km/h and follow the car
+    ahead safely. With no obstacle or bottleneck, a jam of stopped cars formed within about three
+    minutes.
+  sources: [sug08, sug08-video]
+  check: F1
+  verified: true
+  wording: '"Scientists in Japan" / "a 2008 experiment". The paper gives no run date. "About three minutes".'
+  note: The 14M Short already tells this one; use it only as background or skip it.
+
+- id: F2
+  claim: >-
+    2013 follow-up (Tadaki et al., runs on 8-9 Dec 2009): a circle 314 m round inside the Nagoya
+    Dome, identical Toyota Vitz cars (3.885 m long), 52 student drivers told to drive safely in
+    their own manner at a target of 30 km/h. 19 sessions with 10 to 40 cars. With 25 cars or fewer
+    the flow stayed smooth; with 28 or more, jams formed. The paper's example runs: 25 cars all ran
+    smoothly; 30 cars went stop-and-go.
+  sources: [tad13]
+  check: F2
+  verified: true
+  wording: >-
+    "With 25 cars, it flowed. With 30, it jammed." Safe. Do NOT say "exactly at 26" or "every time
+    at 28": 28 and 30 were metastable (some runs flowed, some jammed); the critical density is
+    between 25 and 28 cars (0.08–0.09 cars per metre).
+  note: >-
+    Results published 2013; experiment run in 2009. Say "scientists in Japan", not a year. The
+    cars were not added mid-run: each session started with its own number of cars (25 and 30 were
+    separate runs). "Added five cars" is fair for the comparison; showing it as one continuous run
+    is a dramatisation, so the script should say "with 30" or "run it again with five more".
+
+- id: F3
+  claim: >-
+    On the 314 m circle, 25 cars leave 12.6 m of road per car (about 8.7 m of empty gap after a
+    3.9 m car); 30 cars leave 10.5 m (about 6.6 m gap). Adding five cars took about 2 m from
+    each driver's gap.
+  sources: [tad13]
+  check: F3
+  verified: true
+  note: Arithmetic from the paper's numbers (circumference, car length). Gaps are averages.
+
+- id: F4
+  claim: >-
+    In both ring experiments the jam moved backwards (against the traffic) at about 20 km/h,
+    while every car moved forwards; cars outside the jam drove at about 40 km/h.
+  sources: [sug08, tad13]
+  verified: true
+
+# --- Highways ------------------------------------------------------------------------------------
+
+- id: F5
+  claim: >-
+    On real highways, stop-and-go waves also travel backwards at a nearly constant 15-20 km/h
+    (about 10 mph): about 15 km/h measured on the German A9, 15 ± 5 km/h across many
+    observations, 14.5-17 km/h on the A5 (Germany) and M42 (UK).
+  sources: [tkh06, hs99, reh11, sug08]
+  check: F5
+  verified: true
+  wording: '"about 15 to 20 km/h, roughly 10 mph". Not a law of nature; road and method vary.'
+
+- id: F6
+  claim: >-
+    A wide moving jam can outlive its cause: Kerner & Rehborn observed jams that kept their shape
+    for at least about 50 minutes while travelling back through a 13.1 km stretch of highway.
+  sources: [kr96]
+  check: F6
+  verified: true
+  wording: '"almost an hour", "more than 10 km". Not "hours".'
+
+- id: F7
+  claim: >-
+    The highway tipping point is about 25 cars per km per lane at highway speed (120 km/h), the
+    same as the ring's 0.08-0.09 cars/m once scaled for speed (a car needs about three times the
+    headway at three times the speed).
+  sources: [tad13]
+  check: F7
+  verified: true
+  note: Optional line only. 25 cars/km = one car every 40 m.
+
+- id: F8
+  claim: >-
+    Below a critical density small speed fluctuations die out; above it they grow into a jam. No
+    obstacle is needed; a bottleneck is only one way to push density past the critical value.
+  sources: [sug08, tad13]
+  verified: true
+  wording: '"Past a tipping point, one small slowdown grows instead of fading."'
+
+- id: F9
+  claim: >-
+    Drivers commonly keep time gaps of about 0.9-1 s on German autobahns, about the same as a
+    typical reaction time; that is why a slowdown can grow down the line.
+  sources: [tkh06]
+  verified: true
+  wording: '"over-react a little". No percentage for "brakes harder": none sourced.'
+
+# --- Fixes -----------------------------------------------------------------------------------------
+
+- id: F10
+  claim: >-
+    Ramp meters are traffic signals on freeway on-ramps that control how often cars enter. By
+    keeping entering traffic near the freeway's capacity, they prevent traffic-flow breakdowns.
+  sources: [fhwa-rm, fhwa-rm2]
+  verified: true
+  wording: '"That light on the on-ramp is there to keep the road below its tipping point."'
+  note: FHWA reports benefits by region (e.g. Seattle 50% travel-time cut) as a figure; do not quote numbers.
+
+- id: F11
+  claim: >-
+    Adaptive cruise: Gunter et al. tested seven 2018-model-year cars from two makes (over 1,200
+    miles of driving) and found all seven ACC systems string-unstable. In a real eight-car line, a
+    6 mph slowdown by the lead car grew to a 25 mph slowdown down the line.
+  sources: [gun21]
+  check: F11
+  verified: true
+  wording: >-
+    "In a test of seven cars' adaptive cruise, every one let a small slowdown grow." Do NOT say
+    "worse than humans": the paper does not compare with human drivers.
+
+- id: F12
+  claim: >-
+    Stern et al. 2018 (Tucson): on a ring with about 20 human-driven cars, one car controlled to
+    drive steadily and let its gap grow and shrink dampened the stop-and-go waves; the University
+    of Illinois reported fuel use down by up to 40%.
+  sources: [ste18, uiuc17]
+  verified: true
+  note: The lead researcher says on real roads the benefit would be local (about the 20 cars behind).
+
+- id: F13
+  claim: >-
+    In November 2022, 100 cars with AI-controlled adaptive cruise drove in morning traffic on I-24
+    near Nashville for five days (the CIRCLES test). The team reports it smoothed the waves.
+  sources: [cir22]
+  verified: true
+  wording: '"The team reports…". No savings percentage.'
+
+- id: F14
+  claim: >-
+    Keeping a larger gap and avoiding hard braking is supported by models (Horn's bilateral
+    control) and controlled-car experiments; it is not proven that one ordinary driver can end
+    a jam in everyday traffic. Tailgating makes waves worse.
+  sources: [horn13, ste18, beaty13]
+  verified: true
+  note: Competitors already end on this advice; if used, one line, with this hedge.
+
+# --- Added at script draft 1 (2026-11-30) ------------------------------------------------------
+
+- id: F15
+  claim: >-
+    The 2013 circle was marked out on the flat concrete floor of the Nagoya Dome, an indoor
+    professional baseball stadium (pitching mound and artificial turf removed). Its 314 m length is
+    about three and a half American football fields (100 yards = 91.44 m), so "about three
+    football fields round" is a slight understatement.
+  sources: [tad13]
+  check: F15
+  verified: true
+  wording: '"inside a baseball stadium", "about three football fields round".'
+
+- id: F16
+  claim: >-
+    Two metres lost per gap is about half the length of the cars used (3.885 m Toyota Vitz).
+  sources: [tad13]
+  check: F16
+  verified: true
+  wording: '"about half a car".'

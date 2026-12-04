@@ -1,0 +1,74 @@
+[video]
+slug = "perlin-minecraft"
+title = "Perlin noise: how Minecraft makes mountains"
+target_seconds = 150   # user 2026-11-21: no time pressure, up to 180
+max_seconds = 180
+format = "9:16"
+
+[voice]
+backend = "edge"
+voice = "en-US-AndrewMultilingualNeural"   # approved at Gate B 2026-11-21
+rate = "-8"         # percent; edge's neural voices read ~250-300 wpm at +0
+
+[mix]
+music = "assets/music/voxel_revolution.mp3"   # LICENSES.md (user: more active than Clean Soul)
+procedural_sfx = false   # scenes render voice only; sampled SFX come from sfx_cues
+sfx_cues = "sound/sfx.toml"
+music_automation = "sound/music_automation.toml"   # the score: sound\sound_design.md
+music_start = 0.0
+bed_db = 6.0
+duck_db = 10.0
+attack = 0.25
+release = 0.6
+lift = []   # payoffs are scored in music_automation.toml
+lift_db = 4.0
+fade_in = 0.25
+fade_out = 1.5
+
+[cover]
+poster = "board/poster.png"   # approved poster cover (short-deliver)
+
+[metadata]
+titles = [
+  "How Minecraft makes mountains from noise",
+  "This mountain is one idea, stacked four times",
+  "Perlin noise: the trick behind Minecraft terrain",
+]
+description = """Every Minecraft mountain starts as noise. Random heights give spiky static, so in 1983 Ken Perlin found a better recipe: put a grid on the ground, give every grid point a random slope, and blend the ramps with a smooth S-curve. Stack four layers of that noise, each twice as detailed and half as tall (octaves), and you get hills, mountains and rocks.
+
+A height map can't make overhangs, so modern Minecraft (Java Edition, 1.18+) uses noise in 3D: every block gets a density, stone above zero, air or water below, tilted so there's a ground. Three giant noise maps (continentalness, erosion, peaks and valleys) steer the shape through splines, up to about Y 256. And every one of those maps is octaves of Perlin noise.
+
+Not affiliated with Mojang or Microsoft. Our own blocky look; no game assets.
+Ken Perlin photo: Official GDC (GDC 2010), CC BY 2.0, cropped. https://www.flickr.com/photos/officialgdc/4423237050/
+Sound effects: Kenney (kenney.nl), CC0."""
+instagram = """Every Minecraft mountain is one simple idea stacked four times: Perlin noise. Here's how it works, and what modern Minecraft adds on top (3D density for cliffs and overhangs)."""
+hashtags = ["#minecraft", "#perlinnoise", "#proceduralgeneration", "#math", "#gamedev", "#shorts"]
+music_credit = '"Voxel Revolution" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/'
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.review]
+size = [1080, 1920]
+fps = 30
+preset = "medium"
+crf = 20
+
+[profiles.final]
+size = [1080, 1920]
+fps = 60
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "approved 2026-11-21 (angle 2: build a mountain in four layers)"
+B_script = "approved 2026-11-21 (draft 1, 154 s read-through)"
+C_storyboard = "approved 2026-11-21 (round 1: look 'strata', 32 boards, no changes)"
+D_animatic = "approved 2026-11-21 (round 2: B06.1 'It can't make an overhang.', 157.1 s)"
+E_final = "approved 2026-11-21 (3D PBR rework, scored Voxel Revolution mix; last fix: removed the stuttering B03.5 SFX)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"

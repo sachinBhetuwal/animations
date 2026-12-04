@@ -1,0 +1,76 @@
+[video]
+slug = "honest-map"
+title = "Every map lies. This one doesn't lie about size."
+target_seconds = 90
+max_seconds = 180
+format = "9:16"
+
+[voice]
+backend = "gemini"                # replaced edge's Andrew 2026-11-25 (user: edge sounded ugly)
+voice = "Sadaltager"              # the user's Gemini pick (newton-moon, ocean-waves)
+model = "gemini-3.8-flash-tts"
+lufs = -20.0                      # per-beat voice level (headroom for peaks; the master sets the final loudness)
+style = "voice-v2 2026-11-26: direction in sound/voice_design.py (changing this line orphans the cached take)"
+
+[mix]
+music = "assets/music/investigations.mp3"   # LICENSES.md
+procedural_sfx = false   # scenes render voice only; sampled SFX come from sfx_cues
+sfx_cues = "sound/sfx_boom.toml"               # final: the BOOM only (sound/make_beat.py). Round 4: sfx_sig.toml; rejected: sfx_cine.toml, sfx.toml
+music_automation = "sound/music_automation_beat.toml"   # final: the beat stem (sound/make_beat.py). Round 4 underscore: music_automation.toml (make_score.py mixed)
+music_start = 0.0
+bed_db = 13.0       # beat stem: level in the gaps vs the voice (sound_bible.md s3)
+duck_db = 4.0       # light, sidechain-like duck: the arrangement clears the voice, not the fader
+attack = 0.15
+release = 0.4
+lift = []
+lift_db = 4.0
+fade_in = 0.0       # loop: full tempo on frame 0
+fade_out = 0.0      # loop: the stem is circular; no fade at the seam
+loop = true         # wrap the duck envelope across the seam (kit/mix.py, opt-in)
+
+[cover]
+poster = "board/poster.png"   # approved poster cover (short-deliver)
+
+[metadata]
+titles = [
+  "Every map lies. This one doesn't lie about size.",
+  "Why Greenland looks as big as Africa",
+  "The UN just voted against this map",
+]
+description = """This September the UN General Assembly voted 164 to 1 to stop making Africa look small. On the Mercator map Greenland looks about as big as Africa, but Africa is fourteen times bigger.
+
+A ball won't lie flat, so every flat map stretches something. Mercator (1569) kept compass headings straight for sailors and paid in size: land near the poles swells, four times too big by 60° north. Wrap paper around the globe at the equator, push every point straight out sideways, and unroll it: near the poles land gets stretched about three times wider but squashed three times flatter, so every area stays true. That's Lambert's equal-area map (1772), built on Archimedes' ball-in-a-can theorem. Equal Earth, the map the UN named, is a curvier cousin with the same deal: every size true, shapes bent near the poles.
+
+Map data: Natural Earth (public domain). Portraits: Gerardus Mercator by Frans Hogenberg (1574); "Archimedes Thoughtful" by Domenico Fetti (1620); Johann Heinrich Lambert by Godefroy Engelmann (1829); all public domain via Wikimedia Commons."""
+instagram = """Greenland looks as big as Africa on the map you grew up with. Africa is 14 times bigger. Here's the 2,000-year-old trick behind the map that's honest about size."""
+hashtags = ["#maps", "#mercator", "#geography", "#math", "#equalearth", "#shorts"]
+music_credit = 'Original beat built from sampled drums: "Acoustic Kit Two Handed" (Renoise, CC0) and Mixkit sound effects (Mixkit Free License).'
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.review]
+size = [1080, 1920]
+fps = 30
+preset = "medium"
+crf = 20
+
+[profiles.final]
+size = [720, 1280]   # 2026-11-26: the standing final plan; vid deliver upscales to 1080x1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "approved 2026-11-21 (angle 3, maps lead; 4πr² dropped: a separate video from the sphere-area pilot)"
+B_script = "approved 2026-11-21 (round 2: UN vote news hook, Equal Earth ending, news pace rate +6; Andrew Multilingual)"
+C_storyboard = "approved 2026-11-21 (round 2: lettered map labels, no pills; 3 portraits still to save by hand, CREDITS.md; round 3 after draft 1: shot plan v2, motion-first)"
+D_animatic = "approved 2026-11-21 (round 4: B03.4/B04.2 emphasis, 'projection', 'what?' stretched, B06.2 no comma; 1:59.6)"
+E_final = "approved 2026-11-26 (voice v2 final, 2:17.8; open review design points waived by approving; replaces the 2026-11-22 approval of draft 2)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"

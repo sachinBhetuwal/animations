@@ -1,0 +1,62 @@
+# Gate state and settings for braess-paradox.
+
+[video]
+slug = "braess-paradox"
+title = "Why Adding a Road Makes Traffic Worse (Braess's Paradox)"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"      # final voice; run sound/voice_design.py send + cut before any readthrough
+voice = "Sadaltager"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["better", "shortcut", "bridges", "twice", "20", "40", "45", "65", "80", "85", "less"]  # drawn in gold
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-26 (angle 2: 42nd Street mystery first)"
+B_script = "approved 2026-11-28 (draft 4, first opening, Gemini voice)"
+C_storyboard = "approved 2026-11-28 (round 2: town redrawn, one river); round 3: draft 4 time-sign stills approved 2026-11-28"
+E_final = "approved 2026-11-28 (deliver/braess-paradox_final.mp4: draft 4, framing fixes, event sound v2)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [cover] and [metadata] (short-deliver).
+
+# No [mix]: the soundtrack is built and mastered by sound/academa.py and put on the video by
+# sound/apply_academa.py (sound/sound_bible.md). Do not run `vid mix` for this video.
+
+# Upload text. Do NOT run `vid deliver` or `vid mix` here: they would replace the approved video
+# (sound/apply_academa.py puts the soundtrack on).
+[cover]
+poster = "board/poster.png"   # board/thumb2.py drop + thumb2_letter.py ("CLOSE IT!")
+
+[metadata]
+titles = ["They closed a road. Traffic got better.", "Can closing a road make traffic faster?",
+          "New York closed a road, and traffic got better"]
+description = """In 1990, New York temporarily closed 42nd Street for Earth Day, and congestion in the area went down.
+A paradox Dietrich Braess published in 1968 helps explain it: when every driver picks their own quickest way, adding a road can slow everyone down.
+
+The town in the video is a simple model, not a map of New York; its minutes are the textbook example."""
+instagram = """They closed a road, and traffic got better. Would you have taken the shortcut? (Braess's paradox, 1968.)"""
+hashtags = ["#traffic", "#paradox", "#shorts"]
+music_credit = "Original soundtrack made for this video (no credit required)."
+

@@ -1,0 +1,448 @@
+# The ONE shot plan for plane-boarding (Gate C). Build reads this file; deviations go in `built:`.
+# Times: `t` = [start, duration] in sound/voice_take/take.wav (Gemini Puck, 70.0 s), from the cut in
+# board/beat_timings.json (sound/voice_cut.py; word times per beat are in that file). Cue times in
+# `motion` are absolute seconds in the take, read from those word times.
+# Units: metres, z up. World: two cabin mock-ups side by side, noses to +y. BTF cabin at x = -3.6,
+# RANDOM cabin at x = +3.6, WINDOWS-FIRST cabin at x = -10.8 (from S05). In a cabin's own frame
+# (cabin.py) row r sits at y = 4.4 - 0.8 (r - 1), its floor is z = 0, the apron is z = -1.35.
+# Cameras: stage.shot(eye, target, fov_deg, target_pixel) (board/lookdev.py has every one).
+
+global:
+  quality_bar: >-
+    A lit miniature-model world at golden hour, like braess-paradox's town: final renderer, PBR,
+    long crisp sun shadows. People are the actors and are moving in every beat (walk cycles, lifts,
+    sitting down). Downloaded rigged people (Quaternius, CC0) posed every frame from their own
+    animation clips plus our arm poses; our own seats, bins, cabin shell, bags and signs.
+    Something new happens at least every 1.5 s; a camera move alone never counts.
+  environment: >-
+    An airport apron at sunset: concrete with expansion joints and yellow bay lines; a big hangar
+    far behind the mock-ups (open doorway, corrugated walls); a curved sunset sky wall (warm
+    horizon to blue, soft cloud banks) always placed behind the view, never a dome (a dome shades
+    the sun); a low terminal and control tower far off. The cabins: white fuselage sections on
+    yellow cradles, blue/gold belly stripe, real window holes, navy seats with white headrest
+    covers, carpet aisle with floor path lights, overhead bins with doors and row numbers.
+    Frame 0 and the loop end are INSIDE the BTF cabin with its crown on (ceiling, light strip).
+  lighting: >-
+    Outside: low warm sun from behind-left of the race camera (look.py extra.light.hangar: key
+    (-6,-3,4) #FFC27A 3.2, env 0.32 sunset HDR, cool rim). Inside (lid on): the sun through the
+    window holes plus four warm point lights under the ceiling strip. Exposure 0.9, bloom 0.06,
+    SSAO 0.6. No light changes per section except S03: the BTF cabin's path lights go red where
+    people stand still.
+  materials: >-
+    fuselage skin satin white (rough 0.35); seats fabric matte navy; headrest covers matte white
+    (unlit gold when a seat "boards now" in S05); bins satin white; bags satin plastic; people
+    matte cloth/skin; stow lights and path lights unlit (bloom).
+  colour_meaning:
+    - "shirt = zone, kept all video: rows 10-12 pink, 7-9 violet, 4-6 cyan, 1-3 green (same person, same seat, same shirt in every cabin)"
+    - "gold = a bag going up: the bin's stow light under that row (S05: also the seats called now)"
+    - "red = standing still in the aisle: the floor path lights under the frozen people"
+    - "sign yellow on charcoal = everything written"
+  lettering: >-
+    Airport wayfinding only (world.py): a sign on two posts over each mock-up's jet-bridge end,
+    name in yellow Bahnschrift ("BACK TO FRONT", "RANDOM", later "WINDOWS FIRST") above a lit amber
+    timer panel (the race clock; amber while running, pale gold once stopped). Row numbers printed
+    on the bin edges. A "PRIORITY" stanchion sign in S06. Nothing else is written; only the
+    captions (glass pop) are 2D.
+  race_data: >-
+    race.py runs research/sim.py's single-aisle model on 12 rows x 6 (the 2012 test's 72 seats),
+    recording every passenger each tick: queue spot, aisle cell, stowing (lift progress), seated.
+    Each cabin's clock maps its own run onto the test's real times: BTF 0:00 -> 6:54, RANDOM ->
+    4:44, WINDOWS FIRST -> 3:36 (facts F1, F2), so the clocks always show the measured result.
+  threads:
+    - "the four shirt colours (sorted line vs confetti line)"
+    - "the gate signs with their clocks (born B01.2, stop in B02.1, third sign B05.3)"
+    - "the gold stow light (one at a time in S03, many at once in S04, all together in S05)"
+  transitions: >-
+    No cuts. S01 starts inside (lid on) and the camera cranes up through the lifting crown to the
+    apron. Every later move is one continuous camera path between cabins. The last beat pushes
+    back in through the BTF doorway into frame 0's aisle view (loop).
+  camera_language:
+    - "AISLE (frame 0, loop): eye (-3.6, 5.6, 1.15) -> target (-3.6, -2.0, 0.85), fov 62"
+    - "RACE: eye (0, -15, 8.5) -> target (0, 2, -0.8), fov 62, target at px (540, 1020)"
+    - "SIGNS: eye (x, -2, 5.5) -> target (x, 7.2, 3.6), fov 50 (sunset behind the boards)"
+    - "close-ups at eye height across the seats, chase views from behind a walker, a top-down only to establish (B04.1) or to show a pattern (B05.1)"
+    - "moves ease in-out (smooth), 0.8-1.6 s, landing on the bracketed word; one move per idea, no stops that do no work"
+  closest_distances:
+    - "people: 1.6 m (B03.1 heave close-up) -- low-poly faceted faces hold up at that distance (board/assets_test/people_v1.png)"
+    - "seats / bins: 0.8 m (frame 0 near seat backs)"
+    - "signs: 5 m (B05.3)"
+  models: >-
+    people: Quaternius CC0 rigged characters from poly.pizza (assets/models/quaternius/, credits in
+    assets/CREDITS.md), seven bodies, top garment repainted to the zone colour, skin and hair varied.
+    Everything else generated (cabin.py, world.py, people.bag_model).
+  render_cost: >-
+    Cabin shell, seats, bins, apron, hangar, sky: built once per scene. People: one merged mesh per
+    material per frame, poses cached by (model, pose, quantised phase): walk = 16 phases. 72 people
+    x ~6k triangles = ~450k per cabin; two cabins ~0.9M. 720x1280@30 final; inspect memory with
+    VID_MEM=7G.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 4.75]
+    vo: "Boarding a plane [back to front] sounds smart. The back rows go first, so [nobody has to squeeze past anybody]."
+    intent: "The belief looks right: the first group walks to the back on an empty aisle and sits. Clean."
+    composition: {TOP: "ceiling light strip, bins, row numbers 1-6", STAGE: "the aisle running away from us, pink walkers", CAPTION: "glass pop"}
+    set: "BTF cabin, crown ON, bins full (doors shut), seats empty. Pink zone (rows 10-12) already in the aisle: 4 walkers at rows 3, 5, 7, 9 rolling bags (walk cycle running at frame 0)."
+    camera: >-
+      AISLE: eye (-3.6, 5.6, 1.15) -> target (-3.6, -2.0, 0.85), fov 62. Slow dolly forward to eye
+      (-3.6, 4.2, 1.2) over the whole beat (ease linear), landing as the first walker sits on 'past anybody' (4.2 s).
+    motion:
+      - "0.0: four pink walkers mid-stride, bags rolling (frame 0 moves)"
+      - "0.54 'back to front': the row 12 bin door swings open ahead of the lead walker"
+      - "1.2: walker 1 turns into row 12, bag up (gold stow light row 12 on)"
+      - "2.3: walker 1 sits; walker 2 reaches row 11, lifts, gold light row 11"
+      - "3.06 'nobody has to squeeze': walker 3 steps into row 11 behind... into the window seat, nobody in the way"
+      - "4.2 'anybody': walker 4 sits in row 10; the aisle is empty and clean"
+    light: "inside rig: sun patches through the windows, warm ceiling strip"
+    media: "none"
+    overlays: "row numbers on the bin edges (in-world). No other lettering."
+    enter: [btf_cabin, crown, pink walkers]
+    exit: []
+    transition_in: "frame 0 (= the loop end of B06.2)"
+    transition_out: "the camera rises toward the ceiling"
+    sfx: "rolling-bag wheels on carpet, bin latch clicks, a soft cabin chime at 0.0"
+    hero_moment: true
+    risks: "walk cycles must not slide: feet speed = walk clip stride (1.3 m per cycle). Bins hide the window seats from this low view: fine."
+    why: "Strategy §7: a familiar place, the puzzle visible (empty plane, back rows first), moving at frame 0."
+    built: ""
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [4.75, 4.39]
+    vo: "But what if you just let everyone on [in random order]? [Which way fills the plane faster]?"
+    intent: "The guess: two identical cabins, two lines, which one fills first?"
+    composition: {TOP: "the two gate signs, sunset sky", STAGE: "two mock-ups side by side from behind", CAPTION: "glass pop"}
+    set: "BTF cabin (crown lifting off), RANDOM cabin beside it, both empty except BTF's 4 seated pink passengers; each has a jet bridge and a 30-person line on the apron."
+    camera: >-
+      Crane: from AISLE straight up through the ceiling (crown panels slide up and out of frame over
+      0.8 s starting 4.9 s), rising and backing to RACE eye (0, -15, 8.5) by 'random order' (6.3 s),
+      ease in-out. Hold RACE (a slow 1 deg/s drift) to the end.
+    motion:
+      - "4.9 'But': the crown lifts away, sunlight floods the seats"
+      - "5.6: the camera clears the roof; the RANDOM cabin slides into view on the right (it was always there)"
+      - "6.27 'in random order': the RANDOM line shuffles: people swap places along the lane in one 0.8 s ripple, sorted colours become confetti"
+      - "7.92 'Which way fills': both gate signs light up, clocks 0:00 (panel flicks on, amber)"
+      - "8.5: the first passenger of each line steps onto the jet bridge"
+    light: "outside rig from 5.0 s (the crown's shadow leaves the seats)"
+    media: "none"
+    overlays: "gate signs 'BACK TO FRONT' / 'RANDOM' with timer panels (world.gate_sign), over each jet bridge end"
+    enter: [random_cabin, jet bridges, lines, gate signs]
+    exit: [crown (lifted away: the mock-ups are open from here)]
+    transition_in: "continuous from B01.1"
+    transition_out: "RACE view held"
+    sfx: "crown latch clunk, sign power-on blip on 'Which'"
+    hero_moment: false
+    risks: "the crown lift needs the lid as its own mesh (cabin.shell_parts(lid=True) minus lid=False); line shuffle = per-person paths, keep under 1 s"
+    why: "One continuous move from the familiar inside to the experiment set; the guess is posed while both lines wait."
+    built: ""
+
+  - beat: B02.1
+    scene: s02_race
+    t: [9.14, 8.37]
+    vo: "Someone actually [tested both], with a full cabin of real passengers and their bags. And [random order finished first], [more than two minutes faster]."
+    intent: "The break: random fills first; back-to-front is still boarding when random is done."
+    composition: {TOP: "both signs with running clocks", STAGE: "both cabins filling", CAPTION: "glass pop"}
+    set: "Both cabins at race tick 0, lines full. race.run('btf') and race.run('random')."
+    camera: >-
+      RACE, then a slow push in (fov 62 -> 54) over 9.2-14.2 s; on 'finished first' (14.25) a 1.2 s
+      tilt up to frame both signs and the full RANDOM cabin; hold to the end.
+    motion:
+      - "10.47 'tested both': both lines start moving; clocks run (screen 5.0 s = test 4:44 for RANDOM, 7.3 s = 6:54 for BTF)"
+      - "11.0-14.0: BTF: the pink zone packs the back third of the aisle (red path lights), rows 1-9 empty; RANDOM: people everywhere, gold stow lights blinking all along"
+      - "12.5: BTF's violet zone enters and stacks behind the pink one"
+      - "14.25 'random order finished first': RANDOM's last passenger sits; its clock stops at 4:44 and turns pale gold"
+      - "15.0-17.3: BTF keeps boarding (cyan, then green zones); 'two minutes faster' (16.1): BTF's clock passes 6:00 while the last green rows fill"
+      - "17.3: BTF's clock stops at 6:54"
+    light: "none"
+    media: "none"
+    overlays: "the two gate signs' clocks (real test times, F1/F2). No other numbers."
+    enter: []
+    exit: []
+    transition_in: "RACE view from B01.2"
+    transition_out: "the camera drops toward the BTF cabin's back rows"
+    sfx: "a start buzzer on 'tested', ticking clocks, RANDOM's finish chime on 'first', BTF's later"
+    hero_moment: true
+    risks: "two full cabins = ~0.9M triangles; check memory. Cabins must read as different patterns at phone size (pink knot at the back vs colour everywhere)."
+    why: "The break must be seen, not told: two clocks and two filling patterns."
+    built: ""
+
+  - beat: B03.1
+    scene: s03_jam
+    t: [17.51, 5.51]
+    vo: "Here's why. A plane has [just one aisle]. So when someone [stops to lift a bag], [everyone behind them has to wait]."
+    intent: "The rule: one aisle, so one stopped person stops everyone behind."
+    composition: {TOP: "bins, sunset beyond the cabin wall", STAGE: "the lifter and the people bunched behind", CAPTION: "glass pop"}
+    set: "BTF cabin reset to a moment: a pink passenger reaches row 11 with three pink passengers close behind."
+    camera: >-
+      a: straight down over the BTF aisle from 9 m (eye (-3.6, -1, 9.5), the single lane between
+      seat blocks, fov 46) on 'just one aisle' (19.0); b: drop to eye height across the seats,
+      eye (-5.0, -3.6, 1.55) -> target (-3.5, -1.9, 1.25), fov 48, landing on 'lift a bag' (20.9).
+    motion:
+      - "17.5 'Here's why': four pink passengers walk single file down the aisle (top-down)"
+      - "19.0 'one aisle': the lead stops at row 11; the camera starts down"
+      - "20.9 'stops to lift a bag': the lead heaves the bag up (lift 0 -> 1 over 1.6 s), gold stow light row 11"
+      - "21.6: the second walker stops short; 22.0 the third and fourth bunch up and stop"
+      - "22.05 'has to wait': red path lights come on under the three of them, one after another (0.15 s apart)"
+    light: "none"
+    media: "none"
+    overlays: "row number 11 on the bin edge"
+    enter: []
+    exit: []
+    transition_in: "from the race view, a 1.5 s crane down over the BTF cabin"
+    transition_out: "camera lifts to the 3/4 view of rows 6-12"
+    sfx: "suitcase heave grunt-thump, footsteps stopping, three soft 'tick' as the red lights come on"
+    hero_moment: false
+    risks: "closest people distance 1.6 m"
+    why: "Show the rule on one person before the crowd (one person at a time, script-craft)."
+    built: ""
+
+  - beat: B03.2
+    scene: s03_jam
+    t: [23.02, 7.23]
+    vo: "When you board back to front, a whole group is heading for [the same few rows]. So they all pile into [the same stretch of aisle], and only the person at the front [can put their bag up]."
+    intent: "Back-to-front: the whole zone wants rows 10-12, so they jam into the same stretch of aisle; only one lifts."
+    composition: {TOP: "rows 6-1 empty", STAGE: "rows 7-12 with the pink queue", CAPTION: "glass pop"}
+    set: "BTF cabin at race tick ~35: pink zone filling the aisle from row 12 to row 5."
+    camera: >-
+      High 3/4 from the front-right outside the cabin: eye (1.0, 2.2, 6.0) -> target (-3.6, -2.6, 0.6),
+      fov 46. Slow lateral track toward the back (+1.2 m) over the beat.
+    motion:
+      - "23.0: the pink line walks in from the doorway"
+      - "25.23 'same few rows': the headrest covers of rows 10-12 glow pink (all 18 seats) for 1.5 s"
+      - "27.2 'same stretch of aisle': the line compresses: everyone stops between rows 12 and 6 (bodies 0.6 m apart)"
+      - "28.35: red path lights under rows 6-11"
+      - "29.7 'bag up': only the lead (row 12) lifts; gold light row 12; everyone else still"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "camera lifts from the B03.1 close-up"
+    transition_out: "camera moves to the back rows, looking forward"
+    sfx: "shuffling steps compressing, a single bin thump on 'up'"
+    hero_moment: true
+    risks: "pink seats-glow must not look like seat paint: fade in/out 0.3 s"
+    why: "The picture from the brief: the zone knot, one bag going up, the rest of the plane empty."
+    built: ""
+
+  - beat: B03.3
+    scene: s03_jam
+    t: [30.25, 4.20]
+    vo: "Everyone else just waits, [one bag at a time], while [the rest of the plane sits empty]."
+    intent: "One at a time, and the front of the plane is wasted while the line is frozen at the door."
+    composition: {TOP: "empty rows and the doorway", STAGE: "the aisle toward the front", CAPTION: "glass pop"}
+    set: "BTF cabin: pink knot at rows 9-12, rows 1-8 empty, violet zone frozen in the doorway and on the jet bridge."
+    camera: >-
+      From behind the knot at head height (eye (-3.6, -5.2, 2.2) -> target (-3.6, 2.0, 1.0), fov 50),
+      then a 3.2 s push forward over the seat backs toward the doorway (eye to (-3.6, 2.4, 2.0)),
+      landing on 'sits empty' (34.3).
+    motion:
+      - "31.88 'one bag at a time': three lifts in turn at rows 12, 11, 10 (0.45 s apart), each gold light on then off"
+      - "32.9 'rest of the plane': the camera passes rows 8-4, every seat empty"
+      - "34.0 'sits empty': the doorway: the violet line stands frozen (red path light at row 1)"
+    light: "none"
+    media: "none"
+    overlays: "row numbers on the bins passing by"
+    enter: [violet line at the doorway]
+    exit: []
+    transition_in: "continuous from B03.2"
+    transition_out: "the camera rises out and slides right to the RANDOM cabin"
+    sfx: "three bin thumps in rhythm, then quiet cabin hum"
+    hero_moment: false
+    risks: "camera passes close over seat backs (0.6 m): seats are generated, fine"
+    why: "'The rest of the plane sits empty' needs the camera to travel through the empty part."
+    built: ""
+
+  - beat: B04.1
+    scene: s04_random
+    t: [34.45, 5.95]
+    vo: "In random order, people are heading [all over the plane]. So while someone lifts a bag [near the back], someone else is [lifting theirs near the front]."
+    intent: "Random spreads people along the aisle, so two bags go up at the same moment."
+    composition: {TOP: "the RANDOM cabin's front", STAGE: "the whole aisle", CAPTION: "glass pop"}
+    set: "RANDOM cabin at race tick ~70: passengers spread along the aisle with gaps, many colours."
+    camera: >-
+      a: straight down over the RANDOM cabin (eye (3.6, -0.5, 13.0) -> target (3.6, 0.0, 0.0), fov 44),
+      on 'all over the plane' (36.0); b: swing down to a low aisle view from the back
+      (eye (3.6, -5.6, 1.5) -> target (3.6, 3.0, 1.3), fov 52) landing on 'near the back' (38.3).
+    motion:
+      - "34.5: the camera arrives over the RANDOM cabin; people walking at rows 2, 4, 7, 9, 11"
+      - "36.06 'all over the plane': each walker's row lights its seat-cover in its shirt colour for 0.4 s (scattered pattern)"
+      - "38.31 'near the back': the row 10 passenger lifts (gold light row 10)"
+      - "39.8 'near the front': at the same moment the row 3 passenger lifts (gold light row 3); both bags up together"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "a 1.5 s move from the BTF doorway across to over the RANDOM cabin"
+    transition_out: "camera rises to the outside 3/4 view"
+    sfx: "two bin thumps nearly together, one high, one low"
+    hero_moment: false
+    risks: "top-down: bins hide window seats; the top-down uses the mock-up rail mode (no bins)"
+    why: "Two lifts at once, at both ends of one aisle: the mechanism in one frame."
+    built: ""
+
+  - beat: B04.2
+    scene: s04_random
+    t: [40.40, 3.36]
+    vo: "So [lots of bags go up at once], and [the line keeps moving]."
+    intent: "Many bags at once, like lights coming on down the aisle; the line flows."
+    composition: {TOP: "sunset, the hangar", STAGE: "the RANDOM cabin seen along its length", CAPTION: "glass pop"}
+    set: "RANDOM cabin at race tick ~120."
+    camera: >-
+      Outside, low 3/4 from the front-right: eye (9.5, 8.0, 3.2) -> target (3.6, -1.5, 0.8), fov 48,
+      slow push 0.6 m over the beat.
+    motion:
+      - "40.89 'lots of bags go up at once': six gold stow lights come on at rows 2, 4, 6, 8, 10, 12 within 0.6 s, six lifts"
+      - "42.54 'line keeps moving': white path lights pulse front to back under the walkers; the jet-bridge line steps forward"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "continuous camera rise"
+    transition_out: "camera pans left past the BTF cabin to the empty third cabin"
+    sfx: "a rippling run of bin clicks"
+    hero_moment: true
+    risks: "lights must read on a phone: stow lights 0.5 m long, bloom"
+    why: "The brief's picture: bags going up in many rows at once, like lights coming on."
+    built: ""
+
+  - beat: B05.1
+    scene: s05_steffen
+    t: [43.76, 4.45]
+    vo: "Now imagine you [plan that on purpose]. Window seats first, [on one side], [every second row]."
+    intent: "The fix designed from the mechanism: give everyone a free row, all at once."
+    composition: {TOP: "the third cabin's front", STAGE: "its seat plan", CAPTION: "glass pop"}
+    set: "WINDOWS-FIRST cabin at x = -10.8, empty, sign dark."
+    camera: >-
+      High top-down 3/4 over the empty cabin: eye (-8.0, -6.0, 11.0) -> target (-10.8, 0.0, 0.0), fov 46,
+      a slow 4 deg orbit.
+    motion:
+      - "44.55 'plan that on purpose': the camera settles; the sign over it lights 'WINDOWS FIRST' 0:00"
+      - "45.5 'window seats first': all 24 window seats' headrest covers glow gold (a quick ripple back to front)"
+      - "46.5 'on one side': the A side goes dark, F side stays"
+      - "47.64 'every second row': every other F seat goes dark: 12F, 10F, 8F, 6F, 4F, 2F stay lit"
+    light: "none"
+    media: "none"
+    overlays: "the third gate sign 'WINDOWS FIRST'"
+    enter: [steffen_cabin, third sign]
+    exit: []
+    transition_in: "pan from the RANDOM cabin past the BTF cabin"
+    transition_out: "drop to the aisle"
+    sfx: "three soft chimes as the seat sets light"
+    hero_moment: false
+    risks: "seat glow = unlit headrest covers; gold must differ from the pink zone colour at phone size"
+    why: "Show the plan as a seat map lighting up before people move."
+    built: ""
+
+  - beat: B05.2
+    scene: s05_steffen
+    t: [48.21, 6.22]
+    vo: "Every person gets [a free row to stand in], so the whole group [puts their bags up together]. Then the next group, then [the middle seats], then [the aisles]."
+    intent: "Everyone stows at once; the waves follow."
+    composition: {TOP: "bins and ceiling-less cabin, sky", STAGE: "six people lifting in rhythm", CAPTION: "glass pop"}
+    set: "WINDOWS-FIRST cabin, the first wave of six (12F..2F) walking in."
+    camera: >-
+      a: low aisle view from the front doorway looking back (eye (-10.8, 5.4, 1.45) -> target (-10.8, -3.0, 1.3),
+      fov 54) for 'free row' and 'together'; b: rise to the high 3/4 (eye (-8.0, -6.0, 11.0)) on 'Then the next group' (51.7).
+    motion:
+      - "49.08 'a free row to stand in': the six reach their rows together, each with an empty row between"
+      - "50.8 'bags up together': all six lift at once, six gold lights on at the same moment (hero)"
+      - "51.7 'Then the next group': they sit; the A-side wave walks in"
+      - "53.31 'middle seats': all middle covers glow, a wave fills them"
+      - "53.82 'the aisles': aisle covers glow, the last wave"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: [steffen waves]
+    exit: []
+    transition_in: "drop from the B05.1 top view to the aisle"
+    transition_out: "camera rises toward the three signs"
+    sfx: "six bin thumps exactly together, then two quicker runs"
+    hero_moment: true
+    risks: "race.run('steffen') timing; waves must look like ordered groups, not a crowd"
+    why: "The payoff picture of the mechanism: every bag at once."
+    built: ""
+
+  - beat: B05.3
+    scene: s05_steffen
+    t: [54.43, 3.92]
+    vo: "In the same test, that was [almost twice as fast] as boarding back to front."
+    intent: "The number: 3:36 against 6:54."
+    composition: {TOP: "the three signs against the sunset", STAGE: "signs and the cabins under them", CAPTION: "glass pop"}
+    set: "Three signs in a row: WINDOWS FIRST (x -10.8), BACK TO FRONT (-3.6), RANDOM (3.6)."
+    camera: >-
+      SIGNS: eye (-3.6, -3.0, 5.8) -> target (-3.6, 7.2, 3.6), fov 56, so all three boards fill the
+      width; slow 0.5 m push.
+    motion:
+      - "54.4: BTF reads 6:54, RANDOM 4:44 (stopped); WINDOWS FIRST runs"
+      - "55.8 'almost twice as fast': WINDOWS FIRST stops at 3:36 and turns pale gold; a slow light sweep across the board"
+    light: "none"
+    media: "none"
+    overlays: "the three clocks (F1/F2)"
+    enter: []
+    exit: []
+    transition_in: "rise from the cabin"
+    transition_out: "the camera follows the WINDOWS FIRST line toward its jet bridge"
+    sfx: "a bright finish chime on 'twice'"
+    hero_moment: false
+    risks: "sign faces must be readable at phone size: each board >= 300 px wide"
+    why: "Three numbers side by side, read in one glance, no arithmetic."
+    built: ""
+
+  - beat: B06.1
+    scene: s06_catch
+    t: [58.35, 7.01]
+    vo: "So why don't airlines do it? Because real passengers rarely line up [in perfect order], and [boarding first is something airlines can sell you]."
+    intent: "The catch: a perfect order breaks down, and early boarding is sold."
+    composition: {TOP: "the jet bridge, sunset", STAGE: "the line on the apron", CAPTION: "glass pop"}
+    set: "The WINDOWS-FIRST line on the apron, standing in exact order."
+    camera: >-
+      Low, beside the line at knee height looking along it toward the jet bridge:
+      eye (-8.6, 15.5, -0.7) -> target (-10.8, 9.0, -0.2), fov 54.
+    motion:
+      - "58.4: the line stands in perfect order, shirts in a neat repeating pattern"
+      - "61.98 'in perfect order': three people step out of place and swap; the pattern breaks"
+      - "63.42 'boarding first is something airlines can sell you': a second stanchion lane slides open beside it, a 'PRIORITY' sign on a post lights up; one passenger walks it to the front"
+    light: "none"
+    media: "none"
+    overlays: "PRIORITY sign (yellow on charcoal, on a stanchion post)"
+    enter: [priority lane]
+    exit: []
+    transition_in: "follows the line down from the signs"
+    transition_out: "camera turns to the jet bridge"
+    sfx: "a stanchion belt zip on 'sell'"
+    hero_moment: true
+    risks: "no revenue numbers (F10)"
+    why: "The real-world reason in two pictures, no history."
+    built: ""
+
+  - beat: B06.2
+    scene: s06_catch
+    t: [65.36, 4.64]
+    vo: "So next time you're [stuck in the jet bridge], it's not the crowd that's slow. [It's the order]."
+    intent: "Send line, then loop."
+    composition: {TOP: "jet bridge roof", STAGE: "the frozen queue, then the aisle", CAPTION: "glass pop"}
+    set: "BTF cabin back at B01.1's start: crown on, four pink walkers; its jet bridge full of a frozen queue."
+    camera: >-
+      a: inside the BTF jet bridge behind the frozen queue (eye (-3.6, 11.5, 1.4) -> target (-3.6, 6.0, 0.9), fov 58)
+      on 'stuck in the jet bridge' (66.1); b: a push through the doorway into the aisle, ending exactly on
+      frame 0's AISLE view at 70.0 s.
+    motion:
+      - "66.06 'stuck in the jet bridge': the queue stands still, one person shifts weight"
+      - "67.5: the queue starts to move as the camera pushes forward"
+      - "68.64 'It's the order': the camera passes the doorway; the four pink walkers of frame 0 are in place"
+    light: "jet bridge: warm sun through its side glass"
+    media: "none"
+    overlays: "none"
+    enter: [crown back on]
+    exit: []
+    transition_in: "from the apron line"
+    transition_out: "loops into frame 0"
+    sfx: "the B01.1 cabin chime, timed so the loop joins"
+    hero_moment: false
+    risks: "the crown has to be back on: the camera enters through the doorway, so the lid reappears unseen"
+    why: "Loop to frame 0 (strategy §8)."
+    built: ""

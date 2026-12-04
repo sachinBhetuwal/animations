@@ -1,0 +1,202 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session (2026-11-21).
+# Math claims are also recomputed in checks.py (sympy); its PASS line is cited as `check:`.
+# Scope: Minecraft JAVA EDITION. 26.3 (Sep 2026) renamed the data fields and moved to single precision:
+# never show JSON field names or Java class names on screen; describe the algorithm.
+
+# ---------- Perlin noise ----------
+
+- id: P1
+  claim: >-
+    Ken Perlin created Perlin noise in 1983, motivated by the machine-made look of CG (he had
+    worked on Tron at MAGI), and published it at SIGGRAPH 1985 ("An Image Synthesizer").
+  sources: [perlin-beginning, siggraph85, wiki-perlin]
+  verified: true
+  note: Tron did NOT use Perlin noise; he didn't invent it "during Tron".
+  wording: '"After working on Tron, Ken Perlin invented a way to make computer images look less machine-made."'
+
+- id: P2
+  claim: >-
+    Perlin received a technical Academy Award "for the development of Perlin Noise, a technique
+    used to produce natural appearing textures on computer generated surfaces for motion picture
+    visual effects."
+  sources: [perlin-oscar]
+  verified: true
+  wording: 'Say "a technical Academy Award" (no year, or "1997" as Perlin dates it; SMPTE lists the 1996 cycle). Not "an Oscar" bare.'
+
+- id: P3
+  claim: >-
+    Gradient noise: at every grid point fix a pseudo-random gradient (an arrow / slope). For any
+    point, dot each surrounding corner's gradient with the offset from that corner to the point,
+    and blend those with a smooth fade curve. The noise is exactly 0 at every grid point.
+  sources: [perlin-improving, olano-mnoise, wiki-perlin]
+  check: P3a, P3b
+  verified: true
+  note: Not "averaging the arrows". Gradients are fixed by a hash, not rolled at each evaluation.
+
+- id: P4
+  claim: >-
+    Improved noise (2002) replaced the fade 3t^2-2t^3 (2nd derivative 6 and -6 at the ends) with
+    6t^5-15t^4+10t^3 (1st and 2nd derivatives zero at both ends), and in 3D uses 12 fixed gradient
+    directions from a cube's centre to its edge midpoints.
+  sources: [perlin-improving, perlin-java]
+  check: P4a, P4b, P4c, P4d, P4e
+  verified: true
+  note: The 12 vectors have length sqrt(2), not unit; the 12-set is 3D only. Optional detail.
+
+- id: P5
+  claim: >-
+    Value noise puts random heights on the grid, so its peaks and pits sit on grid points and the grid
+    shows. Gradient noise puts random slopes there; it is 0 at grid points, so hills rise between them.
+  sources: [olano-mnoise, wiki-gradient]
+  check: P3a
+  verified: true
+  note: Say "grid-aligned", not "blocky". Don't say gradient noise has NO grid artifacts (simplex reduces them further).
+
+- id: P6
+  claim: >-
+    Octaves (fractal noise): add copies of the noise, each twice the frequency and half the amplitude.
+    Big layers make the mountains, small ones the rocks and bumps. With halving amplitudes the total
+    stays below twice the first layer (1 + 1/2 + 1/4 + ... = 2 - 2^(1-n) < 2).
+  sources: [perlin-beginning, olano-mnoise, bookofshaders-fbm]
+  check: P6a, P6b, P6c
+  verified: true
+  note: Say "fractal noise" / "octaves", not strict "fractional Brownian motion".
+
+- id: P7
+  claim: Perlin noise wiggles around zero, roughly between -1 and 1 (classic 2D peaks near 0.71).
+  sources: [perlin-beginning, rangeblog]
+  check: P7
+  verified: true
+  note: Never say "exactly between -1 and 1". Only needed if an axis is labelled.
+
+- id: P8
+  claim: >-
+    Perlin noise is pseudo-random and deterministic: the only random part is a shuffled permutation
+    table; same table and same point always give the same value.
+  sources: [perlin-improving, olano-mnoise]
+  verified: true
+  wording: '"It looks random, but it isn''t."'
+
+- id: P9
+  claim: >-
+    Simplex noise (Perlin, 2001) is a different, related noise on a triangle/simplex grid; it is not
+    the same as Perlin's 2002 "improved noise".
+  sources: [wiki-simplex, olano-mnoise]
+  verified: true
+  note: Only for the misconception table; video need not mention it.
+
+# ---------- Minecraft history ----------
+
+- id: H1
+  claim: >-
+    Notch (2011 blog): his first terrain used 2D Perlin height maps, which cannot make overhangs. He
+    switched to 3D Perlin noise read as density (solid or air) with a height bias making low blocks
+    more solid, sampled coarsely and interpolated; 2D maps still steered it.
+  sources: [notch-forum-quote, mcw-worldgen]
+  verified: true
+  note: >-
+    Read via a verbatim forum quote (tumblr blocked). Don't say "floating islands" (he talks of overhangs),
+    don't say 2D maps were dropped, don't say Notch invented the technique.
+
+- id: H2
+  claim: >-
+    About 12.5 million blocks from spawn the old noise math broke down (integer overflow) and made the
+    Far Lands; fixed in Beta 1.8 (2011).
+  sources: [mcw-farlands, mcw-beta18]
+  verified: true
+  wording: '"about twelve and a half million blocks". Never 12,550,821 (wiki gives 12,550,824 for the breakdown).'
+
+- id: H4
+  claim: >-
+    Java Edition 1.18 (30 Nov 2021) overhauled Overworld generation: taller mountains, bigger caves,
+    world from Y -64 to 320 (384 blocks), and terrain shape no longer depends on biome (biomes were
+    deciding height via depth/scale since Beta 1.8).
+  sources: [mcw-118, mcw-worldgen-history, zucconi]
+  check: M6
+  verified: true
+  note: Not "world height doubled" (256 -> 384 is +50%). Build limit is 319.
+
+- id: H5
+  claim: >-
+    Mojang's Henrik Kniberg explained the 1.18 system ("Minecraft terrain generation in a nutshell"):
+    layered Perlin noise and splines driven by continentalness, erosion, peaks and valleys.
+  sources: [kniberg-video, mcw-worldgen]
+  verified: true
+  note: Video date and exact quotes NOT verified; don't quote him or show a year. He explained, not invented, it.
+
+- id: H6
+  claim: The highest jagged peaks reach about Y 256, the cap for natural terrain.
+  sources: [mcw-jagged]
+  verified: true
+  note: Not "320" (that's the build limit).
+
+# ---------- Modern Minecraft (Java 1.18+) ----------
+
+- id: M1
+  claim: >-
+    Since 1.18 every block position gets a 3D number, density. Above zero: stone; otherwise air, or
+    water in seas and caves. Part of density is a height gradient (+1.5 at Y -64 down to -1.5 at
+    Y 320) shifted by a terrain offset, so low = solid, high = air, and the surface is where it crosses 0.
+  sources: [mcw-worldgen, mcw-noiserouter, mcmeta-data]
+  check: M1
+  verified: true
+  note: Not "pure Perlin noise" (splines and the gradient do most of the shaping). Not a strict "water below sea level" rule (aquifers).
+
+- id: M2
+  claim: >-
+    The raw noise is Perlin's improved gradient noise (quintic fade, hashed gradients), summed in
+    octaves: each octave twice the frequency and half the weight (persistence 0.5, lacunarity 2),
+    with per-octave multipliers set in data. Each named noise adds two such octave stacks at almost
+    the same scale (x 337/331), so their grids never line up.
+  sources: [cubiomes, yarn-octave, mcw-noise, mcw-263snap, mappings-normalnoise]
+  check: M2a, M2b
+  verified: true
+  note: '"about half" (data multipliers exist). Don''t show field names (renamed in 26.3).'
+
+- id: M3
+  claim: >-
+    Three huge, slow 2D noise maps shape the land: continentalness (how far inland), erosion (how flat),
+    and peaks-and-valleys, folded from a "weirdness" noise: PV = 1 - |3|W| - 2|. Curves called splines
+    turn them into a base height (offset), a steepness/stretch (factor), and jaggedness (scales an extra
+    peak noise). Temperature and humidity only choose biomes.
+  sources: [mcw-worldgen, mcmeta-data, mcw-noiserouter]
+  check: M3a, M3b
+  verified: true
+  note: >-
+    PV = 1 at |W| = 2/3, -1 only at W = 0 (rivers sit in that valley band), 0 at |W| = 1 (a fact-check agent
+    got this wrong; checks.py caught it). Don't say "biomes decide the terrain".
+
+- id: M4
+  claim: >-
+    The tallest peaks appear far inland (high continentalness) where erosion is low and
+    peaks-and-valleys is high; there jaggedness sharpens the summits.
+  sources: [mcw-worldgen, kniberg-summary, mcmeta-data]
+  verified: true
+  note: Tendencies through splines, no hard thresholds.
+
+- id: M5
+  claim: >-
+    The main terrain density is computed only on a coarse grid, every 4 blocks across and 8 up
+    (4 x 8 x 4 cells), and blended smoothly in between.
+  sources: [mcmeta-data, mcw-densityfn, mcw-noisesettings]
+  check: M5
+  verified: true
+  note: '"main terrain shape", not "every block"; some cave terms bypass interpolation.'
+
+- id: M6
+  claim: Same seed, same version, same mountains; each chunk is computed from the seed on demand, in any order.
+  sources: [mcw-seed, mcw-worldgen]
+  verified: true
+  note: Add "same version" if a line implies forever. Feature placement can vary slightly by load order; terrain doesn't.
+
+- id: M7
+  claim: Simplex noise is not used in the Overworld's terrain shape (only the End's outer islands and some biome-colour/temperature noise).
+  sources: [yarn-simplex-uses, mcw-densityfn]
+  verified: true
+  note: Misconception table only.
+
+- id: M8
+  claim: Bedrock uses the same approach and the same seed gives very similar terrain, but not identical in every detail.
+  sources: [mcw-seed, mcw-worldgen]
+  verified: true
+  wording: Say "Java Edition" on screen; avoid Bedrock in the VO.

@@ -1,0 +1,31 @@
+[video]
+slug = "sun-black-hole"
+title = "What if the Sun turned into a black hole?"
+length_seconds = [25, 35]    # user: super short and casual
+max_seconds = 45
+format = "9:16"
+
+[voice]
+backend = "edge"      # drafting voice; after the wording is approved: gemini, Puck
+voice = ""
+rate = "-8"
+
+[captions]
+style = "notebook"    # this video only (board/notecaps.py): ink on the page + highlighter
+keywords = ["suck", "Nope", "pull", "gravity", "tiny", "freeze"]
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "pending (facts quick-checked in chat 2026-11-30; no facts.yaml yet)"
+B_script = "wording audited and decided 2026-11-30; free draft voice in, final voice pending"

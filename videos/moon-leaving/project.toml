@@ -1,0 +1,65 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "moon-leaving"
+title = "The Moon is leaving us"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"    # Puck, the user's default since 2026-11-29 (plane-boarding audition)
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["Moon", "away", "sea", "bulge", "bulges", "ahead", "forward", "tide"]
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-28 (A: your own sea is doing it)"
+B_script = "approved 2026-11-30 (draft 3 reframe; voice: Gemini Puck one-request take, sound/voice_take/take.wav, 106.0 s; user: \"Approve the take\"). Draft 2 approval: archive/published-v1"
+C_storyboard = "reopened 2026-11-30 for draft 3 (new hook: bright dusk beach; s02_proof folded into s01). Draft 2 approval: archive/published-v1"
+E_final = ""  # draft 3 not built yet; draft 2 final is in archive/published-v1
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)
+
+[metadata]
+titles = [
+  "The Moon is leaving. Your own sea is pushing it",
+  "What's pushing the Moon away?",
+  "The Moon moved 2 metres since we walked on it",
+]
+description = """The Moon looks stuck in the sky, but it is drifting away: about 3.8 cm a year, roughly as fast as your fingernails grow. We know because astronauts left reflectors up there, and a laser pulse timed there and back gives the distance to within millimetres. Since 1969 that adds up to about two metres.
+
+What's pushing it? The tide. The Moon's gravity raises two bulges in the sea. Earth spins faster than the Moon goes round, so it drags the near bulge a little ahead, and that heap of water pulls the Moon forward. A forward pull lifts it into a wider orbit.
+
+We won't lose it: the drift would stop long after the Sun is expected to have swollen into a red giant.
+
+Sizes and distances are exaggerated in the animation. Maps: NASA. Beach textures: Poly Haven (CC0). Narration: AI voice (Google Gemini)."""
+instagram = """The Moon is leaving us, about as fast as your fingernails grow. And the thing pushing it is the tide you've watched come in on a beach. (Sizes exaggerated.)"""
+hashtags = ["#moon", "#space", "#physics", "#tides", "#science", "#shorts"]
+music_credit = "Original soundtrack and sound effects made for this video."
+
+# No [mix]: the soundtrack is built by sound/feels.py (`MOON_PROFILE=final ... feels.py full A`) and
+# muxed onto build/final/stitched.mp4 as build/final/mixed.mp4. Do not run `vid mix` for this video.

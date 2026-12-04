@@ -1,0 +1,418 @@
+# The ONE shot plan for phone-charging (Gate C). Build reads this file; deviations go in `built:`.
+# Times: `t` = [start, duration] in sound/voice_take/take.wav (Gemini Puck 0.84x, 75.91 s), from
+# board/beat_timings.json (word timestamps per beat live in that file). Cue times in `motion` are
+# absolute seconds in the take.
+# Units: scene metres, z up. Desk surface at z = 0.0; silicone test mat at z = 0.015.
+# The smartphone sits on an angled aluminum dock at x = -0.35, y = 0.0; its open cutaway battery
+# cell reveals a miniature 3D graphite parking-garage (6 stacked carbon shelf floors L1..L6, each
+# with 5 ion bays from front entrance x_bay=1 to deep back x_bay=5) across a vertical separator
+# and electrolyte channel from the cathode wall.
+# Cameras: stage.shot(eye, target, fov_deg, target_pixel) (board/lookdev.py has every one).
+
+global:
+  quality_bar: >-
+    A warm, tactile miniature hardware test-bench world in the final renderer (PBR, AgX tone
+    mapping, crisp directional sun shadows, SSAO, subtle bloom). Real textured wood desk, dark
+    slate test mat with printed grid markings, brushed aluminum phone chassis and dock, physical
+    inline OLED timer and telemetry modules, and a richly modelled 3D graphite parking garage
+    with hexagonal carbon lattice pockets, copper current collector ribs, glowing golden lithium
+    ion spheres, and sharp silver metallic dendrite needles. Something new moves or transforms
+    every 1.0-1.5 s; a camera move alone never counts.
+  environment: >-
+    Outside/desk view (S01, B02.1, B05.2): a warm oak workbench (procedurally grained planks with
+    dark seam lines) at z = 0, a bevelled charcoal silicone test mat, a warm dusk workshop wall &
+    soft studio window horizon arc placed behind the camera view (never a closed dome or box, so
+    the directional key light casts clean shadows). Inside-battery view (B02.2..B05.1): inside the
+    phone's cutaway aluminum battery bay on the same desk; the warm oak desk and out-of-focus studio
+    backdrop remain visible behind the open cell frame so no frame ever sits in a plain void.
+  lighting: >-
+    Desk rig (look.py extra.light.desk): warm directional key from front-left (-5.5, -4.2, 5.2)
+    #FFD19A intensity 3.1 with crisp shadows, studio HDR environment 0.34, cool blue rim
+    (5.0, 4.5, 4.0) #8AB8FF 0.55. Cell rig (extra.light.cell): key (-5.0, -4.5, 4.8) #FFE0B5 3.2,
+    env 0.36, cool rim (5.5, 3.8, 5.0) #7CC4FF 0.65. Exposure 0.96, bloom 0.06, SSAO 0.55.
+    In B04.1-B04.2 (over-current spike danger), a red warning pulse from the telemetry module adds
+    a warm crimson kick across the front carbon edge.
+  materials: >-
+    phone chassis & dock brushed anodized aluminum (metallic 0.85, roughness 0.32); oak desk
+    textured satin wood (roughness 0.55); silicone test mat matte slate (roughness 0.85); carbon
+    shelves textured dark graphite (metallic 0.25, roughness 0.48) with copper collector posts
+    (metallic 0.9, roughness 0.28); separator wall translucent porous ceramic (opacity 0.22);
+    lithium ions glowing gold spheres (unlit gold core + lit gold rim shell); dendrite spikes
+    sharp faceted metallic silver-white (metallic 0.95, roughness 0.15).
+  colour_meaning:
+    - "gold (#FFC83B) = lithium ions and stored charge (battery fill blocks, ion spheres, occupied shelf bays)"
+    - "cyan (#36D6E7) = fast charging current and wide-open front-row entry flow"
+    - "crimson (#FF4B42) = congestion, slow 80-100% timer tail, full-bay blockers, and over-current danger"
+    - "silver-white (#DCE6F2) = raw metallic lithium plating and dendrite spikes on the outer carbon edge"
+    - "amber (#FFD23F) on dark charcoal (#101318) = all in-world hardware OLED displays and stencil bay markings"
+  lettering: >-
+    Hardware test-bench displays and chassis stencils only (no floating 2D/3D text, no pill boxes):
+    1. Phone lock-screen OLED charge header & segmented 10-block battery bar ("0%" -> "80%" -> "100%").
+    2. Two physical desktop OLED timer modules wired to the dock on the test mat: left module
+       "FIRST 80%" (cyan/gold timer climbing to "36 MIN"), right module "LAST 20%" (amber "?? MIN"
+       in B01.1, then crimson timer climbing to "34 MIN" in B01.2).
+    3. Charger brick aluminum nameplate on the desk ("20W FAST" brick swapped for big "100W LAPTOP"
+       brick in B02.1).
+    4. Battery frame hardware OLED telemetry panel mounted on the copper anode collector rail
+       ("10% · OPEN", "80% · 4/5 FULL", "FORCE MAX", "80% · TRICKLE") plus stencil floor labels
+       "L1".."L6" on the carbon shelf lips.
+    Only the burned-in captions (glass pop, drawn by kit/caption_layer.py) are 2D.
+  threads:
+    - "the segmented 0-80% (gold) vs 80-100% (crimson/amber) battery bar and twin desktop timers"
+    - "the 6-floor x 5-bay carbon shelf garage (empty front seats at 10%, 4/5 crowded at 80%)"
+    - "the hardware current-flow throttle bar on the collector rail (MAX cyan in S03, forced red in S04, pulled down to TRICKLE in S05)"
+  transitions: >-
+    No hard cuts: one continuous 3D world. S01 is on the workbench looking at the docked phone and
+    inline OLED timers; in B02.1-B02.2 the phone's front glass lifts away as the camera dives
+    into the open battery cell on the desk; S02-S04 move around and close into the carbon shelves
+    inside that cell; B05.2 pulls smoothly back out of the battery bay to the exact S01 workbench
+    framing at 80% so the end loops seamlessly into frame 0.
+  camera_language:
+    - "DESK_HOOK (B01.1, B05.2 loop): eye (-0.4, -7.2, 5.4) -> target (-0.25, 0.1, 0.9), fov 46, target at px (510, 900)"
+    - "DESK_RACE (B01.2, B02.1): eye (-0.15, -7.8, 5.8) -> target (-0.1, 0.15, 0.85), fov 48, framing both desktop OLED timers and the docked phone"
+    - "GARAGE_WIDE (B02.2, B02.3, B03.1, B03.2, B05.1): eye (-1.8, -5.4, 2.5) -> target (0.05, 0.0, 1.85), fov 46, 3/4 view into the open battery bay showing all 6 carbon shelf floors, the separator channel, and the telemetry header"
+    - "SHELF_CLOSE (B03.3, B04.1, B04.2): eye (-1.35, -3.1, 2.05) -> target (0.15, 0.0, 1.85), fov 42, tight 3/4 close-up on the middle carbon shelves (L3-L4), their 5 parking bays, and the front edge where ions squeeze or plate into silver spikes"
+    - "all camera moves ease in-out over 0.8-1.5 s and land on a bracketed word"
+  closest_distances:
+    - "smartphone dock & OLED timer modules: 6.8 m in scene units (~720 px tall on screen, board/assets_test/asset1_desk_v1.png)"
+    - "carbon shelves & seated golden ions: 2.9 m in scene units (each shelf bay and ion ~95 px wide, board/assets_test/asset2_garage_v1.png)"
+    - "silver lithium dendrite spikes on front carbon edge: 2.7 m in scene units (faceted crystalline needles ~140 px long, board/assets_test/asset3_spikes_v1.png)"
+  models: >-
+    All assets procedural high-resolution 3D meshes and UV textures in videos/phone-charging/bench.py
+    (using shapes.py + kit/meshes.py): bevelled smartphone chassis with cutaway glass cover, 10-segment
+    3D glowing battery blocks, angled aluminum dock, braided USB-C cable with glowing pulse rings,
+    20W & 100W charger bricks with embossed faceplates, desktop OLED timer modules with glowing
+    dot-matrix/segment textures, 6-story graphite shelf stack with recessed hexagonal bay rings and
+    copper busbars, porous separator wall, golden ion spheres, and multi-branched faceted silver
+    dendrite crystal clusters.
+  render_cost: >-
+    Total triangles ~85k per frame (desk + phone + garage + 30 ion spheres + spikes). Static parts
+    cached via @lru_cache; renders in ~3-5 s per still at 1080x1920 under the 9 GB memory cap.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 6.55]
+    vo: "Plug a dead phone into a [fast charger], and it races to [80 percent]. So how long should that tiny [last 20 percent] take?"
+    intent: "Belief + playable guess: 0 to 80% flies by on a fast charger; how long for the tiny 20% sliver left?"
+    composition: {TOP: "warm studio horizon & phone header display", STAGE: "angled smartphone on dock + twin OLED timer modules", CAPTION: "glass pop"}
+    set: "Oak workbench, dark silicone test mat, smartphone on aluminum dock, 20W FAST charger brick connected via braided USB-C cable, left OLED timer ('FIRST 80%') and right OLED timer ('LAST 20%')."
+    camera: >-
+      DESK_HOOK: start at eye (-0.55, -6.9, 5.2) -> target (-0.25, 0.1, 0.9), fov 45; slow push and
+      pan to eye (-0.25, -7.4, 5.5) -> target (-0.15, 0.1, 0.88), fov 46, landing on 'last 20 percent' (5.55 s).
+    motion:
+      - "0.00 'Plug': USB-C connector snaps into the phone dock (already moving at frame 0); cyan current rings pulse along the cable"
+      - "0.99 'fast charger': the 20W FAST brick LED and cable collar flare bright cyan"
+      - "1.83-3.13 'races to eighty percent': 8 of the 10 3D battery blocks inside the phone rapidly light up gold one after another (0% -> 80%) while the left OLED module ('FIRST 80%') counts up to '36 MIN'"
+      - "5.19-6.15 'last twenty percent': the top 2 empty battery slots (80-100%) pulse with an amber outline and the right OLED timer module ('LAST 20%') lights up '?? MIN'"
+    light: "desk rig"
+    media: "none"
+    overlays: "phone OLED header ('80%'), charger brick nameplate ('20W FAST'), left OLED timer ('FIRST 80% · 36 MIN'), right OLED timer ('LAST 20% · ?? MIN')"
+    enter: [workbench, phone_dock, charger_20w, timer_first80, timer_last20]
+    exit: []
+    transition_in: "frame 0 (= loop end of B05.2)"
+    transition_out: "hold desk framing into B01.2"
+    sfx: "crisp USB-C magnetic click at 0.0, rapid ascending gold charge ticks 1.8-3.0 s, question chime at 5.55 s"
+    hero_moment: true
+    risks: "both OLED timer modules must sit inside STAGE_CORE left of the right button rail (x <= 860 px)"
+    why: "Channel strategy §0: show the everyday fast-charging experience first and pose the explicit time guess by 5.5 s."
+    built: ""
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [6.55, 6.63]
+    vo: "You'd think [just a few more minutes]. /0.4 Instead, that last 20 percent can take [almost as long] as the [entire first 80]."
+    intent: "The break: the tiny 80-to-100% sliver takes almost as many minutes on the clock as the entire first 80%."
+    composition: {TOP: "phone top & studio lamp glow", STAGE: "phone battery bar + twin OLED timer modules side by side", CAPTION: "glass pop"}
+    set: "Same workbench; phone at 80% (8 gold blocks), left timer locked at '36 MIN' (gold), right timer at '?? MIN'."
+    camera: >-
+      DESK_RACE: dolly slightly right and lower to eye (-0.10, -7.6, 5.6) -> target (-0.10, 0.15, 0.85),
+      fov 47, landing on 'almost as long' (10.50 s) to put the two desktop timer modules front and centre.
+    motion:
+      - "7.08 'just a few more minutes': right OLED timer briefly flashes a tiny '9 MIN?' estimate in amber"
+      - "8.32 'Instead': red warning LED on the right timer clicks on; the 9th and 10th battery blocks begin filling at a crawl in glowing crimson-amber"
+      - "10.50 'almost as long': the right OLED timer ('LAST 20%') races up through 15..25..34 MIN in crimson, growing a tall physical crimson time-bar column beside the left timer's gold 36 MIN column"
+      - "12.15 'entire first eighty': both 3D timer columns stand side by side at nearly equal height (36 MIN gold vs 34 MIN crimson) as the phone hits 100%"
+    light: "desk rig"
+    media: "none"
+    overlays: "left OLED timer ('FIRST 80% · 36 MIN'), right OLED timer ('LAST 20% · 34 MIN'), phone header ('100%')"
+    enter: [timer_bars_3d]
+    exit: []
+    transition_in: "continuous from B01.1"
+    transition_out: "camera prepares to swap brick and dive into battery in B02.1"
+    sfx: "soft expectation tick at 7.1 s, heavy clock-gear windup 9.5-11.5 s, dual comparison thud at 12.48 s"
+    hero_moment: false
+    risks: "make the time comparison both numerical (36 MIN vs 34 MIN on the OLED faces) AND physical (two lit 3D bar columns on the timer docks)"
+    why: "Show, then measure: two physical timer columns rising to nearly the same height for 80% vs 20% makes the 4x slowdown unmistakable."
+    built: ""
+
+  - beat: B02.1
+    scene: s02_inside
+    t: [13.18, 6.51]
+    vo: "Even a [bigger laptop charger] won't speed up the end. And that's because charging a battery isn't like [pouring water into an empty glass]."
+    intent: "Rule out the wall brick: even a massive 100W laptop brick still crawls on the last 20%; open up the phone to look inside the battery."
+    composition: {TOP: "100W laptop brick & cable", STAGE: "docked phone opening its glass cover to reveal the battery cell", CAPTION: "glass pop"}
+    set: "Workbench at 80% charge; 20W brick swaps for a chunky 100W LAPTOP charger brick; phone glass cover lifts away."
+    camera: >-
+      Start at DESK_RACE; on 'pouring water' (17.85 s) push in toward the phone's open battery bay
+      to eye (-0.8, -5.8, 3.8) -> target (-0.1, 0.05, 1.25), fov 45.
+    motion:
+      - "13.53 'bigger laptop charger': a large matte-black '100W LAPTOP' brick drops onto the mat, replacing the 20W brick; a thick cyan pulse rushes down the cable and hits a red bottleneck collar at the phone port"
+      - "14.82 'won't speed up the end': the 80-100% bar still crawls at the exact same slow pace"
+      - "17.04 'battery': the phone's front screen unlatches and lifts off to the side, exposing the cutaway lithium-ion cell inside"
+      - "17.85 'pouring water into an empty glass': the battery bay's outer shell opens like a cutaway model, revealing the internal channel instead of an empty tank"
+    light: "desk rig blending into cell rig"
+    media: "none"
+    overlays: "brick nameplate ('100W LAPTOP'), phone telemetry header ('80% · LIMIT')"
+    enter: [charger_100w, cutaway_battery_frame]
+    exit: [charger_20w, timer_bars_3d]
+    transition_in: "continuous from B01.2"
+    transition_out: "camera glides straight into the cutaway battery bay for B02.2"
+    sfx: "heavy thud as 100W brick lands at 13.8 s, precision mechanical unlatch at 17.0 s"
+    hero_moment: false
+    risks: "keep the cutaway transition clean by lifting the phone glass lid upward and left out of frame"
+    why: "Directly answers 'what if I use a 100W charger?' (F8) while motivating the dive inside the battery."
+    built: ""
+
+  - beat: B02.2
+    scene: s02_inside
+    t: [19.69, 6.47]
+    vo: "Inside your battery, one side is built from thousands of thin [layers of carbon], stacked like floors in a [giant parking garage]."
+    intent: "Build the core mental model: the anode is a tall multi-story stack of carbon shelves with parking bays."
+    composition: {TOP: "battery cell header & upper shelf L6", STAGE: "6 stacked 3D graphite shelves with recessed hexagonal bays", CAPTION: "glass pop"}
+    set: "Inside the open battery bay on the desk: cathode wall on the left, porous separator in the middle, and 6 stacked dark-graphite carbon shelves (L1..L6) on the right supported by copper collector pillars."
+    camera: >-
+      GARAGE_WIDE: crane down and in from eye (-1.2, -5.8, 3.5) to eye (-1.85, -5.3, 2.45) ->
+      target (0.05, 0.0, 1.85), fov 46, landing on 'giant parking garage' (25.17 s).
+    motion:
+      - "19.84 'Inside your battery': camera settles inside the cutaway cell; warm desk bokeh glows softly behind the brushed aluminum frame"
+      - "22.74 'layers of carbon': the 6 graphite slabs (L1..L6) slide and telescope open vertically into crisp spacing, showing their textured hexagonal carbon lattices"
+      - "24.09 'floors in a giant parking garage': 5 recessed hexagonal parking bays per floor (30 bays total) light their rim rings in soft cyan, and stencil floor plates 'L1'..'L6' illuminate on the shelf edges"
+    light: "cell rig"
+    media: "none"
+    overlays: "shelf edge stencils ('L1'..'L6'), collector telemetry panel ('CARBON ANODE · 30 BAYS')"
+    enter: [carbon_shelves_6x5, separator_wall, cathode_wall, telemetry_panel]
+    exit: []
+    transition_in: "continuous dive from B02.1"
+    transition_out: "hold GARAGE_WIDE as ions enter in B02.3"
+    sfx: "6 rhythmic stone-and-metal shelf locks on 'layers of carbon' (22.7-23.6 s), garage bay rim power-up hum at 24.8 s"
+    hero_moment: false
+    risks: "carbon shelves must not look like flat black boxes: give them bevelled metallic lips, copper collector busbars, and glowing hexagonal bay rings"
+    why: "Turns microscopic graphite intercalation (F3) into an intuitive architectural space that fills the vertical 9:16 frame."
+    built: ""
+
+  - beat: B02.3
+    scene: s02_inside
+    t: [26.16, 5.39]
+    vo: "When you plug your phone in, billions of [lithium ions] stream across and park themselves [between those carbon layers]."
+    intent: "Show what charging physically is: golden lithium ions crossing the separator and parking in the carbon shelf bays."
+    composition: {TOP: "telemetry header ('CHARGING') & upper shelves", STAGE: "golden lithium ions streaming across and docking into carbon bays", CAPTION: "glass pop"}
+    set: "The 6-story carbon shelf garage inside the cell; cathode wall loaded with glowing golden lithium ion spheres on the left."
+    camera: >-
+      GARAGE_WIDE: eye (-1.85, -5.3, 2.45) -> target (0.05, 0.0, 1.85), fov 46, with a subtle
+      push to eye (-1.75, -5.0, 2.40) on 'between those carbon layers' (30.48 s).
+    motion:
+      - "26.55 'plug your phone in': the copper busbar and cyan current gauge on the cell frame light up"
+      - "27.84 'lithium ions': 12 glowing golden lithium spheres detach from the left cathode wall and arc across the porous separator channel with warm gold trail lines"
+      - "29.37-30.87 'park themselves between those carbon layers': the golden ions glide between the graphite slabs and snap cleanly into recessed hexagonal bays on floors L1..L6, turning each bay's rim ring from cyan to bright gold"
+    light: "cell rig"
+    media: "none"
+    overlays: "telemetry panel ('CHARGING · IONS PARKING'), shelf stencils ('L1'..'L6')"
+    enter: [lithium_ions]
+    exit: []
+    transition_in: "continuous from B02.2"
+    transition_out: "reset shelves to 10% empty state for S03 comparison"
+    sfx: "shimmering golden stream whoosh at 27.8 s, crisp magnetic bay-docking clicks 29.4-31.0 s"
+    hero_moment: true
+    risks: "keep ion trails thin abstract guide arcs so the solid golden spheres and shelf bays remain the hero props"
+    why: "The hero picture of Stage 2: physical golden spheres crossing the divider and docking into stacked carbon floors."
+    built: ""
+
+  - beat: B03.1
+    scene: s03_crowded
+    t: [31.55, 8.01]
+    vo: "When the battery is empty, almost [every spot is wide open]. So the charger can push ions in [at full speed], and each one slips straight into [the first open spot it reaches]."
+    intent: "Why 0-80% is fast: when the shelves are empty, incoming ions snap immediately into the wide-open front row."
+    composition: {TOP: "telemetry header ('10% · WIDE OPEN · FLOW MAX')", STAGE: "wide-open carbon shelves with fast golden stream snapping into front bays", CAPTION: "glass pop"}
+    set: "Carbon garage at 10% charge (only 3 deep bays occupied across all 30 slots; all front bays 1..4 wide open with bright cyan rings). Current throttle bar on the frame at 100% MAX (cyan)."
+    camera: >-
+      GARAGE_WIDE: eye (-1.75, -5.0, 2.40) -> target (0.05, 0.0, 1.85), fov 46; slight push and
+      angle shift to eye (-1.60, -4.8, 2.35) landing on 'first open spot' (38.43 s).
+    motion:
+      - "32.22 'empty': shelves clear to 10% (3/30 bays gold); 27 open bays glow with inviting cyan hexagonal rings"
+      - "33.45 'every spot is wide open': cyan entry chevrons along the front edge of all 6 floors pulse open"
+      - "35.40 'push ions in at full speed': the hardware FLOW gauge hits MAX (bright cyan); a fast wave of 12 golden ions launches across the separator simultaneously"
+      - "37.32-39.10 'slips straight into the first open spot it reaches': every ion snaps straight into the very front bays (columns 1 and 2) on all 6 floors with zero waiting"
+    light: "cell rig"
+    media: "none"
+    overlays: "telemetry panel ('10% · OPEN · FLOW MAX'), shelf stencils ('L1'..'L6')"
+    enter: [flow_throttle_gauge]
+    exit: []
+    transition_in: "continuous from B02.3"
+    transition_out: "shelves fill to 80% for B03.2"
+    sfx: "rapid-fire crisp docking snaps in a fast cascade (37.3-39.0 s)"
+    hero_moment: false
+    risks: "make the front-row docking noticeably fast and effortless so the contrast with B03.3's slow squeeze is huge"
+    why: "Shows high charge current as effortless parallel parking into empty front-row bays (F4)."
+    built: ""
+
+  - beat: B03.2
+    scene: s03_crowded
+    t: [39.56, 4.31]
+    vo: "But by the time your phone hits [80 percent], four out of five spots [are already taken]."
+    intent: "Show the 80% crowding threshold: 4 out of 5 bays on every floor are now occupied by golden ions."
+    composition: {TOP: "telemetry header ('80% · 4 / 5 FULL')", STAGE: "all 6 carbon shelves with columns 1..4 packed with glowing golden ions", CAPTION: "glass pop"}
+    set: "Carbon garage snapping to 80% occupancy: 24 of the 30 bays (columns 1, 2, 3, 4 on every floor) are occupied by seated golden ions; only the deepest back bay (column 5) on each floor remains empty."
+    camera: >-
+      GARAGE_WIDE: eye (-1.60, -4.8, 2.35) -> target (0.05, 0.0, 1.85), fov 46; slow push to
+      eye (-1.50, -4.5, 2.25) on 'already taken' (43.44 s).
+    motion:
+      - "40.83 'eighty percent': the telemetry header flips from '10%' to '80% · 4/5 FULL' in amber-crimson, and 8 of 10 charge blocks on the top bar glow gold"
+      - "41.54-43.44 'four out of five spots are already taken': columns 1, 2, 3, and 4 across all 6 shelves light up with seated golden ions and red 'OCCUPIED' front-lip bars, leaving only column 5 deep at the right wall glowing cyan"
+    light: "cell rig"
+    media: "none"
+    overlays: "telemetry panel ('80% · 4 / 5 FULL'), bay column numbers ('1 2 3 4' gold, '5' cyan)"
+    enter: []
+    exit: []
+    transition_in: "continuous from B03.1"
+    transition_out: "camera pushes into tight close-up on floors L3-L4 for B03.3"
+    sfx: "heavy 4-beat bass counter thump ('1-2-3-4') locking bays full at 41.5-43.4 s"
+    hero_moment: false
+    risks: "make the 4-filled vs 1-open ratio visually countable at a glance (4 gold spheres in front, 1 empty cyan ring in back on every shelf)"
+    why: "Show, then measure: 'four out of five spots' is literally 4 filled bays and 1 open back bay on each shelf (F4)."
+    built: ""
+
+  - beat: B03.3
+    scene: s03_crowded
+    t: [43.87, 6.19]
+    vo: "Now each new ion arriving at the front has to [squeeze past the crowd] and hunt for one of the few empty spots [deep in the back]."
+    intent: "Close-up on the solid-state diffusion bottleneck: a new ion has to worm slowly past 4 seated ions to reach the single open bay at the back."
+    composition: {TOP: "upper shelf L4 ceiling & bay numbers 1..5", STAGE: "tight close-up on shelf L3: new ion squeezing past 4 seated ions to bay 5", CAPTION: "glass pop"}
+    set: "Close-up on carbon shelves L3 and L4 (4 bays full of golden ions, bay 5 empty at the far right)."
+    camera: >-
+      SHELF_CLOSE: push in from GARAGE_WIDE to eye (-1.25, -3.1, 2.02) -> target (0.20, 0.0, 1.85),
+      fov 42, over 43.9-45.5 s, then track slightly right with the squeezing ion to target (0.35, 0.0, 1.85)
+      on 'deep in the back' (49.20 s).
+    motion:
+      - "44.85 'new ion arriving at the front': a bright golden ion arrives at the front lip of shelf L3 and stops short against the occupied bay-1 ion"
+      - "46.14 'squeeze past the crowd': the incoming ion threads a narrow zig-zag path above and between bays 1, 2, 3, and 4 as each seated ion nudges slightly aside with red friction rings"
+      - "48.54-49.56 'empty spots deep in the back': the ion finally reaches column 5 deep at the back right and drops into the open cyan bay"
+    light: "cell rig"
+    media: "none"
+    overlays: "bay stencil numbers ('1' '2' '3' '4' '5') along the shelf lip"
+    enter: []
+    exit: []
+    transition_in: "camera push-in from B03.2"
+    transition_out: "hold close-up on the front edge of shelves L2-L4 for the S04 danger test"
+    sfx: "tight frictional squeeze sound 46.1-48.2 s, soft relief click as it seats in bay 5 at 49.5 s"
+    hero_moment: true
+    risks: "closest camera distance to carbon shelves & ions (2.9 m): hexagonal lattice texture and bevelled shelf lips must look crisp (verified in asset2 test)"
+    why: "Makes solid-state diffusion resistance visceral: you watch one ion physically thread through four crowded bays to reach the back."
+    built: ""
+
+  - beat: B04.1
+    scene: s04_spikes
+    t: [50.06, 4.84]
+    vo: "And if the charger tried to [force them in at full speed anyway], the ions couldn't [squeeze inside fast enough]."
+    intent: "Show the pile-up when high current meets crowded shelves: forcing full speed causes a traffic jam on the outside edge of the carbon."
+    composition: {TOP: "telemetry header ('FORCE MAX · OVERLOAD' in crimson)", STAGE: "close-up on front edge of carbon shelves as a wave of ions slams and jams outside", CAPTION: "glass pop"}
+    set: "Close-up on the front entrance of shelves L2-L5 at 80% full; the current throttle bar on the left frame is pushed violently up into crimson 'FORCE MAX'."
+    camera: >-
+      SHELF_CLOSE_FRONT: eye (-1.45, -3.4, 2.08) -> target (-0.05, 0.0, 1.85), fov 44, framing the
+      separator channel, the throttle gauge, and the crowded front lips of shelves L2-L5.
+    motion:
+      - "51.24 'force them in at full speed anyway': the current throttle slider shoves all the way up into the red zone ('FORCE MAX'); a dense wave of 14 golden ions blasts across the separator"
+      - "52.83-54.45 'ions couldn't squeeze inside fast enough': the incoming ions slam into the occupied front bays (column 1) and rebound/jam into a compressed, jittering cluster along the outer left edge of the carbon shelves"
+    light: "cell rig + crimson warning bounce on the front carbon edge"
+    media: "none"
+    overlays: "telemetry panel ('FORCE MAX · JAMMED' in crimson)"
+    enter: [jammed_ion_cluster]
+    exit: []
+    transition_in: "slight camera pull-back from B03.3 close-up to frame the front shelf entrances"
+    transition_out: "hold tight on the jammed outer edge as ions crystallize into silver spikes in B04.2"
+    sfx: "aggressive power surge hum at 51.2 s, metallic collision clatter as ions jam at the entrance 52.8-54.4 s"
+    hero_moment: false
+    risks: "jammed ions must clearly sit OUTSIDE the carbon shelf lips (in the electrolyte gap), blocked by the seated bay-1 ions"
+    why: "Sets up lithium plating (F5): ions arrive faster than they can intercalate, piling up on the anode surface."
+    built: ""
+
+  - beat: B04.2
+    scene: s04_spikes
+    t: [54.90, 7.58]
+    vo: "Instead, they would pile up [on the outside of the carbon] and turn into [raw lithium metal], growing tiny [metal spikes] that permanently ruin the battery."
+    intent: "The danger payoff: piled-up ions on the outer edge crystallize into jagged metallic silver dendrite spikes that pierce toward the separator."
+    composition: {TOP: "telemetry warning ('LITHIUM PLATING · DANGER')", STAGE: "jagged metallic silver spikes growing off the front carbon edge toward the separator", CAPTION: "glass pop"}
+    set: "Close-up on the front carbon edge of shelves L2-L5 with the piled-up golden ions on the outside."
+    camera: >-
+      SPIKE_HERO: eye (-1.35, -3.15, 2.05) -> target (-0.15, 0.0, 1.85), fov 42; slow dramatic push
+      to eye (-1.20, -2.85, 2.00) on 'metal spikes' (60.42 s).
+    motion:
+      - "55.98 'pile up on the outside of the carbon': the jammed golden spheres clump tightly along the outer graphite lip"
+      - "58.26 'raw lithium metal': the clumped golden spheres flash and harden into faceted metallic silver-white crusts on the carbon edge"
+      - "59.43-60.93 'growing tiny metal spikes': sharp, multi-branched silver metallic needles (dendrites) shoot outward from the silver crusts across the channel toward the translucent separator wall"
+      - "61.68 'ruin the battery': the longest spike tip touches and cracks a red fault ring on the separator membrane while the telemetry header flashes 'CELL DAMAGED'"
+    light: "cell rig + cool specular rim highlighting the metallic silver spikes + red fault glow"
+    media: "none"
+    overlays: "telemetry panel ('PLATING · DENDRITE FAULT' in crimson)"
+    enter: [silver_dendrite_spikes, separator_fault_ring]
+    exit: [jammed_ion_cluster]
+    transition_in: "continuous from B04.1"
+    transition_out: "pull back to GARAGE_WIDE as spikes rewind and throttle drops in B05.1"
+    sfx: "cold metallic crystallization crunch at 58.3 s, sharp crystalline blade-growth zings 59.5-60.9 s, electrical short crackle at 61.7 s"
+    hero_moment: true
+    risks: "closest distance to dendrite spikes (2.7 m): spikes must be faceted multi-branch 3D crystal geometry with high metallic specular (metallic=0.95, roughness=0.15), never simple single cones (verified in asset3 test)"
+    why: "The unforgettable physical image of the video (F5, F6): golden ions turning into jagged silver metal spikes on the outside of the carbon."
+    built: ""
+
+  - beat: B05.1
+    scene: s05_payoff
+    t: [62.48, 6.23]
+    vo: "So right around 80 percent, your phone [backs off the flow], letting those last ions trickle in [only as fast as they can find a seat]."
+    intent: "The resolution inside the battery: the phone pulls the current throttle down at 80% so spikes never form, and ions trickle gently into the back bays."
+    composition: {TOP: "telemetry header ('80% -> 100% · SAFE TRICKLE' in green/gold)", STAGE: "throttle slider pulling down + gentle single-file trickle of golden ions docking in column 5", CAPTION: "glass pop"}
+    set: "Wide view of the 6-story carbon garage at 80% full; the silver spikes retract and dissolve as the throttle drops."
+    camera: >-
+      Pull back from SPIKE_HERO to GARAGE_WIDE: eye (-1.75, -5.0, 2.40) -> target (0.05, 0.0, 1.85),
+      fov 46, landing on 'backs off the flow' (64.74 s).
+    motion:
+      - "62.97-64.74 'eighty percent, your phone backs off the flow': the silver spikes rapidly rewind and vanish; the hardware throttle slider pulls smoothly down from red 'MAX' to a gentle green/cyan 'TRICKLE' (20% height)"
+      - "66.12-68.54 'last ions trickle in only as fast as they can find a seat': 6 golden ions drift across one by one in a calm, spaced trickle, threading smoothly into the remaining column-5 back bays across floors L1..L6 until all 30 bays glow gold"
+    light: "cell rig (warm golden glow, red warning off)"
+    media: "none"
+    overlays: "telemetry panel ('80% · FLOW TAPER · SAFE')"
+    enter: []
+    exit: [silver_dendrite_spikes, separator_fault_ring]
+    transition_in: "camera pull-back from B04.2 close-up"
+    transition_out: "camera pulls all the way out of the battery bay back to the workbench in B05.2"
+    sfx: "smooth hydraulic throttle pull-down whoosh at 64.3 s, calm gentle chimes as the last 6 ions seat 66.5-68.5 s"
+    hero_moment: true
+    risks: "make the trickle pace visibly calm and orderly compared to S03's flood and S04's slam"
+    why: "Explains the CC-to-CV current taper (F7) without electrical jargon: the phone backs off the flow to match how fast ions can find a seat."
+    built: ""
+
+  - beat: B05.2
+    scene: s05_payoff
+    t: [68.71, 7.20]
+    vo: "That's why [stopping at 80 percent] saves so much wear on your battery, and why the fuller your phone gets, /0.3 [the slower it has to go]."
+    intent: "Connect back to everyday life (the 80% charge limit setting) and loop seamlessly back to Frame 0's workbench."
+    composition: {TOP: "warm studio horizon & phone header ('80% LIMIT · HEALTHY')", STAGE: "docked smartphone on the oak workbench with 8 gold battery blocks", CAPTION: "glass pop"}
+    set: "Camera pulls out of the battery cell as the phone glass lid closes cleanly; workbench with phone on dock at 80%, 20W charger brick, and twin OLED timer modules."
+    camera: >-
+      Pull back from GARAGE_WIDE through the closing phone lid to DESK_HOOK: eye (-0.55, -6.9, 5.2)
+      -> target (-0.25, 0.1, 0.9), fov 45, arriving at the exact B01.1 frame-0 camera by 75.1 s.
+    motion:
+      - "69.18-70.26 'stopping at eighty percent': as the camera pulls back to the desk, the phone's glass cover glides shut and its OLED lock-screen badge lights a green shield '80% LIMIT · LOW WEAR' with 8 glowing gold battery blocks"
+      - "72.42 'fuller your phone gets': the twin desktop OLED timers show 'FIRST 80%: 36M' and 'LAST 20%: 34M'"
+      - "73.98-75.10 'the slower it has to go': the timers reset to frame-0 readiness as the USB-C collar pulses, matching B01.1 frame 0 for a seamless loop"
+    light: "desk rig"
+    media: "none"
+    overlays: "phone OLED header ('80% LIMIT'), left & right OLED timer modules"
+    enter: [phone_glass_lid_closed]
+    exit: [carbon_shelves_6x5, separator_wall, cathode_wall]
+    transition_in: "continuous pull-out from inside the battery cell"
+    transition_out: "loops seamlessly into frame 0 (B01.1)"
+    sfx: "soft glass lid click at 69.8 s, warm resolved chord chime on 'slower it has to go' (74.0 s)"
+    hero_moment: false
+    risks: "end camera and desk props must match B01.1 start so the Short loops cleanly"
+    why: "Delivers the practical takeaway viewers care about (why the 80% limit saves battery wear, F9) and closes the loop."
+    built: ""

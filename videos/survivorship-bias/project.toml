@@ -1,0 +1,62 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "survivorship-bias"
+title = "The planes that didn't come back"
+length_seconds = [45, 60]    # user, 2026-11-25: short-form pacing
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"
+voice = "Sadaltager"
+model = "gemini-3.8-flash-tts"
+style = "Narrating a fast vertical short for curious viewers. Quick, energetic and confident, like telling a friend a surprising story. Brisk pace with very short pauses; a clear beat of suspense only before the word Wrong and before key numbers. Questions sound like genuine questions."
+# draft voice used for Gate B step 1: backend = "edge", rate = "+10"
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["armour", "400", "359", "41", "202", "54", "39", "engine", "engines", "fuselage", "survivorship", "bias", "wrong", "millionaire", "broke", "podcast"]  # drawn in gold
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+B_script = "approved 2026-11-25"
+C_storyboard = "approved 2026-11-25"
+A_research = "approved 2026-11-25 (angle 1: Where would you put the armour?)"
+E_final = "approved 2026-11-26 (as is; video-review E FAIL waived by the user)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Sound has no [mix] table: it is built by sound/make_beat.py (approved v5, 2026-11-26), not `vid mix`.
+# Final: vid render survivorship-bias final; python -I -B sound/make_beat.py final; vid deliver survivorship-bias
+
+[cover]
+poster = "board/poster.png"   # approved poster cover (short-deliver)
+
+[metadata]
+titles = [
+  "Where would you put the armour?",
+  "Why the bullet holes point the wrong way",
+  "The planes that didn't come back",
+]
+description = """A warplane makes it home full of holes. Where would you add armour? Where the holes are is the wrong answer: you're only seeing the planes that came back.
+
+In 1943 the mathematician Abraham Wald worked on this puzzle. In one of his worked examples (hypothetical numbers), 400 planes fly a mission and 359 return. The survivors carry 202 hits. The engines are about 27% of the target, so you'd expect about 54 hits there, but only 39 show up: planes hit in the engine were less likely to get home. His estimate in that example: one engine hit downs a plane about 2 times in 5, a hit to the fuselage about 1 in 20. His memos note that conclusions like these can help guide where armour should go.
+
+Today we call this survivorship bias: judging only from what made it through, and overlooking what did not."""
+instagram = """Where would you armour this plane? Where the holes are is the wrong answer: you're only seeing the planes that came back. That's survivorship bias, and it's all over your feed."""
+hashtags = ["#math", "#statistics", "#survivorshipbias", "#history", "#ww2", "#shorts"]
+music_credit = 'Original beat and sound design from sampled drums and effects: Renoise "Acoustic Kit Two Handed" (CC0), Mixkit (Mixkit Free License), OpenGameArt and Wikimedia Commons (CC0 / public domain).'

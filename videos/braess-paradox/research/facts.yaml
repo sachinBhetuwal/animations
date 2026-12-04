@@ -1,0 +1,75 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source checked this session.
+# Math claims are also recomputed in checks.py (sympy); its PASS line is cited as `check:`.
+
+- id: F1
+  claim: >-
+    Braess's paradox is the observation that adding one or more roads to a road network can slow
+    down overall traffic flow through it, because self-interested drivers choosing their fastest
+    route settle into a Nash equilibrium that is worse for everyone.
+  sources: [wiki-braess, braess-1968, braess-nagurney-2005]
+  verified: true
+
+- id: F2
+  claim: >-
+    In the classic 4,000-driver network: Start->A and B->End each take T/100 minutes (for T cars),
+    while Start->B and A->End each take a constant 45 minutes. Without the A->B link, the
+    symmetric equilibrium splits 2,000 drivers each way, giving 20 + 45 = 65 minutes for everyone.
+  sources: [wiki-braess]
+  check: F2
+  verified: true
+
+- id: F3
+  claim: >-
+    Adding a 0-minute shortcut from A to B makes Start->A (at most 40 min even with all 4,000
+    drivers) strictly faster than Start->B (45 min), and B->End (at most 40 min) strictly faster
+    than A->End (45 min). Every driver switches to Start->A->B->End, raising travel time to
+    40 + 40 = 80 minutes for everyone (15 minutes slower).
+  sources: [wiki-braess]
+  check: F3, F3b
+  verified: true
+
+- id: F4
+  claim: >-
+    At 80 minutes, Start->A->B->End is a Nash equilibrium: any single driver who defects to
+    Start->B->End or Start->A->End faces 40 + 45 = 85 minutes, which is worse than 80 minutes.
+  sources: [wiki-braess]
+  check: F4
+  verified: true
+  note: Emphasize that every driver is acting rationally for themselves.
+
+- id: F5
+  claim: >-
+    Dietrich Braess published the paradox in 1968 ("Über ein Paradoxon aus der Verkehrsplanung",
+    Unternehmensforschung 12, pp. 258-268; English translation by Braess, Nagurney & Wakolbinger,
+    Transportation Science, 2005).
+  sources: [braess-1968, braess-nagurney-2005, wiki-braess]
+  verified: true
+
+- id: F6
+  claim: >-
+    In 1990 the temporary closing of 42nd Street in Manhattan for Earth Day reduced congestion in the
+    area, and Braess's paradox has been used to explain improved traffic flow when major roads are
+    closed. (Also on the same page, not spoken in draft 3: traffic around Seoul sped up when the
+    Cheonggye Expressway was removed.)
+  sources: [wiki-braess]
+  verified: true
+  wording: >-
+    "Closed 42nd Street" / "for Earth Day" / "helps explain". A real-world parallel, not a literal
+    four-road model.
+  note: >-
+    Reopened 2026-11-28 (Wikipedia text only). The NYT article (Kolata, 25 Dec 1990,
+    https://www.nytimes.com/1990/12/25/health/what-if-they-closed-42d-street-and-nobody-noticed.html)
+    could not be fetched, so it is not listed as a source. Do not say the closure lasted exactly one
+    day or that the paradox was proven the cause. "People expected jams" appears only in two secondhand
+    blogs (https://blogs.cornell.edu/info2040/2012/09/21/traffic-congestion-in-new-york-city/ and
+    https://mattrickard.com/braesss-paradox), so the script does not claim it.
+
+- id: F7
+  claim: >-
+    In the model, each congested leg (the narrow "bridge" in the video) carries half the drivers
+    without the shortcut and all of them with it, so twice the cars; closing the shortcut restores
+    the 65-minute split.
+  sources: [wiki-braess]
+  check: F7
+  verified: true
+  note: The bridges are the T/100 legs of the classic network; the long roads are the 45-minute legs.

@@ -1,0 +1,44 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "beaker-scale"
+title = "Which side of the scale goes down?"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"    # wording approved 2026-11-30; Puck = user default (standard pace)
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["number", "weight", "water", "steel", "thread"]   # drawn in gold
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-30 (angle B: your finger on the scale)"
+C_storyboard = "stills approved 2026-11-30, motion pending"
+B_script = "approved 2026-11-30 (draft 4; Gemini Puck take + 0.6 s silence before the first answer, sound/audition/Puck/take.wav, 117.2 s)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)

@@ -1,0 +1,45 @@
+hero_s01: New York once closed 42nd Street,
+hero_s02: and the trip takes 65 minutes.
+hero_s03: Then the city builds a shortcut,
+hero_s04: now takes 80.
+hero_s05: the trip drops back to 65.
+key_B01.1_a: New York once closed 42nd Street,
+key_B01.1_b: and traffic got better.
+key_B01.2_a: How can that work?
+key_B01.2_b: How can that work?
+key_B01.3_a: and the others should get more crowded.
+key_B01.3_b: But watch this little town.
+key_B02.1_a: Every morning, everyone drives
+key_B02.1_b: and there are two ways to go.
+key_B02.2_a: Each way has one narrow bridge,
+key_B02.2_b: and one long, wide road.
+key_B02.3_a: A bridge is quick when it's quiet,
+key_B02.3_b: but slow when it's packed.
+key_B02.4_a: So drivers split up,
+key_B02.4_b: and the trip takes 65 minutes.
+key_B03.1_a: Then the city builds a shortcut,
+key_B03.1_b: linking one bridge to the other.
+key_B03.2_a: Now you can cross one bridge,
+key_B03.2_b: and skip the long roads.
+key_B03.3_a: Even a packed bridge is a bit quicker
+key_B03.3_b: So which way would you go?
+key_B03.4_a: You'd take the shortcut.
+key_B03.4_b: And so would everyone else.
+key_B04.1_a: But look at the bridges.
+key_B04.1_b: But look at the bridges.
+key_B04.2_a: Before, each driver crossed just one.
+key_B04.2_b: Now every driver crosses both.
+key_B04.3_a: So each bridge gets twice the cars,
+key_B04.3_b: and both of them jam.
+key_B04.4_a: That 65 minute trip
+key_B04.4_b: now takes 80.
+key_B04.5_a: So why not go back to your old way?
+key_B04.5_b: and drive a long road too.
+key_B04.6_a: That's even slower.
+key_B04.6_b: and everyone loses.
+key_B05.1_a: Now close the shortcut.
+key_B05.1_b: the trip drops back to 65.
+key_B05.2_a: It's called Braess's Paradox,
+key_B05.2_b: when it closed for Earth Day.
+key_B05.3_a: Sometimes, the cure for traffic
+key_B05.3_b: is one road less.

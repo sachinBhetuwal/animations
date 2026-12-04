@@ -1,0 +1,32 @@
+hero_s01: Boarding a plane back to front
+hero_s02: And random order finished first,
+hero_s03: can put their bag up.
+hero_s04: lots of bags go up at once,
+hero_s05: puts their bags up together.
+hero_s06: something airlines can sell you.
+key_B01.1_a: Boarding a plane back to front
+key_B01.1_b: nobody has to squeeze past
+key_B01.2_a: in random order?
+key_B01.2_b: Which way fills the plane faster?
+key_B02.1_a: Someone actually tested both,
+key_B02.1_b: And random order finished first,
+key_B03.1_a: A plane has just one aisle.
+key_B03.1_b: everyone behind them has to wait.
+key_B03.2_a: heading for the same few rows.
+key_B03.2_b: can put their bag up.
+key_B03.3_a: one bag at a time,
+key_B03.3_b: the rest of the plane sits empty.
+key_B04.1_a: heading all over the plane.
+key_B04.1_b: lifting theirs near the front.
+key_B04.2_a: lots of bags go up at once,
+key_B04.2_b: and the line keeps moving.
+key_B05.1_a: Window seats first,
+key_B05.1_b: on one side, every second row.
+key_B05.2_a: puts their bags up together.
+key_B05.2_b: then the middle seats,
+key_B05.3_a: In the same test,
+key_B05.3_b: almost twice as fast
+key_B06.1_a: rarely line up in perfect order,
+key_B06.1_b: something airlines can sell you.
+key_B06.2_a: stuck in the jet bridge,
+key_B06.2_b: It's the order.

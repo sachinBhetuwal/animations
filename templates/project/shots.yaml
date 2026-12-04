@@ -1,0 +1,46 @@
+# board/shots.yaml: THE shot plan (one file; written at Stage 3, approved at Gate C, locked after).
+# Build reads only this file. Deviations during Build are written back here (`built:` on the beat)
+# plus a line in decisions.md, so the file always describes the video as built.
+# Worked example: videos\perlin-minecraft\board\shots.yaml.
+# Units: scene units (frame 8 × 14.22); camera angles in degrees; `t` from build\readthrough.json (the final voice).
+
+global:
+  quality_bar: >-
+    Final-renderer look, never flat: lit PBR materials, a real environment (sky / backdrop /
+    horizon, never a plain single-colour background), glowing lines for the maths, camera moves
+    that land on bracketed words, one standout moment per section, real licensed media where
+    people, places or artefacts are introduced.
+  environment: "sky / backdrop design, ground, far scenery, stars, atmosphere-by-colour"
+  lighting: "rig (key/rim/fill/env: direction, colour, intensity), per-section changes, exposure, bloom, SSAO"
+  materials: "per object group: roughness, reflectance, opacity; what glows (unlit + bloom)"
+  motifs: ["recurring objects / colours that carry meaning across sections"]
+  transitions: "grammar between sections (no cuts; how each section hands over); loop plan"
+  camera_language: ["lens per shot type", "orbit speed cap", "easing names", "framing rules"]
+  render_cost: "mesh sizes, rebuild budgets, what is static vs rebuilt"
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.0, 3.9]                  # start, duration (s)
+    vo: "short VO excerpt"         # the locked script line (for reading, not edited here)
+    intent: "what the viewer must understand / feel"
+    composition: {TOP: "...", STAGE: [hero], CAPTION: "kit captions only"}
+    set: "3D objects that exist and their state at the beat's start"
+    camera: >-
+      start -> end: phi/theta/zoom/focal_distance + pin (world point -> screen point);
+      move type (dolly / orbit / crane / push-in); easing; the word it lands on
+    motion:                         # one line per [span] + any word cues
+      - "[span 1] 'word': what moves, how long"
+      - "cue 'word': extra motion hung on a word (common.beat at=)"
+    light: "changes (tracker, from -> to, on which word) or none"
+    media: "none | file (assets\\media\\...), source URL, licence, credit line, where on screen"
+    overlays: "each word/number: the in-world object or surface carrying it, and its region (no floating generic text)"
+    enter: [births]
+    exit: [retirements]             # each with a reason
+    transition_in: "how it joins the previous beat"
+    transition_out: "how it hands over"
+    sfx: "cue"
+    hero_moment: false              # true for the section's standout moment
+    risks: "layout, engine limits, render cost"
+    why: "the reason for the choice"
+    built: ""                      # filled in Build only if the scene deviates (what and why)

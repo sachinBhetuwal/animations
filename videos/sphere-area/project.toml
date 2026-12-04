@@ -1,0 +1,72 @@
+[video]
+slug = "sphere-area"
+title = "Why a sphere's area is 4πr²"
+target_seconds = 60
+max_seconds = 180
+format = "9:16"
+
+[voice]
+backend = "edge"
+voice = ""          # picked at Gate B from the audition (empty = en-US-AndrewMultilingualNeural)
+rate = "-8"         # percent; edge's neural voices read ~250-300 wpm at +0
+
+[mix]
+music = "assets/music/clean_soul.mp3"   # LICENSES.md
+music_start = 0.0
+bed_db = 10.0       # music this far under the voice in pauses
+duck_db = 12.0      # and this much more while speaking (22 dB under)
+attack = 0.25
+release = 0.6
+lift = ["B04.3"]    # payoff lift
+lift_db = 4.0
+fade_in = 0.25
+fade_out = 1.5
+
+[cover]
+scene_file = "s01_hook.py"
+scene = "S01Hook"
+t = 8.9              # end of B01.2: ball in the teal-rimmed can, 4πr² on top
+title = "Same paint?"
+subtitle = "the ball vs. the side of the can"
+
+[metadata]
+titles = [
+  "Why is a sphere's area 4πr²?",
+  "This ball and this can need the same paint",
+  "The 2,000-year-old reason a sphere is 4πr²",
+]
+description = """Put a ball in the can that just fits it. Slice both with two parallel cuts: the band on the ball has exactly the same area as the band on the can. Near the top the ball's band is shorter around, but it is tilted, so it is wider by the same factor. Add up all the bands and the ball's surface equals the can's side: 2πr × 2r = 4πr².
+
+Archimedes proved this result in "On the Sphere and Cylinder" and, according to Plutarch, asked for a sphere inside a cylinder on his tomb. Cicero says he found that tomb, overgrown and forgotten, in Syracuse around 75 BC."""
+instagram = """A ball needs exactly as much paint as the side of the can it fits in. Here's why that makes its area 4πr² (and why Archimedes reportedly wanted it on his tomb)."""
+hashtags = ["#math", "#geometry", "#archimedes", "#sphere", "#mathshorts", "#shorts"]
+music_credit = '"Clean Soul" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/'
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.review]
+size = [1080, 1920]
+fps = 30
+preset = "medium"
+crf = 20
+
+[profiles.final]
+size = [1080, 1920]
+fps = 60
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "approved 2026-11-20"
+B_script = "approved 2026-11-20"
+C_storyboard = "approved 2026-11-20"
+D_animatic = "approved 2026-11-20"
+E_final = "approved 2026-11-20 (round 2: true-size unroll, streaming captions)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"

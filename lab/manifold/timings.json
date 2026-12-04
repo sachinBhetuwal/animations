@@ -1,0 +1,27 @@
+{
+  "SteinmetzPBR": {
+    "render_s": 2.13,
+    "stills_s": 0.38,
+    "manifold": "A arrays: n=1 mean 8.30 ms  max 8.30 ms  total 8 ms\nA MeshMobject: n=1 mean 0.42 ms  max 0.42 ms  total 0 ms"
+  },
+  "SteinmetzCut": {
+    "render_s": 0.36,
+    "stills_s": 0.3,
+    "manifold": "trim_by_plane: n=3 mean 0.12 ms  max 0.24 ms  total 0 ms\narrays (calculate_normals+to_mesh): n=3 mean 1.49 ms  max 1.83 ms  total 4 ms\ncap mask + unweld + colours: n=3 mean 6.81 ms  max 19.25 ms  total 20 ms"
+  },
+  "MovingCut": {
+    "render_s": 1.08,
+    "stills_s": 0.66,
+    "manifold": "trim_by_plane: n=108 mean 0.05 ms  max 0.11 ms  total 6 ms\narrays (calculate_normals+to_mesh): n=108 mean 1.18 ms  max 2.03 ms  total 127 ms\ncap mask + unweld + colours: n=108 mean 0.65 ms  max 1.33 ms  total 71 ms\nC MeshMobject: n=108 mean 0.18 ms  max 0.35 ms  total 20 ms"
+  },
+  "MorphCut": {
+    "render_s": 0.74,
+    "stills_s": 0.33,
+    "manifold": "trim_by_plane: n=1 mean 0.04 ms  max 0.04 ms  total 0 ms\narrays (calculate_normals+to_mesh): n=1 mean 1.11 ms  max 1.11 ms  total 1 ms\ncap mask + unweld + colours: n=1 mean 0.52 ms  max 0.52 ms  total 1 ms"
+  },
+  "MorphWarp": {
+    "render_s": 0.69,
+    "stills_s": 0.35,
+    "manifold": "E refine_to_length + arrays: n=1 mean 18.92 ms  max 18.92 ms  total 19 ms\nE tris: n=1 mean 16272.00 ms  max 16272.00 ms  total 16272 ms"
+  }
+}

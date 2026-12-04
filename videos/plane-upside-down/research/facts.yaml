@@ -1,0 +1,111 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session (2026-11-30).
+# Physics numbers are recomputed in checks.py; its PASS line is cited as `check:`.
+
+- id: F1
+  claim: >-
+    In July 1991 pilot Joann Osterud flew a small aerobatic biplane upside down from Vancouver to
+    Vanderhoof, British Columbia: 4 h 38 min, the Guinness record for the longest inverted flight.
+  sources: [gwr-osterud, reed-osterud, wiki-osterud]
+  verified: true
+  note: >-
+    Don't call her Canadian (Guinness tags "Canada", she was American): say "a pilot" or "an
+    American pilot". The aircraft (Ultimate 10-300S biplane) is single-sourced (Wikipedia): show a
+    generic biplane, don't name the type. "Still the record": Guinness page shows no newer holder,
+    but "set the Guinness record" is safer.
+  wording: "A pilot once flew upside down for four and a half hours."
+
+- id: F2
+  claim: >-
+    A normal wing (curved more on top) turned upside down and held level to the oncoming air
+    pushes the plane toward the ground. Race cars use wings mounted this way to press onto the track.
+  sources: [wiki-zerolift, nasa-shape, wiki-downforce]
+  verified: true
+  note: >-
+    The flip-reverses-camber step is symmetry, not quoted from a source. Race-car wings are more
+    curved and multi-element: say "the same idea, used on purpose", never "a plane wing flipped".
+
+- id: F3
+  claim: >-
+    With the wing in that same flipped, level position, going faster makes the downward push
+    stronger, not weaker: lift (or downforce) grows with the square of speed at a fixed angle.
+  sources: [nasa-lifteq]
+  check: F3
+  verified: true
+  note: "Speed alone can't save her" is the closed escape route. Don't imply speed is useless once the wing is tilted.
+
+- id: F4
+  claim: >-
+    To fly level upside down, the pilot pushes the stick forward: the nose sits above the horizon
+    and the wing meets the oncoming air tilted up again, so it throws air downward and the plane is
+    held up. A normal curved wing has to fly noticeably nose-high to do it.
+  sources: [aerobatic-text, babinsky-cam, nasa-wrong1]
+  check: F4
+  verified: true
+  note: >-
+    The angle that matters is to the oncoming air, not to the horizon: say "tilted into the
+    oncoming air". Aerobatic text (Aircraft Spruce sample PDF) has no confirmed title/author:
+    keep it as a supporting source only.
+
+- id: F5
+  claim: >-
+    Dedicated stunt planes such as the Extra 300 and Sukhoi Su-26 use wings curved the same on top
+    and bottom, so they fly equally well either way up.
+  sources: [aerobatic-text, wiki-extra300, wiki-su26]
+  check: F5
+  verified: true
+  note: Don't name "Pitts" (models differ). Don't claim Osterud's plane had a symmetric wing (unchecked).
+
+- id: F6
+  claim: >-
+    The "air over the curved top has to catch up with the air underneath" explanation is one of the
+    most widely circulated explanations of lift; it is in encyclopedias, some textbooks and even
+    pilot manuals, and NASA calls it incorrect. NASA notes it can't explain upside-down flight,
+    because the longer path would then be on the bottom.
+  sources: [nasa-wrong1, babinsky-cam]
+  verified: true
+  note: >-
+    Never "what you were taught is wrong" as an opener (strategy §7). Bernoulli itself is not wrong:
+    only the catch-up premise is.
+
+- id: F7
+  claim: >-
+    In a wind tunnel, puffs of smoke released together ahead of a wing split; the puff over the top
+    reaches the back of the wing well before the puff underneath. Nothing makes them meet up.
+  sources: [babinsky-cam, wiki-lift]
+  check: F7
+  verified: true
+
+- id: F8
+  claim: >-
+    A wing holds a plane up by turning the air flowing past it downward; pushing air down pushes
+    the wing up. Both the top and the bottom of the wing turn the air. Faster air over the top and
+    lower pressure there are part of the same picture, not a rival explanation.
+  sources: [nasa-right2, nasa-bernnew, wiki-lift]
+  verified: true
+  note: Avoid "air bounces off the bottom" (NASA's skipping-stone error): the top surface matters most.
+
+- id: F9
+  claim: >-
+    A flat wing (paper plane, flat plate) with no curve at all still lifts when tilted into the air.
+  sources: [nasa-right2, nasa-wrong1]
+  check: F9
+  verified: true
+
+- id: F10
+  claim: >-
+    A small plane of about one tonne throws roughly three tonnes of air downward every second
+    to stay level (momentum: weight = air mass per second x downward speed, at ~3 m/s downwash).
+  sources: [nasa-right2, understanding-flight]
+  check: F10
+  verified: false
+  note: >-
+    OPTIONAL line. The arithmetic is checked; the ~3 m/s downwash speed comes from Anderson &
+    Eberhardt (Understanding Flight), not reopened this session. Verify before voicing or cut.
+
+- id: F11
+  claim: >-
+    Flying upside down for long needs special fuel and oil systems; an ordinary engine would soon run
+    short of fuel or oil.
+  sources: [aerobatic-text, lycoming-aeio]
+  verified: true
+  note: OPTIONAL side note only.

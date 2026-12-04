@@ -1,0 +1,126 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session
+# (2026-11-21, two fact-check subagents). Numbers are also recomputed in checks.py (its PASS line = `check:`).
+
+# ---------- the system ----------
+
+- id: G1
+  claim: >-
+    About 30 GPS satellites are in orbit (at least 24 operational at all times), in six orbital
+    planes, about 20,200 km up, each circling Earth twice a day (11 h 58 min) at nearly 4 km/s.
+  sources: [gpsgov-space, navipedia-space]
+  check: G1a, G1b, G1c
+  verified: true
+  note: gps.gov's "31 operational" is dated Jul 2023; a 2026 count (32) was not opened. Say "about thirty".
+  wording: '"about thirty GPS satellites", "twenty thousand kilometres up"'
+
+- id: G2
+  claim: >-
+    Each satellite carries atomic clocks (rubidium and/or cesium) and continuously broadcasts a
+    navigation message with the exact time and its precise orbit (ephemeris).
+  sources: [navipedia-space, navipedia-navmsg, wiki-gps-block1]
+  verified: true
+  wording: '"broadcasts two things, over and over: what time it is, and where it is"'
+
+- id: G3
+  claim: >-
+    The signal travels at the speed of light (~300,000 km/s) and takes about 70 ms to reach the
+    ground (67 ms straight overhead, up to ~86 ms near the horizon; Navipedia: 70 to 90 ms).
+  sources: [navipedia-emission, ciechanowski-gps]
+  check: G3a, G3b
+  verified: true
+  wording: '"about seventy milliseconds"'
+
+- id: G4
+  claim: >-
+    GPS is one-way: the phone only receives, never transmits to the satellites, so any number of
+    users can use it at once.
+  sources: [gpsgov-archive, wiki-gps, ciechanowski-gps]
+  verified: true
+  note: Phones often download assistance data over the mobile network (A-GPS); never say the phone sends nothing at all, only that it never talks back to the satellites.
+  wording: '"Your phone never talks back. It only listens."'
+
+- id: G5
+  claim: Smartphones are typically accurate to within a 4.9 m (16 ft) radius under open sky.
+  sources: [gpsgov-accuracy]
+  verified: true
+  note: optional (metadata / description), not in the VO.
+
+- id: G6
+  claim: >-
+    First GPS satellite launched 22 Feb 1978; full operational capability April 1995; run by the
+    US Space Force; free for everyone.
+  sources: [wiki-gps-block1, wiki-gps, gpsgov-archive]
+  verified: true
+  note: optional (description), not in the VO.
+
+- id: G7
+  claim: >-
+    The received signal (~ -130 dBm / -160 dBW) is below the background noise; receivers find it by
+    correlating with a code they already know.
+  sources: [navipedia-antennas, gpsworld-agc, navipedia-baseband]
+  verified: true
+  note: not in the VO (cut for length); kept for the description.
+
+# ---------- the method ----------
+
+- id: C1
+  claim: >-
+    The receiver measures each signal's travel time and multiplies by the speed of light to get a
+    distance (a "pseudorange", because its clock is off). One microsecond of clock error = about
+    300 m of range error; every range shares the same error.
+  sources: [wiki-pseudorange, ashby-lrr]
+  check: C1
+  verified: true
+  wording: '"Light covers three hundred metres in a millionth of a second."'
+
+- id: C2
+  claim: >-
+    A phone has a cheap clock, not an atomic one, so its clock offset is unknown. The receiver
+    solves four unknowns (three coordinates + its clock offset), which needs at least four
+    satellites. As a by-product it gets very precise time; cell networks, power grids and banks
+    use GPS time.
+  sources: [navipedia-sps, navipedia-clock, gpsgov-timing]
+  check: C4d
+  verified: true
+  note: 'No opened source says "quartz", so say "cheap clock" and never show the word quartz.'
+  wording: '"The satellites have atomic clocks. Your phone doesn''t." / "Cell networks, power grids and banks run on exactly this."'
+
+- id: C3
+  claim: >-
+    One distance = a sphere around the satellite; two spheres meet in a circle; three in
+    (generally) two points, one of them far from Earth's surface. This holds only with a perfect
+    clock.
+  sources: [wiki-gps]
+  check: C3a, C3b
+  verified: true
+  note: Wikipedia warns it is "sometimes incorrectly said" that the user is at the intersection of three spheres. The script presents it as the ideal case and then breaks it ("Except for one tiny problem"). Some receivers use a known altitude for a 2D fix; not mentioned.
+
+- id: C4
+  claim: >-
+    With the receiver clock off, every pseudorange is off by the same amount c·dt. Three such
+    spheres still meet (at a wrong point, so the error is undetectable with three); four don't
+    quite meet; adjusting the one common offset shrinks/grows all spheres together until they meet
+    in one point, which gives position and clock error. With more satellites: least squares.
+  sources: [navipedia-observables, navipedia-sps, navipedia-kalman]
+  check: C4a, C4b, C4c, C4d
+  verified: true
+  note: It's the picture of what the maths means, not the literal algorithm (iterative least squares). Never say the phone "tries clock settings one by one".
+
+- id: C5
+  claim: >-
+    Relativity: satellite clocks gain about 45 µs/day from weaker gravity and lose about 7 µs/day
+    from their speed: net about +38 µs/day. Engineers set the clocks' 10.23 MHz slightly low
+    before launch: 10.22999999543 MHz.
+  sources: [navipedia-relativity, wiki-gps-error, ashby-physicstoday, ashby-lrr]
+  check: C5a, C5b, C5c, C5d
+  verified: true
+  wording: '"about 45 / about 7 / about 38 millionths of a second a day"; on screen "+45 µs", "−7 µs", "+38 µs / day", "10.22999999543 MHz"'
+
+- id: C6
+  claim: >-
+    Uncorrected, 38 µs/day of clock gain is ~11 km of light travel per day (Ashby: errors of "more
+    than 11 km" in a day; Pogge: about 10 km each day).
+  sources: [ashby-physicstoday, pogge-gps, gpsworld-misra]
+  check: C6
+  verified: true
+  note: Misra (GPS World 2023) points out a common offset would be absorbed into the receiver clock term; the real damage is to timing and to the per-satellite differences. Never say "your blue dot would move 10 km a day"; say "over ten kilometres of error, piling up every day" (Ashby's framing).

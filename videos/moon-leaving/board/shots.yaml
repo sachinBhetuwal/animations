@@ -1,0 +1,447 @@
+# board/shots.yaml: THE shot plan for "The Moon is leaving us" (draft 1, 2026-11-29).
+# Build reads only this file; deviations go in `built:` + decisions.md.
+# t = [start, end] in the approved Puck take 5 (board/beat_timings.json, 114.0 s). The @ word cues below
+# were written against take 4 (104.1 s): Build re-syncs each cue to its word from board/beat_timings.json.
+# Units: beach and Moon-surface worlds 1 unit = 1 m; space world stylised (Earth R 1.6, Moon r 0.44,
+# Moon distance 8.8: never to scale, and the video never says it is).
+# Camera: eye -> target, zoom (lens), screen pin (as newton-moon board/heroes.py aim()).
+
+global:
+  quality_bar: >-
+    newton-moon's second-round level or better (its hero2 sheet is the reference): lit PBR,
+    NASA textures on Earth and Moon, a real night sky, solid lit props for every idea (the water
+    shell IS the tide, not a line drawn on Earth). Motion-first: every bracketed word and every
+    verb is an action by an object; something changes every 1-1.5 s.
+  series: >-
+    Follow-up to newton-moon: same Moon (NASA LRO colour + LOLA relief), same Earth (Blue Marble +
+    clouds), same mountain and cannon, same colour meanings. A returning viewer should know the
+    channel in one frame.
+  environment:
+    beach: >-
+      Night beach under a full Moon: dark wet sand (CC0 sand scan, wet-sheen roughness 0.25 near the
+      water line), a Gerstner sea from ocean-waves/sea.py tuned to small swell, foam lines on the
+      swash, a thin moon-glitter path on the water, the Qwantani night sky (newton-moon) with a
+      deep-blue horizon glow. Far headland silhouette left (low hills mesh, hazed). No people.
+    space: >-
+      newton-moon space world: dense star field, the Sun as a hard warm-white key from the left,
+      faint blue earthshine fill, Earth with clouds and a crisp day/night edge, the Moon cratered
+      and lit from the same Sun. The water shell (below) is added over Earth from S03.
+    moon_surface: >-
+      Close ground on the Moon: grey regolith (CC0 rock/gravel scan desaturated + fine noise
+      displacement, small craterlets), black sky with Earth hanging low, hard Sun key from low left
+      (long crisp shadows, no fill but a 0.04 earthshine). Props: the laser reflector (aluminium
+      frame tilted toward Earth, 10x10 grid of glass corner cubes that glint), one boot print
+      stamped in the regolith.
+  lighting:
+    beach: "key = the Moon itself (cool #CFE0FF, el 22 deg, az matches the Moon disc), env night ambient 0.2, rim none; exposure 1.2, bloom 0.12 (moon disc + glitter), ssao 0.6"
+    space: "Sun key from (-135, -60, 45) #FFF4E2 4.6, earthshine fill 0.18, env 0.12; exposure 1.25, bloom 0.14, ssao 0.4"
+    moon_surface: "Sun key el 12 deg (long shadows that make the boot print and the cube grid read), earthshine 0.04; exposure 1.3"
+    changes: "S06.1 the Sun key warms #FFF4E2 -> #FFB070 and grows as the Sun swells"
+  materials:
+    water_shell: "the tide prop: sea-blue #1D5FA8 satin (roughness 0.18, reflectance 0.6), opacity 0.88 so the drowned continents show through as dark shapes (this is what makes the spin readable)"
+    earth: "newton-moon earth: roughness 0.6"
+    moon: "roughness 0.97, reflectance 0.25"
+    reflector: "frame brushed aluminium; cubes glass (roughness 0.05) with a bright rim; one cube flashes on the laser hit"
+    lines: "unlit tubes + bloom, radius 0.035 (space) / 0.012 (Moon surface); never 3D props"
+  colour_meanings:   # same as newton-moon, plus two
+    pull: "gold #FFC14D, every gravity pull (Moon on water, bulge on Moon, the three B03.2 arrows)"
+    path: "ice cyan #5CE1FF, where things go: Moon's orbit, the spiral, the cannonball paths"
+    forward: "mint #2FD98B, the forward tug / nudge along the path"
+    laser: "green #3DFF6E (real lunar-ranging lasers are green, 532 nm)"
+    water: "the sea itself, blue, never a line colour"
+  lettering: >-
+    Only two pieces of type in the whole video, both objects: the round-trip timer is the laser
+    console's red seven-segment LED readout (counts 0.00 -> 2.51 s, the real ~2.5 s), and "2 m" is
+    printed on a yellow surveyor's tape measure laid on the regolith. Everything else is said, not
+    written. No floating words (user rule).
+  motifs:
+    - "the Moon: in every section; its size on screen always means distance"
+    - "the sea / water shell: beach water in S01, S03.1 and S06; the shell on Earth S03-S05 (same blue)"
+    - "the gold pull line from the near bulge to the Moon (born B04.2, reused in B05.2)"
+  transitions: >-
+    No hard cuts inside a world. Beach -> space: the camera lifts off the beach toward the Moon and
+    the Moon becomes the space Moon (newton-moon grammar). Space -> Moon surface: push into the
+    Moon until the ground fills the frame. Moon surface -> beach: the laser beam is followed back
+    down to Earth and lands on the sea (B03.1, the break). Beach -> space again: pull straight up
+    from the sea until Earth is a globe (B03.2). Space -> cannon: Newton's mountain grows out of
+    the water shell (series callback). Final: dive back to the beach and lift to frame 0's Moon:
+    the last frame matches frame 0 (loop).
+  camera_language:
+    - "eye-level and low angles in the beach and on the Moon; low 'equator' views in space"
+    - "high top-down only once, to establish the spin in B04.1, and for the spiral in B05.2"
+    - "every move lands on a bracketed word; one move per idea (user rule: no stops that do no work)"
+    - "easing: smooth (in-out cubic) for moves, ease-out for landings, linear for orbit drift"
+    - "never rescale a body to fit; move the camera (standing rule)"
+  render_cost: >-
+    Sea mesh 256x256 rebuilt per frame only in beach shots (cached Gerstner); water shell 192x96
+    UV sphere deformed per frame (cheap); Moon 256x512 static; regolith 400x400 static; stars static.
+    Final 720x1280@30.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 3.92]
+    vo: "The Moon looks like it's [stuck up there for good], / always the same distance away."
+    intent: "Belief looks right: the Moon hangs there, fixed and calm."
+    composition: {TOP: "the Moon disc", STAGE: [sea, moon glitter path], CAPTION: "kit captions"}
+    set: "beach world; camera at the water line; full Moon large (angular size exaggerated x6) low over the sea; swell rolling in"
+    camera: >-
+      eye (0, -6, 0.9) -> (0, -5.2, 0.8), target (0, 40, 6) (the Moon), zoom 1.8 (long lens so the
+      Moon is big: ~45% of STAGE width); slow push-in, linear, all beat. Moon pinned at screen
+      (-0.4, 3.6) (TOP/upper STAGE).
+    motion:
+      - "frame 0: waves already rolling, a wave breaks along the shore at 0.2 s (foam line runs left->right)"
+      - "[span 1] 'stuck' @0.6: the Moon holds dead still while the camera pushes and the sea moves; the glitter path shimmers"
+      - "cue 'always' @1.6: a second wave washes up the sand toward the lens (swash sheet slides 2 m, foam), then draws back"
+      - "cue 'distance' @2.2: a thin cyan path line (the Moon's orbit seen edge-on) draws across the sky through the Moon, faint (opacity 0.35): 'its path'"
+    light: "none"
+    media: "none (textures: newton-moon moon/, sky/; sand scan to download, see risks)"
+    overlays: "none"
+    enter: [sea, beach, sky, moon]
+    exit: []
+    transition_in: "video start, already moving"
+    transition_out: "continuous into B01.2"
+    sfx: "beat from frame 0; wave wash on 'always'"
+    hero_moment: true
+    risks: "HARDEST ASSET: night sea + wet sand + swash at the lens, the closest distance 1.2 m. Big moon must not look pasted: same key as the scene, glitter path aligned to it."
+    why: "Frame-0 rule: a real place, the puzzle visible (the Moon over the sea), moving in the first half second."
+    built: "s01_hook (2026-11-29): as planned and as the approved motion preview: frame-0 beach, a wave breaking from 0.2 s, swash on 'always', slow push-in, faint cyan path on 'distance'. Cues hang on the take-5 words (scenes/common.Timeline). Round 2 (user): dotted line from the water's edge to the Moon replaces the orbit arc."
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [3.92, 12.90]
+    vo: "But it's [slowly drifting away from us]. / So what do you think is pushing it? / [The Sun], / [the other planets], / [or something right here on Earth]? /0.8"
+    intent: "The belief breaks (it drifts), then the guess with three clear options; the viewer picks one."
+    composition: {TOP: "Moon / Sun / planets in turn", STAGE: ["Earth, lower half, from 'Earth?'"], CAPTION: "kit captions"}
+    set: "beach world, then space world (the camera leaves the beach)"
+    camera: >-
+      @3.5 'But': crane up from the beach, tilting up to the Moon (eye rises 0.8 -> 30 m) and on
+      into space: the beach Moon becomes the space Moon (cross-dissolve of the sky into stars over
+      0.6 s while the Moon stays pinned). @8.1 'Sun': whip-pan left (0.35 s, ease-out) to the Sun.
+      @8.8 'planets': pan right past Mars (red disc) and Jupiter (banded) far off, 0.4 s each.
+      @9.6 'or something': fast tilt down to the night side of Earth, landing on 'Earth?' @11.0
+      with Earth filling the lower 60% of STAGE, the Moon small at top right. Hold 0.8 s.
+    motion:
+      - "[span 1] 'drifting' @4.4: the Moon slides back away from the lens (moves 30% farther, never scaled), its glitter path on the sea shortens and dims; 'away from us' @5.2 lands"
+      - "cue 'pushing' @7.5: a mint arrow behind the Moon pushes it, then a '?' is NOT drawn (no text): the arrow fades with a question-mark-like flicker"
+      - "[span 2] 'Sun' @8.2: the Sun flares in from frame left (bloom swell), a thin gold line reaches from it toward the Moon and stops halfway"
+      - "[span 3] 'planets' @9.1: Mars and Jupiter slide in, each gets a faint gold line toward the Moon that also stops short"
+      - "[span 4] 'Earth' @10.3-11.0: Earth swings into frame from below, its oceans glinting in the sunlight; hold 0.8 s, the three candidates glowing softly (Sun left, planets top, Earth bottom)"
+    light: "beach -> space rig crossfade 4.0-5.0 s"
+    media: "none (Mars/Jupiter: NASA public-domain maps, Solar System Scope CC BY 4.0 as fallback: ask)"
+    overlays: "none"
+    enter: [space stars, earth, sun glow, mars, jupiter]
+    exit: [beach, sea (stays below until the crane passes 30 m)]
+    transition_in: "continuous"
+    transition_out: "the Moon at top right is the push target of B02.1"
+    sfx: "a low riser under the crane; a soft 'tick' on each option; silence/held pad for the 0.8 s guess"
+    hero_moment: false
+    risks: "a whip-pan in 0.35 s must not strobe at 30 fps: add motion blur (2 sub-frames) or ease-out longer"
+    why: "Strategy §0: belief broken on screen, then a 3-option guess held about a second."
+    built: "s01_hook (2026-11-29): the solar-system view of the approved motion preview (no orbit rings, no gold pull lines; user 2026-11-29), not the plan's whip-pans. Review fixes: the drift starts on 'But', the lit sea narrows and dims as the Moon recedes, the mint push grows as the Moon creeps ahead on 'So what...', then a push into the beach Moon until it fills the frame and a hand-off to the space Moon, a straight pull back to the overview landing on 'Sun'; each planet pulses with a glow swell on 'the other planets'; partway in to Earth and the Moon on 'Earth', held 0.9 s. Round 2 (user): the Moon only shrinks in place; no sideways nudge or push arrow; camera holds."
+
+  - beat: B02.1
+    scene: s02_proof
+    t: [12.90, 24.11]
+    vo: "First, how do we even know it's moving? / Because astronauts [left mirrors on the Moon]. / Fire a laser at one, / [time how long the light takes to come back], / and you get the distance [almost to the millimetre]."
+    intent: "Proof is real and precise: mirrors on the Moon, a laser, a timer."
+    composition: {TOP: "Earth low in the black sky", STAGE: [reflector, boot print], CAPTION: "kit captions"}
+    set: "Moon surface world: reflector 2 m in front, boot print beside it, Earth low on the horizon"
+    camera: >-
+      @12.2 'First': push from the space view into the Moon (zoom 1.0 -> 30 over 1.4 s, ease-in-out)
+      until regolith fills the frame; settle into a low ground shot @13.6: eye (-1.6, -2.4, 0.35)
+      -> target reflector (0, 0, 0.2), zoom 1.2, Earth in TOP. @16.1 'Fire': reverse to look along
+      the beam: eye (0.4, -1.0, 0.25) looking up to Earth (beam comes toward camera). @17.1 'time':
+      cut-free whip up the beam to the laser console on Earth (an observatory at night) seen close:
+      the LED readout fills STAGE upper. @18.7 'and you get': pull back to a wide space view of the
+      beam spanning Earth-Moon.
+    motion:
+      - "@13.9 'Because astronauts': an astronaut boot presses into the regolith beside the reflector and lifts away, leaving the print (dust puff)"
+      - "[span 1] 'left mirrors' @14.6: the reflector's legs settle, the panel tilts to face Earth, the 100 corner cubes glint in a ripple"
+      - "cue 'Fire' @16.1: a green laser pulse leaves Earth (a short bright dash, not a continuous beam) and races down"
+      - "[span 2] 'time' @17.1: the pulse hits the panel (one cube flashes), returns; the console's red LED counts 0.00 -> 2.51 and stops as the return pulse arrives @18.4 'back'"
+      - "[span 3] 'millimetre' @19.6: wide view; a cyan distance line Earth-Moon locks in with a crisp tick mark"
+    light: "Moon surface rig, then space rig from 18.7"
+    media: "none (reflector modelled from the Apollo 11 LRRR photos as reference only)"
+    overlays: "round-trip time: red seven-segment LED on the laser console (in-world)"
+    enter: [regolith, reflector, boot print, laser pulse, console]
+    exit: [console (after 18.7)]
+    transition_in: "push into the Moon from B01.2's Moon"
+    transition_out: "wide Earth-Moon view with the distance line = B02.2 start"
+    sfx: "boot crunch muffled; laser 'pew' (short); cube glint chime; LED tick-tick stopping on 'back'"
+    hero_moment: true
+    risks: "regolith close-up at 0.4 m must not look like noise: needs a real scan texture (download); boot print displacement must hold at 1 m"
+    why: "The proof must look real (an artefact, a precise instrument) before we ask the viewer to trust the mechanism."
+    built: "s02_proof (2026-11-29): push into the hook's Moon -> its ground (no boot pressing in: the print is already there); the tray tilts 8->25 deg on 'left mirrors', glint ripple; looking up past it to Earth on 'Fire'; the pulse is real-time: fired 0.24 s after 'Fire', back 2.51 s later on 'back' (LED counts 0.00->2.51 on a console in a dark observatory yard, telescope + green beam to the Moon behind it; no dome); up the beam to space; the cyan line replaces the beam on 'almost to the millimetre', then the camera pushes in along it to a low 3/4 view of the Moon. Round 2 (user): the reflector swivels to face Earth before the shot."
+
+  - beat: B02.2
+    scene: s02_proof
+    t: [24.11, 33.10]
+    vo: "And every year it creeps a little farther, / [about as fast as your fingernails grow]. / So since people first walked up there, / it's moved [about two metres away]."
+    intent: "Feel how slow (said: fingernails), then how much since we walked there (2 m, counted in boot prints)."
+    composition: {TOP: "Earth-Moon distance line, then Earth low", STAGE: [Moon on the line / tape and prints], CAPTION: "kit captions"}
+    set: "space wide view with the cyan distance line; then the Moon surface with the boot print"
+    camera: >-
+      @21.2 wide space view, Earth low-left, the Moon upper right on the cyan line; slow push
+      along the line toward the Moon (zoom 1 -> 1.6) so each step reads. @25.6 'So since': dive
+      back down to the Moon surface at the boot print, low angle eye (2.5, -3, 1.2) -> target
+      (0.6, 0, 0); @27.5 'two metres': crane up and back to fit the whole 2 m run (fit, never shrink).
+    motion:
+      - "@22.1 'creeps': the Moon takes one small step out along the line (exaggerated x50, said 'a little'); a tick mark stays at its old spot"
+      - "[span 1] 'fingernails grow' @23.6-25.0: the steps repeat in an even rhythm, about one every 0.35 s (one per year), each leaving a tick: slow, steady creep. No hand (user, 2026-11-29)"
+      - "@26.4 'walked': the boot print from B02.1 is still there; a trail of five more prints appears one by one walking away from it (each ~33 cm)"
+      - "[span 2] 'two metres' @27.7: a yellow surveyor's tape unrolls along the six prints to 2 m, printed '2 m' at the end: six boot lengths = the Moon's drift since 1969"
+    light: "Moon surface rig for the tape"
+    media: "none"
+    overlays: "'2 m' printed on the tape measure"
+    enter: [step ticks, boot-print trail, tape]
+    exit: [ticks (with the space view), tape + prints (out with the camera in B03.1)]
+    transition_in: "continuous from the wide view"
+    transition_out: "the camera looks up from the tape to Earth hanging low: B03.1 starts there"
+    sfx: "soft tick per step; tape-measure zip on 'two metres'"
+    hero_moment: false
+    risks: "the step must read as distance, not as the Moon shrinking: camera fixed while it steps"
+    why: "Show, then measure: steps for 'every year', boot prints and a tape for 2 m. No people on screen (hand rejected twice)."
+    built: "s02_proof (2026-11-29): Moon steps of a quarter of its diameter (exaggerated), one on 'creeps' then six every 0.33 s on 'fingernails grow', a tick left at each old end; into the Moon -> the trail; five prints press in on 'walked'; the tape unrolls on 'two metres'. '2 m' is on a yellow surveyor's tag on a stake at the 2 m end, not printed on the tape (unreadable at phone size); ends on a 3/4 view of all six prints, the tape and the tag. Round 2 (user): in space from behind Earth the Moon shrinks along the line of sight, dotted line; prints on 'walked'; ring of old size plus '2 m'. No tape or flag."
+
+  - beat: B03.1
+    scene: s03_tide
+    t: [33.10, 38.78]
+    vo: "So what's doing it? /0.5 [It's the sea]. / The same sea you've watched [come in and out on a beach]."
+    intent: "THE BREAK: not out in space, it's our own sea. The best-looking frame in the video."
+    composition: {TOP: "the Moon (from the beach again)", STAGE: [wave running up the sand], CAPTION: "kit captions"}
+    set: "Moon surface -> beach world (frame 0's beach, same Moon)"
+    camera: >-
+      @29.8 'So what's': look up from the tape to Earth; @30.6 hold 0.5 s on the small blue Earth
+      (the pause). @31.4 'It's the sea': plunge: the camera falls toward Earth (zoom ramps, 0.6 s,
+      ease-in) through clouds onto the night sea and lands at the water line, eye (0.5, -3.5, 0.35)
+      very low over wet sand, a breaking wave coming at the lens, the Moon up in TOP. @34.1 'in and
+      out': hold low; wave runs up to within 0.6 m of the lens and draws back.
+    motion:
+      - "[span 1] 'sea' @32.0: landing: a wave breaks right in front of the lens (foam burst), the moon-glitter path lights up across the water from the Moon to the camera (the link Moon-sea, said without words)"
+      - "@33.4 'same sea': the swash sheet slides up the sand, foam lace, wet sheen"
+      - "[span 2] 'come in and out' @34.1-34.6: the water draws back down the sand, sand glistening"
+    light: "beach rig; moon-glitter intensity spikes on 'sea' then settles"
+    media: "none"
+    overlays: "none"
+    enter: [beach, sea]
+    exit: [moon surface world]
+    transition_in: "the fall from the Moon to Earth (continuous camera)"
+    transition_out: "@35.5 'Here's how' the camera rises straight up from the sea (B03.2)"
+    sfx: "signature 'not' hit on 'sea' (deep boom + wave crash), then waves"
+    hero_moment: true
+    risks: "same as B01.1 but closer (0.6 m from the swash): the sea asset decides this video"
+    why: "Strategy §0 step 4: the break is on screen and is the best frame."
+    built: "As planned. Moon ground → look up to Earth → into Earth → beach (glitter flare on 'sea'). Not reviewed (user's choice). Round 2: starts from the space view, dives into Earth to the beach."
+
+  - beat: B03.2
+    scene: s03_tide
+    t: [38.78, 56.86]
+    vo: "Here's how. / Picture the Earth [with no land in the way]. / The Moon's gravity pulls on all that water, / so the sea [bulges up on the side facing the Moon]. / There's [a bulge on the far side] too, / because the Moon pulls hardest on what's closest. / So the Earth gets pulled [away from that far water], / leaving it behind. / Those two bulges are the tide."
+    intent: "Two bulges, and why the far one exists (pull hardest near, weakest far)."
+    composition: {TOP: "the Moon (left or right edge)", STAGE: [Earth + water shell, ~70% of STAGE_CORE width], CAPTION: "kit captions"}
+    set: "space world; Earth R 1.6 with the water shell; the Moon at distance 8.8 off frame right"
+    camera: >-
+      @35.5 rocket straight up from the beach: Earth turns into a globe (zoom 30 -> 1, 1.2 s,
+      ease-out), landing @36.7 'Earth'. Equator-level side view: eye on the plane of the orbit,
+      Earth left-centre, the Moon at the right frame edge (true positions, the camera chooses the
+      angle, nothing scaled). @43.2 'far side': orbit 25 deg so the far side's limb reads.
+      @44.6 'pulls hardest': push in slightly (zoom 1.0 -> 1.15) for the three arrows.
+    motion:
+      - "[span 1] 'no land' @37.0: the water shell rises over the continents; land sinks under it (continents stay as dark shadows under the water: opacity 0.88)"
+      - "@38.9 'pulls': gold pull lines from the Moon reach the water across the near hemisphere"
+      - "[span 2] 'bulges up' @40.7-42.2: the near side of the shell swells toward the Moon (exaggerated: +0.35 R), sunlight sliding over the bulge"
+      - "[span 3] 'far side' @43.2: a second swell rises on the far side"
+      - "@44.6 'hardest': three gold arrows appear on the Moon-Earth axis: long on the near water, medium at Earth's centre, short on the far water"
+      - "[span 4] 'away from that far water' @47.2-48.1: the solid Earth slides a touch Moonward inside the shell (0.08 R) while the far water stays: the far heap reads as left behind"
+      - "@49.8 'two bulges': both bulges pulse once (specular sweep), arrows fade"
+    light: "space rig"
+    media: "none"
+    overlays: "none"
+    enter: [water shell, gold pull arrows]
+    exit: [pull arrows @50]
+    transition_in: "rocket up from the beach"
+    transition_out: "@51.7 the camera rises to the high view of B04.1"
+    sfx: "water swell whoosh on each bulge; three ascending plucks for the arrows"
+    hero_moment: false
+    risks: "a deforming translucent shell over a textured Earth: z-fighting at the coasts (shell r = 1.02 R minimum); bulge must read as water (spec + fresnel rim), not as an egg"
+    why: "F6, F10, F17: the simple picture is flagged ('no land'); the far bulge is shown with the correct reason."
+    built: "Water-world Earth under the real one (continents fade on 'no'). Clear envelope with separate near and far heaps, three gold arrows, Earth slides 0.16R Moonward. The Moon sits clipped in the top-right corner."
+
+  - beat: B04.1
+    scene: s04_lead
+    t: [56.86, 67.17]
+    vo: "But the Earth [spins once a day], / while the Moon takes [about a month] to go round. / So the spinning Earth [drags the bulges along with it], / and the near one ends up [a little ahead of the Moon]."
+    intent: "Fast spin vs slow orbit; the spin drags the bulge ahead of the Moon."
+    composition: {TOP: "the Moon on its cyan path", STAGE: [Earth + bulges low-centre], CAPTION: "kit captions"}
+    set: "space world; Earth + shell + bulges; the Moon on its orbit (cyan path drawn)"
+    camera: >-
+      @51.7 crane to a high three-quarter view over the north pole (phi 25 deg), Earth low-centre,
+      the Moon in TOP. The one establishing high view. @57.9 'and the near one': descend to a low
+      angle behind Earth looking toward the Moon (phi 70 deg) so the lead angle reads against the
+      line, landing on 'ahead' @59.4.
+    motion:
+      - "[span 1] 'spins once a day' @52.1-52.8: Earth (and the drowned continents under the shell) spins fast, ~1 turn/s; a white spin arrow sweeps once round the equator"
+      - "[span 2] 'about a month' @53.7: the Moon barely creeps along the cyan path (a short bright trail behind it); Earth keeps spinning"
+      - "[span 3] 'drags the bulges' @56.1-57.5: the bulges are carried round with the spin, leaning over"
+      - "[span 4] 'ahead of the Moon' @59.4: they settle tilted; a thin white line Earth-centre -> Moon shows 'straight at the Moon', the near bulge's crest sits clearly ahead of it (exaggerated ~20 deg)"
+    light: "space rig"
+    media: "none"
+    overlays: "none"
+    enter: [cyan orbit path, spin arrow, Earth-Moon line]
+    exit: [spin arrow]
+    transition_in: "continuous crane"
+    transition_out: "low angle held for B04.2"
+    sfx: "fast whirr for the spin; slow low hum for the Moon"
+    hero_moment: false
+    risks: "fast spin at 30 fps strobes the continents: limit to 0.6 turn/s and rely on the shadows"
+    why: "F7, F16; the lead is drawn as an exaggeration, not data."
+    built: "Fast spin, white sweep arrow, orbit drawn on 'Moon', lead dragged 0→20°, thin white line on 'ahead'."
+
+  - beat: B04.2
+    scene: s04_lead
+    t: [67.17, 78.56]
+    vo: "Now that bulge is a huge heap of water, / and it has [a pull of its own]. / And because it sits out in front, / it pulls the Moon [forward]. / The far bulge pulls it back, / but it's farther away, / so [the near one wins]."
+    intent: "The near bulge pulls the Moon forward; the far bulge pulls back weaker; forward wins."
+    composition: {TOP: "the Moon with arrows", STAGE: [near bulge, pull lines], CAPTION: "kit captions"}
+    set: "as B04.1 end"
+    camera: >-
+      @61.2 'Now': low close-up skimming the near bulge's crest (eye just above the water shell,
+      zoom 2), the Moon ahead in TOP. @64.7 'because': pull back and rise to a three-quarter view
+      that holds Earth, both bulges and the Moon (landing on 'forward' @67.3). @68.5 'far bulge':
+      slow arc to see the far bulge's line too.
+    motion:
+      - "@62.0 'huge heap': water rolls over the crest close to the lens (shell ripples)"
+      - "[span 1] 'pull of its own' @63.8: a gold pull line grows from the crest to the Moon"
+      - "[span 2] 'forward' @67.3: because the crest is ahead, the line leans forward; a mint arrow on the Moon points along its path (the forward part of the pull)"
+      - "@69.0 'pulls it back': a thinner, dimmer gold line from the far bulge to the Moon; a short mint arrow backward"
+      - "[span 3] 'near one wins' @70.8: the backward arrow shrinks away, the forward arrow brightens and stays"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: [gold pull line near, gold line far, mint arrows]
+    exit: [far line, backward arrow (after 'wins')]
+    transition_in: "continuous"
+    transition_out: "hold on the Moon with the forward arrow (B05.1 opens on it)"
+    sfx: "rising tone for the forward pull; a short 'win' chime"
+    hero_moment: true
+    risks: "keep the lines thin (5 px at 1080) and few (max 2 lines + 2 arrows on screen)"
+    why: "F8: the near wins because it is closer. This is the core mechanism; the best space frame."
+    built: "Hero view from beyond the Moon. Near pull gold, mint forward arrow plus a 1.5° creep, dim far pull, back arrow shrinks on 'near'."
+
+  - beat: B05.1
+    scene: s05_out
+    t: [78.56, 91.68]
+    vo: "But why would pulling the Moon forward [send it farther away]? / Picture a cannon [on a really tall mountain]. / Fire it at just the right speed, / and the ball [goes all the way round the Earth]. / Fire it a little faster, / and it [swings out higher] on the other side."
+    intent: "Why forward means outward: Newton's cannon, a faster shot loops out higher."
+    composition: {TOP: "the cannon's loops", STAGE: [Earth with mountain], CAPTION: "kit captions"}
+    set: "space world; then newton-moon's mountain and cannon on the water-shell Earth"
+    camera: >-
+      @72.3 close on the Moon with its forward arrow, eye behind-left (chase view), the dark path
+      ahead. @75.4 'Picture': pull back fast to the Earth (the Moon leaves frame top right) and on
+      'mountain' @76.9 the mountain is framed low-angle as in newton-moon (eye at the summit
+      height, looking up at the cannon). @78.8 'and the ball': pull out to the whole Earth from
+      above-side (phi 55) to see the circle. @81.7 'and it': keep the view; widen to fit the higher
+      loop (camera moves out, never shrink).
+    motion:
+      - "[span 1] 'farther away' @74.0: a dashed cyan 'path ahead' tries to draw ahead of the Moon and bends outward, then fades (question posed)"
+      - "[span 2] 'mountain' @76.2-76.9: the mountain rises out of the water shell with the cannon on top (series callback)"
+      - "@77.5 'Fire': muzzle flash, smoke, recoil (newton-moon cannon/props)"
+      - "[span 3] 'all the way round' @79.3-80.2: the ball flies a full circle (cyan trail) and comes back over the mountain"
+      - "@80.7 'Fire it': second shot, bigger flash"
+      - "[span 4] 'swings out higher' @82.2-83.4: the new ball's loop bulges out well beyond the first circle on the far side (an ellipse), cyan trail brighter"
+    light: "space rig"
+    media: "none"
+    overlays: "none"
+    enter: [mountain, cannon, balls, cyan loops]
+    exit: [Moon (off frame from 75.4, still there)]
+    transition_in: "continuous from B04.2's Moon"
+    transition_out: "the higher loop morphs into the Moon's orbit (B05.2)"
+    sfx: "cannon booms (newton-moon's), whoosh round"
+    hero_moment: true
+    risks: "reuse newton-moon world.throw_path / props: check the mountain scale against the shell radius"
+    why: "F15, and newton-moon viewers already trust this picture."
+    built: "Chase view, dotted path, mountain plus cannon, two shots (circle, then a high loop). The cannon reads small; the chase opening frame is mostly empty sky."
+
+  - beat: B05.2
+    scene: s05_out
+    t: [91.68, 97.92]
+    vo: "So every day, / that bulge gives the Moon [a tiny nudge forward], / and every lap, / [it swings out a little farther]."
+    intent: "Nudge after nudge, lap after lap: the orbit spirals outward."
+    composition: {TOP: "the widening orbit", STAGE: [Earth + bulges centre], CAPTION: "kit captions"}
+    set: "space world; cannon and mountain sink back; the Moon returns on its orbit"
+    camera: >-
+      @84.4 high top-down (the second and last high view), Earth centre, the orbit filling STAGE;
+      slow pull-back as the spiral widens (fit, never shrink), landing on 'farther' @89.2.
+    motion:
+      - "@84.4: the cannon's loop morphs into the Moon's cyan orbit; mountain sinks into the shell"
+      - "[span 1] 'nudge forward' @86.4: a mint pulse travels from the near bulge to the Moon; the Moon's path kinks outward a little; repeats in rhythm (one pulse per 0.4 s)"
+      - "[span 2] 'swings out a little farther' @88.3-89.2: 3 laps in fast-forward: each lap a touch wider (an outward spiral, exaggerated); the Moon never speeds up (it visibly slows a little)"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: [spiral]
+    exit: [mountain, cannon]
+    transition_in: "loop -> orbit morph"
+    transition_out: "spiral continues into B06.1"
+    sfx: "pulses on the beat; rising whoosh per lap"
+    hero_moment: false
+    risks: "show the Moon slowing (F8): angular speed must drop as the radius grows"
+    why: "F8: tiny forward nudges widen the orbit."
+    built: "Top view along the orbit normal; mint nudges; spiral with Kepler slowing, 2.6 laps (GROW 0.055) and ghost Moons."
+
+  - beat: B06.1
+    scene: s06_end
+    t: [97.92, 106.93]
+    vo: "So will we lose it one day? / No. / The drifting would [slow to a stop] with the Moon still circling us, / and the Sun is expected to [swell up long before then] anyway."
+    intent: "It won't get away: the spiral stops; the Sun swells long before."
+    composition: {TOP: "the Sun swelling", STAGE: [Earth + closed orbit], CAPTION: "kit captions"}
+    set: "space world, the spiral"
+    camera: >-
+      @90.4 hold the top-down; @92.3 'The drifting': tilt down to a low side view (phi 75) with the
+      Sun at frame left; @95.0 'and the Sun': pull back so the Sun's disc can grow in frame left.
+    motion:
+      - "@90.9 'lose it': the spiral keeps opening, the Moon edging toward the frame edge"
+      - "@92.0 'No': it stops opening"
+      - "[span 1] 'slow to a stop' @92.9-93.2: the spiral closes into a steady circle; the Moon keeps circling"
+      - "[span 2] 'swell up' @95.9-96.6: the Sun swells, white -> orange-red, its glow growing over frame left; the scene's light warms"
+    light: "Sun key warms #FFF4E2 -> #FFB070, intensity x1.4 over span 2"
+    media: "none"
+    overlays: "none"
+    enter: [sun disc]
+    exit: [spiral (becomes the circle)]
+    transition_in: "continuous"
+    transition_out: "@97.7 'But' the camera dives to Earth's night side (B06.2)"
+    sfx: "spiral whoosh slowing to a stop; deep swell under the Sun"
+    hero_moment: false
+    risks: "the Sun must not appear to engulf Earth (not claimed)"
+    why: "F13."
+    built: "The spiral levels off to a circle; low side view; the Sun swells and warms. Feeder sweep patched (KEEP/SWEEP 30) after an 'unknown texture' crash. Round 3 (2026-11-30): whole orbit and Moon in frame from 1.6 s (key spot widened so the Moon stays lit); the Sun sits far upper left and swells into a red giant from 'and the Sun' (1.9 s, held about 1.5 s before the cut, no blast; user asked for the longer hold), painted billboard scenes/sunlook.py."
+
+  - beat: B06.2
+    scene: s06_end
+    t: [106.93, 113.98]
+    vo: "But until then, / next time you watch the tide [come in on a beach], /0.4 remember that same water is [slowly pushing the Moon away]."
+    intent: "Back to your own beach: that water is pushing the Moon away. Loop to frame 0."
+    composition: {TOP: "the Moon", STAGE: [tide on the sand], CAPTION: "kit captions"}
+    set: "beach world (frame 0's)"
+    camera: >-
+      @98.0 'But': dive from space to the night sea (same move as B03.1, faster, 0.5 s), landing at
+      the water line low; @100.8 'remember': crane up slowly from the sand to the Moon, ending
+      exactly on frame 0's camera (eye (0, -6, 0.9), target the Moon) @103.6.
+    motion:
+      - "[span 1] 'come in' @99.9-100.4: a wave runs up the sand toward the lens"
+      - "@101.5 'same water': the moon-glitter path brightens on the water as the camera lifts"
+      - "[span 2] 'pushing the Moon away' @103.0-103.6: the Moon eases back a hair (as in B01.2) and the frame settles on frame 0"
+    light: "space rig -> beach rig crossfade on the dive"
+    media: "none"
+    overlays: "none"
+    enter: [beach, sea]
+    exit: [space world]
+    transition_in: "dive from space"
+    transition_out: "last frame = frame 0 (loop)"
+    sfx: "waves; a soft final hit on 'away'"
+    hero_moment: true
+    risks: "match frame 0 exactly (camera, Moon size and position, wave phase if possible)"
+    why: "Ending echoes the opening; loop."
+    built: "Into Earth → beach with the Moon at 0.9× distance, high → low, crane to frame 0 on 'remember', the Moon eases back on 'slowly' (loop)."

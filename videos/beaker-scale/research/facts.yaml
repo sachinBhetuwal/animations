@@ -1,0 +1,111 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session
+# (2026-11-30, by the fact-check subagent). Numbers are recomputed in checks.py (`check:`).
+
+- id: F1
+  claim: >-
+    Two identical glasses on a balance hold equal water. Left: a ping-pong ball tied to that glass's
+    bottom. Right: a steel ball of the same size hung fully under water from a stand that is not on
+    the balance, touching nothing. Held level and released, the steel ball's side goes down.
+  sources: [iflscience, howtophysics, umd-demo]
+  check: F1
+  verified: true
+  note: >-
+    Conditions: equal water, equal ball volume, both fully under, stand off the balance, nothing
+    spills. On a long-travel balance the right glass drops away from the hung ball, which starts to
+    surface and the tipping can stop early: give the beam short travel with stops, hang the ball
+    deep, and say "which side drops", never "how far".
+  wording: "The side with the steel ball goes down."
+
+- id: F2
+  claim: >-
+    Water pushes a submerged object up with a force equal to the weight of the water it displaces.
+  sources: [openstax-arch, hyperphysics-buoy]
+  verified: true
+  note: >-
+    Water at rest. Spoken as the water-blob argument (HyperPhysics): water filling that same spot
+    would sit still, so the surrounding water holds it up by exactly its weight, and does the same
+    to anything else in that spot. Say "picture it filled with water", not "before your finger went
+    in" (the level rises when something enters).
+
+- id: F3
+  claim: >-
+    Because the water pushes the hung ball up, the ball pushes the water down just as hard, and the
+    scale under that glass reads the extra: the weight of the displaced water (about 33 g for a
+    40 mm ball).
+  sources: [purdue-2b09, openstax-newton3, hyperphysics-buoy]
+  check: F3
+  verified: true
+  note: Rise = displaced water, never the ball's own weight.
+  wording: "Whatever the water holds up, the scale has to hold too."
+
+- id: F4
+  claim: >-
+    In the tied glass every pull between ball, thread, water and glass stays inside it, so that side
+    reads only glass + water + the ball's few grams.
+  sources: [openstax-newton3, iflscience]
+  check: F4
+  verified: true
+  note: >-
+    The ping-pong ball weighs 2.7 g, not nothing; the left side is not lighter than water alone.
+    The shoelaces-on-a-bathroom-scale line is the same internal-force rule (standing still; a jerk
+    flickers the reading).
+
+- id: F5
+  claim: >-
+    Both glasses have the same water level, so the water pushes down equally on both bottoms
+    (identical straight-sided glasses), but on the left the thread also pulls the bottom up.
+  sources: [openstax-pressure]
+  check: F5
+  verified: true
+  note: >-
+    OPTIONAL second explanation. Never "same pressure, so same reading". Straight sides and equal
+    bottoms only.
+
+- id: F6
+  claim: >-
+    Only the hung ball's size matters, not its weight or material: held fully under without
+    touching (thread if it sinks, thin rod if it floats), any ball that size adds the same reading.
+    A same-size ball of water gives the same reading and its thread would carry nothing.
+  sources: [purdue-2b09, openstax-arch, hyperphysics-buoy]
+  check: F6
+  verified: true
+  note: >-
+    The rod's stand must also be off the scale. A ping-pong ball held from outside on the LEFT is a
+    different puzzle (it balances): swap only the hung ball.
+
+- id: F7
+  claim: >-
+    Dip a finger into a glass of water on a kitchen scale, touching only water, and the reading rises
+    by the weight of the water the finger displaces.
+  sources: [stonybrook-demo, purdue-2b09]
+  verified: true
+  note: No touching the glass, no overflow, hold still.
+  wording: "Touch nothing but water, and the number goes up."
+
+- id: F8
+  claim: >-
+    A table-tennis ball is 40 mm across and 2.7 g; a solid steel ball that size is about 260 g,
+    almost a hundred times heavier. A ball of water that size is about 33 g.
+  sources: [tt-laws, toolbox-density]
+  check: F8c
+  verified: true
+
+- id: F9
+  claim: >-
+    If the tied ball's thread is cut, once everything has settled with the ball floating, that side
+    reads exactly what it did before (no splash), and the steel ball's side is still heavier.
+  sources: [physl-denker]
+  check: F9
+  verified: true
+  note: >-
+    While the ball is rising the reading changes briefly (dips, then recovers): sourced only to a
+    forum thread and general theory (forum-rise, mckee), NOT verified; do not state it in the video
+    or a pinned comment without a better source or a measurement.
+
+- id: F10
+  claim: >-
+    The puzzle was circulating before Veritasium posted it in April 2015.
+  sources: [physl-2014, howtophysics, sciencealert]
+  verified: true
+  note: >-
+    OPTIONAL, description only. No first author found: credit no inventor.

@@ -1,0 +1,298 @@
+# One shot per beat (32 beats, 154.2 s read-through; `t` = start + duration from build\readthrough.json).
+# Regions (kit\layout.py): TOP (titles, strips, maps, dials), STAGE / STAGE_CORE (hero), CAPTION (kit draws).
+# Look: look.py "strata". World: world.py, one seed (1983) for everything.
+#
+# Persistent objects (born once, then moved / recoloured / morphed, never cut):
+#   terrain   – the hero block field, 32 × 32 columns, block 0.18 u (S01, S05, S07; 3D, lit, look.extra camera)
+#   cut       – the lattice row HERO_ROW through the terrain; its skyline is the noise line
+#   columns   – the 32 columns along the cut, side view (S02, S04): exactly terrain[:, HERO_ROW]
+#   noiseline – yellow: Perlin curve (S03) -> octave sum (S04) -> the cut's skyline. ONE line throughout
+#   axis      – the zero line at the plain's height (BASE = 9 blocks) with 4 lattice ticks (S03)
+#   strips    – octave layers 1–4 in TOP, oct1..oct4 colours (S04, back in B06.10)
+#   slice     – vertical slice Y -64…320, 24 × 32 cells, left axis (S06)
+#   maps      – continentalness / erosion / peaks-and-valleys, one row each in the top half (S06)
+# Colour rule: yellow = the noise line; orange = slopes; cyan/violet/pink/mint = octaves 1–4;
+#   warm stone = density > 0 (also the strata under the top 3 blocks); red = "this fails" only.
+# Camera: 3D shots phi 64°, theta -62°, fd 30, zoom 0.72, terrain pinned to STAGE_CORE (+0.45 u up);
+#   2D shots use the frame camera (Scene.camera.frame) for zooms, never a rescale of the geometry.
+# Accuracy rules carried from decisions.md: no JSON field or class names; maps "steer the shape";
+#   no Minecraft textures/UI/likeness; Ken Perlin as text only.
+
+# ── S01 · Hook (3D) ─────────────────────────────────────────────────────────────────────
+- beat: B01.1
+  scene: s01_hook
+  t: [0.0, 3.9]
+  composition: {STAGE: [terrain], TOP: "4 pulse dots (oct1..oct4), tiny"}
+  motion: >-
+    frame 0 = the plain already rising (grow 0.35 of octave 1, mid-animation, not a still); on "This mountain" octave 1 finishes; on "stacked four times" octaves 2, 3, 4 pulse on (each pulse = blocks pop up/down to the new heights, ~0.35 s, a dot lights per pulse) until the craggy peak stands
+  camera: >-
+    slow orbit theta -62° -> -50° over the beat
+  enter: [terrain]
+  sfx: 4 soft stone "clacks", rising pitch, one per pulse
+- beat: B01.2
+  scene: s01_hook
+  t: [4.2, 4.4]
+  composition: {STAGE: [terrain, cut plane, noiseline]}
+  motion: >-
+    orbit continues to theta -62° (back to the look-dev angle); on "So what is it?" the orbit stops, a translucent cream cut plane slides in along HERO_ROW, the front half of the terrain (rows < HERO_ROW) drops away, and the yellow noiseline traces the cut's skyline left to right
+  camera: >-
+    orbit eases out
+  enter: [cut, noiseline]
+  exit: [front half of terrain]   # reason: opens the cut face; it returns in B05.1
+  sfx: soft whoosh on the cut
+
+# ── S02 · Random isn't enough (2D side view) ────────────────────────────────────────────
+- beat: B02.1
+  scene: s02_random
+  t: [8.8, 3.3]
+  composition: {STAGE: [columns]}
+  motion: >-
+    one camera move from 3D to straight side-on (phi 90°, theta -90°) flattens the cut face into the 2D columns (seam: s01 last frame = s02 first frame, columns = cut face); on "every column a random height" each column jumps to a random height, left to right, 30 ms apart
+  camera: >-
+    3D -> side-on, then 2D
+  enter: [columns]
+  exit: [terrain, cut plane]   # reason: we now work on one row
+  sfx: quick ticks, one per column (thinned)
+- beat: B02.2
+  scene: s02_random
+  t: [12.4, 2.6]
+  composition: {STAGE: [columns (random)], overlay: red ✗}
+  motion: >-
+    columns jitter once more into a jagged comb on "spiky static"; red ✗ fades in over the centre on "not hills", out after 0.8 s
+  sfx: dull buzz on the ✗
+- beat: B02.3
+  scene: s02_random
+  t: [15.2, 3.5]
+  composition: {STAGE: [columns, two highlighted neighbours, faint preview line]}
+  motion: >-
+    on "smoother" a faint yellow preview line (the final sum, 50 % opacity) ghosts over the comb; on "Neighbours have similar heights" two neighbouring columns get cream outlines and the comb relaxes 30 % toward the line
+  # the comb's relaxed state carries into S03 (seam)
+
+# ── S03 · Gradient noise (2D) ───────────────────────────────────────────────────────────
+- beat: B03.1
+  scene: s03_gradient
+  t: [18.9, 5.2]
+  composition: {TOP: "Ken Perlin / 1983 (text only)", STAGE: [columns at 20 %]}
+  motion: >-
+    columns fade to 20 %; name card slides in from the left into TOP on "Ken Perlin"
+  camera: >-
+    frame camera zooms 1.35× on the lower STAGE (the zero line), so the curve fills the stage; the zoom stays for S03 and releases in B04.1
+  enter: [name card]
+- beat: B03.2
+  scene: s03_gradient
+  t: [24.4, 4.7]
+  composition: {TOP: name card (dimmed), STAGE: [axis, 4 ticks, 4 slope arrows]}
+  motion: >-
+    columns finish fading; on "a grid" the axis draws and 4 ticks pop (blocks 4, 12, 20, 28 of the row); on "a random slope" an orange arrow spins up at each tick and settles at its slope (the real gradients of world.py)
+  enter: [axis, arrows]
+  exit: [columns, name card]   # reason: the abstract 1D view takes over
+  sfx: 4 light ticks
+- beat: B03.3
+  scene: s03_gradient
+  t: [29.4, 4.2]
+  composition: {STAGE: [axis, arrows, ramps]}
+  motion: >-
+    on "a little ramp" each arrow grows both ways into a thin straight ramp through its tick (zero there)
+  enter: [ramps]
+- beat: B03.4
+  scene: s03_gradient
+  t: [33.9, 4.5]
+  composition: {STAGE: [one cell: left ramp, right ramp, blended curve], TOP: "S-curve inset 3t²−2t³ (shape only, no formula)"}
+  motion: >-
+    frame camera pushes in on cell 2 (the peak cell); on "blend the two ramps" the left ramp fades out as the right fades in across the cell while the yellow curve draws between them; the S-curve inset draws in TOP, a dot riding it in sync with the blend
+  camera: >-
+    push-in (frame zoom), centred on the cell
+  enter: [noiseline (one cell), S-curve inset]
+  sfx: soft rising tone across the cell
+- beat: B03.5
+  scene: s03_gradient
+  t: [38.7, 3.9]
+  composition: {STAGE: [axis, ticks, noiseline complete, ramps at 30 %]}
+  motion: >-
+    camera pulls back to the S03 framing; on "a smooth, wandering line" the curve extends across all cells; ramps fade to 30 % then out
+  exit: [S-curve inset, ramps]   # reason: the construction is done
+- beat: B03.6
+  scene: s03_gradient
+  t: [42.8, 5.8]
+  composition: {STAGE: [noiseline, 4 dots at zero, axis]}
+  motion: >-
+    "zero at every grid point" = cream dots pop on each tick crossing; "the hills rise between them" = the 4 hilltops between ticks brighten in sequence; "the grid hides" = ticks and dots fade
+  exit: [ticks]
+- beat: B03.7
+  scene: s03_gradient
+  t: [48.9, 3.5]
+  composition: {TOP: "Perlin noise + generic plaque icon", STAGE: [noiseline, axis 40 %]}
+  motion: >-
+    title writes in TOP on "Perlin noise"; small plaque (rounded rectangle + star, no statuette) pops beside it on "Academy Award"
+  enter: [title]
+  sfx: soft chime on the plaque
+
+# ── S04 · Four layers (2D side view) ────────────────────────────────────────────────────
+- beat: B04.1
+  scene: s04_octaves
+  t: [52.7, 3.9]
+  composition: {TOP: [strip 1], STAGE: [columns (octave 1), layer-1 curve]}
+  motion: >-
+    camera releases the S03 zoom; the title rises out and the yellow curve recolours cyan (it is layer 1); a cyan copy lifts into TOP as strip 1; columns fill up under the curve from the ground (blocks, with stone under the top 3)
+  camera: >-
+    frame zoom 1.35× -> 1×
+  enter: [columns, strips]
+  exit: [title, axis]
+- beat: B04.2
+  scene: s04_octaves
+  t: [56.9, 5.4]
+  composition: {TOP: [strip 1 (50 %), strip 2], STAGE: [columns, noiseline = sum], tag "×2 detail, ½ height"}
+  motion: >-
+    strip 2 draws in TOP (violet, double the wiggles, half the height); the tag pops on "half as tall"; on "Add it on" a copy of strip 2 drops from TOP onto the curve, the yellow sum line appears bumpier, columns re-fill to the new heights
+  enter: [noiseline (as the sum), tag]
+  sfx: soft thunk on the drop
+- beat: B04.3
+  scene: s04_octaves
+  t: [62.5, 4.5]
+  composition: {TOP: [strips 1–2 (50 %), strip 3], STAGE: [columns, sum]}
+  motion: >-
+    strip 3 (pink) draws; on "Add it" it drops on; columns re-fill
+  exit: [tag]
+  sfx: thunk
+- beat: B04.4
+  scene: s04_octaves
+  t: [67.3, 2.7]
+  composition: {TOP: [strips 1–3 (50 %), strip 4], STAGE: [columns, sum]}
+  motion: >-
+    strip 4 (mint) draws on "tiny bumps"; on "Rocks" it drops on; the columns are now exactly the cut face of the hook (a ghost of the hook's cut skyline flashes over them for 0.4 s to show the match)
+  sfx: thunk + faint echo of the hook's clack
+- beat: B04.5
+  scene: s04_octaves
+  t: [70.2, 6.0]
+  composition: {TOP: [strips 1–4 bright, ×2 between rows], STAGE: [columns 35 %, sum 40 %]}
+  motion: >-
+    on "octaves" all four strips brighten and the stage dims; on "like in music" the strips tighten into an even staff; "×2" labels pop at the right end between rows on "doubles the frequency"
+- beat: B04.6
+  scene: s04_octaves
+  t: [76.5, 3.6]
+  composition: {TOP: [strip 1 and strip 4 bright, 2–3 at 30 %], STAGE: [columns 60 %, layer-1 curve over the big shape, sum]}
+  motion: >-
+    "the mountains" = strip 1 lights and a thick cyan layer-1 curve lies over the big shape; "the rocks" = strip 4 lights and the small bumps of the sum flash mint
+- beat: B04.7
+  scene: s04_octaves
+  t: [80.4, 6.5]
+  composition: {TOP: [bars 1, ½, ¼, ⅛, dashed line at 2], STAGE: [columns 60 %, sum 50 %]}
+  motion: >-
+    each strip collapses into a bar whose length is its height (1, ½, ¼, ⅛), the bars slide end to end toward a dashed line at 2 and stop short on "never even reaches twice"
+  enter: [bars]
+  exit: [strips]   # reason: morphed into the bars
+  sfx: four ticks, then a soft stop
+
+# ── S05 · A height map (2D -> 3D) ──────────────────────────────────────────────────────
+- beat: B05.1
+  scene: s05_heightmap
+  t: [87.2, 3.5]
+  composition: {TOP: [grey height map tile, then gone], STAGE: [terrain]}
+  motion: >-
+    bars fade; the columns (the cut face) tilt back into 3D (reverse of B02.1's camera move) and the rest of the field grows out from the cut row: a grey top-down height map tile slides from TOP down onto the ground plane, then on "a height" every column rises to its shade
+  camera: >-
+    side-on -> 3D (phi 64°, theta -62°)
+  enter: [terrain (whole field)]
+  exit: [bars, noiseline]   # reason: back to 3D, the skyline is the terrain itself now
+- beat: B05.2
+  scene: s05_heightmap
+  t: [90.9, 5.1]
+  composition: {TOP: "height map", STAGE: [terrain]}
+  motion: >-
+    label writes on "a height map"; camera starts a slow orbit; on "Notch's very first" the field extends beyond the 32 × 32 window (more columns rising at the edges, same noise) so the landscape fills the frame
+  camera: >-
+    slow orbit + dolly in 10 %
+  enter: [label]
+
+# ── S06 · Modern Minecraft (2D slice, maps) ─────────────────────────────────────────────
+- beat: B06.1
+  scene: s06_modern
+  t: [96.2, 3.7]
+  composition: {STAGE: [blocky overhang cliff, side view; one highlighted column with two top dots; red ✗]}
+  motion: >-
+    cut to side-on of a cliff (hand-built block shape, our look); on "It can't make this" the lip grows out over air; one column outlines cream, a yellow dot on each of its two tops, red ✗ over it ("one column, one top")
+  camera: >-
+    3D terrain swings side-on, the cliff rises in place of the terrain
+  enter: [overhang]
+  exit: [terrain, label]
+  sfx: dull buzz on ✗
+- beat: B06.2
+  scene: s06_modern
+  t: [100.1, 5.4]
+  composition: {STAGE: [slice (tall), Y axis ticks -64, 63, 320]}
+  motion: >-
+    the cliff becomes a thin vertical slice that stretches to full world height (camera pulls back, the cliff stays true size near Y 63); on "in 3D" the slice fills with the 3D noise field (warm = positive, blue = negative); on "its density" one cell enlarges with its number (e.g. "0.42")
+  camera: >-
+    pull back (frame) to fit Y -64…320
+  enter: [slice]
+  exit: [overhang]
+- beat: B06.3
+  scene: s06_modern
+  t: [105.8, 3.8]
+  composition: {STAGE: [slice: stone / air / a little water]}
+  motion: >-
+    "stone" = positive cells snap to warm stone blocks; "air" = the rest clear; "or water" = the deepest air pockets fill blue
+- beat: B06.4
+  scene: s06_modern
+  t: [109.8, 4.6]
+  composition: {STAGE: [slice = tilt only, yellow ground line]}
+  motion: >-
+    noise fades out while a vertical gradient fades in: bottom solid, top air; "so there's a ground" = the zero line draws in yellow at about Y 80 (the noiseline returns as the ground's skyline)
+  enter: [ground line]
+- beat: B06.5
+  scene: s06_modern
+  t: [114.7, 4.8]
+  composition: {STAGE: [slice = tilt + noise, yellow ground line, red underside marks]}
+  motion: >-
+    noise adds back in; the yellow line folds into cliffs; on "overhangs" red marks flash under each overhang lip
+  camera: >-
+    frame push-in on the ground band (Y 0…200) so the overhangs read (OPEN: board shows only 1-cell lips at full height; build should use finer cells here)
+  sfx: low rumble while the ground bends
+- beat: B06.6
+  scene: s06_modern
+  t: [119.7, 4.6]
+  composition: {TOP+STAGE top half: [3 grey map tiles, one per row], STAGE: [slice at 30 %]}
+  motion: >-
+    camera back to full height; slice dims; on "three giant noise maps" three grey tiles slide in from the left as rows
+  enter: [maps]
+- beat: B06.7
+  scene: s06_modern
+  t: [124.5, 7.6]
+  composition: {rows: [tile + name + hint]}
+  motion: >-
+    each tile tints as it is named (continentalness blue, erosion pale, peaks and valleys rust), name and a short hint ("coast → inland", "rugged → flat", "rivers → ridges") type beside it
+- beat: B06.8
+  scene: s06_modern
+  t: [132.4, 5.4]
+  composition: {rows: [tile, small name, spline curve, arrow, dial]}
+  motion: >-
+    names shrink to small headings; on "splines" a curve draws to the right of each tile; dots run from tile through the curve along the arrow into a dial on "height", "steepness", "jaggedness" in turn
+  enter: [splines, dials]
+- beat: B06.9
+  scene: s06_modern
+  t: [138.0, 8.4]
+  composition: {TOP: [3 dials], STAGE: [slice bright, peak, Y 256 tick]}
+  motion: >-
+    rows collapse: tiles and curves fold into the dials, which move up into TOP; on "Far inland" / "erosion is low" / "ridges run high" each dial turns high; on "jagged mountains" the slice's ground rises into a sharp peak; on "Y 256" a yellow tick and label pop on the axis at the peak's height
+  enter: [Y 256 tick]
+  exit: [splines, tiles]   # reason: folded into the dials
+  sfx: three dial clicks, then a rising swell
+- beat: B06.10
+  scene: s06_modern
+  t: [146.6, 3.6]
+  composition: {TOP: [continentalness tile -> strips 1–4], STAGE: [slice 35 %]}
+  motion: >-
+    dials fade; the continentalness tile returns in TOP and peels apart into four strips (same positions and colours as S04's) on "octaves of Perlin noise", then folds back into the tile
+  enter: [strips]
+  exit: [dials]
+
+# ── S07 · Sting (3D, loops to frame 0) ──────────────────────────────────────────────────
+- beat: B07.1
+  scene: s07_sting
+  t: [150.5, 3.7]
+  composition: {TOP: "seed 1983 (then gone)", STAGE: [terrain]}
+  motion: >-
+    the slice swings back into the 3D terrain (camera returns to the hook angle); "It looks random" = a seed number types in TOP; "but it isn't" = the terrain flattens to the plain; "Same seed" = it regrows; "same mountain" = the seed fades and the regrow is caught at grow 0.35 of octave 1, so the last frame equals frame 0 (loop)
+  camera: >-
+    to the B01.1 start angle (theta -62°)
+  exit: [slice, strips, seed]

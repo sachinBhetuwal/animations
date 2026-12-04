@@ -1,0 +1,974 @@
+# board/shots.yaml: THE shot plan for newton-moon ("If the apple falls, does the Moon fall too?"),
+# draft 1 for Gate C (2026-11-22). Build reads only this file. Deviations during Build go in
+# each beat's `built:` + a line in decisions.md. Template: templates/project/shots.yaml.
+#
+# Timing: every `t: [start, dur]` is ESTIMATED (words / 2.6 w/s + the script's HOLD seconds);
+# word cues inside a beat are "@s" offsets from the beat start, estimated the same way. Build
+# re-times everything from the Gemini read-through (build/readthrough.json): cues name the WORD,
+# the seconds are only a guide. Total estimated: 113.9 s (95.3 s voice + 18.6 s holds).
+#
+# Units and axes
+#   Frame 8 x 14.22 u, 135 px/u. Screen points are (x, y) in frame units, origin = frame centre.
+#   Regions (kit/layout.py): TOP y 5.26..3.70 | STAGE_CORE x -3.56..2.52, y 3.56..-2.07, centre
+#   CORE = (-0.52, 0.78) | STAGE bottom y -2.74 (1330 px) | CAPTION y -2.81..-3.93 (kit only) |
+#   right button rail x > 2.52 (keep heroes left of it).
+#   Orchard (world.py): 1 u = 1 m, z up, tree trunk at origin, canopy top z 4.3, HERO_APPLE (HA)
+#   (0.95, -0.75, 2.2), its landing spot L0 = (0.95, -0.75, 0.07), farmhouse (13, 36, 0), Moon
+#   disc at 150 m along moon_dir() (az 78, el 34). Cameras sit south of the tree looking NE.
+#   Space (world.py): Earth at origin R 1.6, Newton's mountain on +z (flat summit z 2.11; cannon muzzle M (0.27, 0, 2.24)),
+#   the cannonball's circle and the Moon's orbit both lie in the plane y = 0 (x-z), Moon orbit r 8.8 (stylised,
+#   never "to scale"); the cannon fires +x so motion is CLOCKWISE on screen from a camera at -y; Moon
+#   orbit angle a is measured from +x toward +z (90 = straight above the Earth).
+#   Camera: phi = polar from +z (90 = level, >90 looks up), theta = azimuth (camera view azimuth
+#   = theta + 180), zoom, fd = focal_distance, pin = world point -> screen point
+#   (three.pin_to_screen, as in board/lookdev.py). Hero-still cameras are the anchors; values
+#   between anchors are first guesses to tune in `inspect`.
+#   Easing names: linear, smooth, ease_in_quad (gravity), ease_in_cubic, ease_in_out_cubic,
+#   ease_out_quart (arrivals on a stressed word), ease_out_back(k) (pops).
+
+global:
+  frame: {size: [8, 14.22], CORE: [-0.52, 0.78], TOP: "y 3.70..5.26", STAGE_CORE: "x -3.56..2.52, y -2.07..3.56", caption_band: "y -2.81..-3.93 (kit captions only)", rail: "x > 2.52"}
+
+  t_note: "All t values estimated (2.6 words/s + holds). Build re-times from the Gemini read-through; holds are added by scene code (no re-voicing); the animatic (Gate D) sets final hold lengths."
+
+  quality_bar: >-
+    The approved look-dev final renderer from frame 0 to the end, never a flat diagram: two lit
+    PBR worlds (moonlit orchard; Sun-lit space) with real environments (night sky dome, hills,
+    farmhouse; star field and Milky Way band), every idea as ONE glowing unlit colour (gold pull,
+    cyan path, mint sideways, magenta what-if), objects that DO the verbs (the apple falls, the
+    cannon fires three times, the Moon races, falls, crashes, rewinds, steps), camera moves landing on the
+    bracketed words, one hero moment per section matching the five hero stills, real licensed
+    media where a person is introduced (Kneller's Newton), lettering set on the scene in
+    Bahnschrift bold with a dark halo (never boxes or pills), the kit's boxed captions only in the
+    caption band. General audience: no arithmetic on screen, no unit smaller than a metre, the
+    only lettered quantities are "1 km every second", "1 second", "1 minute", "5 m".
+
+  motion_rules:
+    - "DO THE VERB. Every bracketed word and every verb in the VO (asked, falls, pulls, reach, put, fire, lands, curves, racing, stopped, crash, moves, falls, checked, match) is an action by an object on screen, never a label on a still."
+    - "DENSITY. The subject changes every 1-1.5 s, holds included: each HOLD below lists what changes in it. A camera drift alone never counts as the change."
+    - "SHOW, THEN MEASURE. '5 m' is counted on a 0-5 m ruler whose ticks light one by one; '1 minute' is 60 ticks lighting round a dial; '1 km every second' drops one mint tick per second on the orbit; 'thousands of times weaker' is a fat bundle of gold strands thinning to one hair."
+    - "FILL THE FRAME. Hero >= 60 % of STAGE_CORE width (the Earth+circle in S03, the split panels in S04, the tree+Moon in the orchard); the camera travels to what the VO names (farmhouse, treetop, clouds, Moon, summit, the Moon's stretch of orbit)."
+    - "THICK ENOUGH. Glowing lines >= 5 px at 1080 wide at their framing (orchard tubes r >= 0.03 at zoom 1, space tubes r >= 0.02 at zoom 1.3, r scaled by 1/zoom when pulled back); lettering >= 52 px (46 px only for the two panel titles, as the hero still)."
+    - "THREADS. Three things carry the whole video: THE APPLE, THE MOON, THE GOLD PULL LINE (see motifs)."
+    - "ONE FOCUS. Non-focus objects dim to 0.35 (LOOK.dim) but stay alive (Earth rotates, clouds drift, stars twinkle, halo breathes)."
+    - "PERSIST AND MORPH. Objects are born once and move/morph; the only swaps are the two planned one-frame swaps (orchard Moon disc -> space Moon globe; S04 left panel image -> live orchard) at identical pixels."
+
+  # ── ROUND 5 OVERRIDES (Gate C approved 2026-11-23 on board/hero2_sheet.png). These win over
+  # anything below that says tube, glow, halo tube, ruler/post, ghost, ring, strobe or world.*.
+  round5_overrides:
+    models: "All models from props.py, set up as board/heroes.py does (orchard(), space(), P.AppleTree, P.Farmhouse, P.moon, P.earth, P.mountain(h=0.6, snow_r=-0.4), P.cannon(scale=0.12), P.smoke, P.burst_texture flash, P.star_dome/star_card). world.py is retired."
+    paths: "Every path, fall line, arc, orbit, would-go line and pull line is a DOTTED line: evenly spaced small flat-colour (unlit) dots of one size, in its quantity colour (heroes.dotted). Space dots r 0.03 gap 0.16; orchard dots scaled to ~7 px wide, ~20 px apart. A dotted line can grow (dots appear in order) and fade. No lit tubes, no halo tubes, no tapered trails, no glowing lines (replaces material 'glowing' and the THICK ENOUGH rule)."
+    props: "One solid object does each motion (apple, iron ball, Moon) with dots behind it. No ghost copies, no strobes. The B03.10 what-if is acted by the Moon itself (it falls, crashes, rewinds along its dots: REWIND = not what happens), tinted toward magenta while it is the what-if."
+    arrows: "Pull/launch/sideways arrows: a short dotted shaft plus a small solid cone head in the quantity colour (unlit), never a glowing tube."
+    measures: "5 m and other measures are thin gold dimension lines with end ticks (heroes.dim_line), lettered '5 m'; no gold posts, no lit rulers."
+    atmosphere: "Soft camera-facing glow quad (heroes.atmosphere / P.halo_texture), no ring."
+    bloom: "Bloom 0.04 (space) / 0.05-0.06 (orchard); flashes may tick bloom briefly, never above 0.15."
+    heroes: "Hero moments match hero2_s01..s05 framings (heroes.py camera values)."
+
+  environment:
+    orchard: >-
+      world.night_sky() dome r 160 (zenith #050A1C -> mid #0F1E45 -> glow #2A3D78 -> horizon
+      #5B6FA8, moonglow #9FB4E6 around the Moon), 1400 stars above el 10, world.moon_disc() at
+      150 m (UPGRADE for B02.3: 48 radial x 180 rings and textured with build/cache/moon_face.png,
+      a still of world.moon_globe rendered from the S03 opening camera, so the disc and the globe
+      share craters at the swap), world.ground() (lit grass r 140 fading into horizon haze),
+      world.hills() (ring 55-95 m), world.farmhouse() at (13, 36, 0) with two warm windows,
+      world.tree() + 16 canopy apples. Set dressing NEW in Build: three windfall apples lying in
+      the grass from frame 0 (one is the S04 test apple TA at (1.25, -1.1, 0.07); the others at
+      (-0.6, -1.3, 0.06) and (1.6, 0.4, 0.06)) so TA's presence in S05/frame 0 is natural, and a
+      thin moonlit cloud layer for B02.3 (cloud_texture() on a 140 x 140 m plane at z 28, tinted
+      #9FB4E6, opacity 0.35, drifting +x 0.4 m/s; not in the hero stills). A tall limb reaching
+      to (1.25, -1.1, 5.0) for TA's 5 m drop (S04 panel only; hidden behind the canopy in other
+      orchard framings or present everywhere if inspect shows it reads as part of the tree).
+    space: >-
+      world.star_field() r 220 (7000 stars + faint Milky Way band; r 1400 for the S04 near-ortho
+      camera as in HeroS04), world.earth(lon0 -15) textured with clouds (clouds rotate +2 deg/s
+      relative to the ground, the globe itself rotates 1 deg/s about z: always alive),
+      world.atmosphere_ring() rebuilt per camera direction (computed per shot; no billboards in
+      0.1.1), world.mountain() (exaggerated on purpose, small flat summit; rises out of the Earth in B03.2),
+      world.cannon(s=1.8) + world.muzzle_flash() / world.smoke() / world.cannonball(), world.moon_globe().
+      Distances stylised: Moon orbit r 8.8 vs R 1.6; the S04 diagram bend is deliberately
+      exaggerated. Nothing on screen ever claims scale.
+    rule: "Never a plain background: the orchard dome or the star field is always behind everything; S04's split shows both."
+
+  lighting:
+    orchard: >-
+      From look.extra.orchard (as lookdev.orchard()): EnvironmentLight 0.35; KEY SunLight from the
+      Moon (20 x moon_dir(), #CFE0FF, 2.4, shadows on: the tree throws a moon shadow away from
+      the camera); RIM SunLight from the farmhouse (HOUSE + 3 m up, #FFB874, 0.18, no shadows);
+      tone map agx, exposure 1.15, bloom 0.12, SSAO 0.7. Lights are created once in common.py and
+      only their trackers animate.
+    space: >-
+      From look.extra.space (as lookdev.space()): EnvironmentLight 0.12; KEY SunLight from
+      (-9, -4, 3) (#FFF4E2, 4.6, shadows=False (the star dome shadowed everything): a crisp day/night edge with the lit side screen-left); FILL
+      SunLight earthshine (6, 5, 2) (#5C7FD6, 0.18, no shadows); agx, exposure 1.25, bloom 0.14,
+      SSAO 0.4.
+    per_section:
+      S01: "orchard rig as look. Moon disc halo opacity breathes 0.45 <-> 0.6 (period 3 s) through S01 and S05."
+      S02: "B02.1 'dusk on the farm': RIM 0.18 -> 0.6 and window glow x1.4 (0.8 s from 'Newton'), KEY 2.4 -> 2.0, exposure 1.15 -> 1.05; back to look values by B02.2 start (0.6 s). B02.3: exposure 1.15 -> 1.3 and bloom 0.12 -> 0.35 over the HOLD (the Moon glare that hides the swap)."
+      S03: "space rig. Opens with a pinned 2D moonglow glare (#9FB4E6 radial, opacity 1 -> 0 over 0.6 s ease_out_quart) and bloom 0.35 -> 0.14 (0.6 s): leaving the atmosphere. Muzzle flashes (B03.3 / B03.5 / B03.7): bloom ticks to 0.3 / 0.36 / 0.45 for 0.2 s. B03.10 crash: bloom spike 0.14 -> 0.5 for 3 frames, back over 0.4 s."
+      S04: "right panel: space rig (fd 200 near-ortho; Earth limb glow at the panel bottom). Left panel: pre-rendered orchard rig with the farmhouse ON (lookdev's S04ApplePanel had house=False: change it so B04.7's live swap matches). B04.7: the live orchard rig takes over at identical values."
+      S05: "orchard rig exactly as S01 frame 0 by the last frame (loop)."
+
+  materials:
+    orchard: "look.extra.orchard.materials: apple waxy (rough 0.32, refl 0.55), leaf 0.7, bark 0.95, grass 0.95; farmhouse walls 0.95, roof 0.9; portrait frame dark walnut #4A3426 roughness 0.6, reflectance 0.4 (NOT gold: gold means pull); portrait canvas = textured quad (MeshMobject with uvs + texture), roughness 0.9."
+    space: "look.extra.space.materials: earth 0.6/0.45, moon 0.97/0.25, mountain 0.9/0.3, cannon iron (metallic 0.2, roughness 0.6, reflectance 0.35: higher metallic blooms under the Sun), carriage timber 0.85/0.35, cannonball as iron, smoke roughness 1.0 at opacity 0.4; cloud shell 0.9/0.4."
+    glowing: "UNLIT world.tube / world.dashed / world.arrow3d in the quantity colours (pull #FFC14D, path #5CE1FF, sideways #2FD98B, whatif #FF4FD8), each with a 2.2x-radius halo tube at 15 % opacity; only these, the Moon disc, stars, window glow and the crash flash exceed the bloom threshold."
+    ghost: "what-if ghost Moon = moon_globe copy, vertex colours mixed 60 % toward #FF4FD8, opacity 0.45, unlit."
+    gag: "B02.2 head silhouette: flat unlit cut-out #050913 with a 3 px moonlit rim #CFE0FF; cartoon apple: flat unlit #E0342F disc + leaf #4F8A45, a 2-tone 'sticker' look so it reads as NOT the real apple."
+    lettering: "Bahnschrift bold, quantity colour, halo #050913 6 px at 0.7 (look.extra.lettering); white #F2F2F2 for the panel titles; muted #6F7FA6 for ruler ticks and dial rings."
+
+  motifs:
+    - "THE APPLE. HA hangs at HERO_APPLE: falls in slow motion in the hook (frame 0 already falling, lands on 'century'), re-hangs off-screen while the camera is on the Moon, falls for real in B02.1, rewinds up to its branch at the end of the crossed-out gag (B02.2), feels the gold pull in B02.3, is the apple in S04's split (as the test apple TA: same model, 5 m drop), joins the Moon by the solid gold line in B04.7, and snaps off its stem on 'lands' (B05.1) into frame 0. In space it appears as a glowing apple marker on top of the Earth (B04.1-B04.2)."
+    - "THE MOON. One Moon across both worlds: the orchard disc (S01, S02, S05; S04 left panel) and the space globe (S03, S04 right panel), joined by the one-frame swap at the end of B02.3. It twitches (B03.1), receives the cannonball's circle (B03.9), races sideways, sheds a magenta ghost that crashes and rewinds (B03.10), steps forward-and-down (B03.11), glides its orbit (B03.12), peels off its straight line (B04.5), and drifts along a cyan orbit glint in the orchard sky (B05.1)."
+    - "THE GOLD PULL LINE. Born as the small gold arrow on the landed apple (B01.2); in B02.3 it rises from the apple: solid to the treetop, DASHED beyond (the question) to the Moon; in B04.1 the same dashed line joins the apple marker to the Moon in space; in B04.2 the arrow travels it and thins; in S04 it becomes the two 5 m brackets; in B04.7 the brackets join and the line returns SOLID from the apple to the Moon (the answer); in B05.1 it flares and retracts into both ends. Gold always points at the Earth's centre."
+    - "Colour = meaning, whole video: gold pull (arrows, falls, 5 m), cyan path (fall line, arcs, circle, orbit), mint sideways (launch arrow, sideways arrow, forward steps, would-go line), magenta what-if (strike-through gag, ghost Moon, crash), apple red, Moon bone white."
+    - "REWIND = 'not what happens': the gag rewinds (B02.2) and the ghost rewinds (B03.10), both with the same reverse-tape sound."
+
+  transitions:
+    grammar: >-
+      No cuts. Each scene's last frame = the next scene's first (camera + object state saved in
+      common.STATE). Hand-offs: S01 -> S02 the camera, settled on the Moon, tilts back down to the
+      farm; S02 -> S03 the climb up the gold line ends with the Moon disc filling the frame and
+      the ONE-FRAME SWAP to space; S03 -> S04 the Moon glides to the top of its orbit above the
+      apple marker (same space set, same camera language); inside S04 the frame splits
+      (orchard panel wipes in from the left) and B04.7 merges it back by swapping the left panel
+      image for the live orchard (identical camera) and wiping the space panel off to the right;
+      S04 -> S05 continuous orchard (same camera, the line retracts); S05 -> S01 loop.
+    moon_swap: >-
+      End of B02.3's HOLD (orchard): the disc (textured with moon_face.png) is centred at screen
+      (-0.52, 1.2) with a 9.0 u diameter (overfills the 8 u width), halo + bloom 0.35 make the
+      visible sky corners pale moonglow. Next frame (S03 frame 0, space): moon_globe at its
+      orbit point a = 68 deg, (3.30, 0, 8.16), seen from the Sun side (phi 75, theta -150, fd 30)
+      with zoom set so its limb lands on the same 9.0 u circle at the same centre; a pinned
+      radial moonglow glare (#9FB4E6, opacity 1 at the swap frame) covers the corners where black
+      space replaces the blue sky, decaying over 0.6 s while bloom 0.35 -> 0.14. Match checks in
+      inspect: limb circle +- 4 px, mean disc brightness within 5 %, crater layout identical
+      (same texture source).
+    s04_split_merge: >-
+      Left panel = pre-rendered orchard image sequence (camera of lookdev S04ApplePanel, house ON,
+      crop columns 250..790 of 1080 -> x -4..0, swapped per tick with img.paint.but(texture=...)).
+      Its live equivalent in B04.7 is the same orchard camera with the pin screen point shifted to
+      (-1.85, 0.4) (crop centre 520 px sits 20 px left of the render centre); swap on one frame at
+      'Same' when both are identical, then the space panel wipes off to the right.
+    loop: >-
+      B05.1's last frame = S01 frame 0: orchard rig; camera phi 94, theta -106, zoom 1.0, fd 11,
+      pin (0.5, -0.4, 2.6) -> (-0.32, 0.68) (HeroS01), moving at zoom +0.03/s (linear, both sides
+      of the seam); HA 1.3 cm below its branch with the stem just snapped, falling in 0.26x slow
+      motion; TA and the two other windfalls in the grass; no gold, cyan or magenta on screen;
+      Moon disc at its canonical moon_dir(), drifting +0.15 deg/s along the sky; halo phase and
+      star twinkle periods chosen to divide the video length.
+
+  camera_language:
+    - "Move the camera, never rescale geometry (the swap matches sizes by camera zoom, not by scaling the Moon)."
+    - "Every move lands (zero velocity) on the bracketed word it serves; it starts 0.3-0.6 s before. Default ease_in_out_cubic; arrivals on a stressed word ease_out_quart; falls ease_in_quad; tracking linear with eased ends; loop drift linear."
+    - "Lenses: orchard fd 11-12 (wide, ~65 deg vertical, looking up past the canopy); telephoto fd ~48 on the farmhouse (B02.1); space fd 30 (mild perspective); S04 diagram fd 200 (near-orthographic: world x/z = screen x/y)."
+    - "Orbit/pan cap 10 deg/s, except two motivated fast moves: the B02.1 whip back to the tree (0.7 s) and the B02.3 hold push into the Moon."
+    - "Vertical frame: orchard shots keep the horizon low (y <= -1.5) so the tall frame is sky with the Moon in it; space shots keep the Earth low and the Moon high; the split panels are each 4 u wide x full height."
+    - "Hero in STAGE_CORE; nothing important right of x 2.52 or below y -2.74; TOP only for lettering (panel titles, '1 km every second')."
+
+  render_cost:
+    - "Orchard: tree canopy ~27 spheres x 36x18 (~17 k verts) + dome 128x74 + 1400 star quads + ground 41x120 + hills 720: static meshes, built once in common.py. Moon disc upgrade 48x180 (8.6 k verts). Cloud plane 1 textured quad grid 32x32."
+    - "Space: Earth 161x81 textured + cloud shell 121x61 + moon 96x48 + 7000 star quads: static; Earth/cloud rotation = rotate the mob per frame (no rebuild). Atmosphere ring rebuilt only when the camera direction changes > 2 deg."
+    - "Per-frame rebuilds (budget <= 3 per frame): growing tubes (fall line, gold line, cannonball trails <= 300 pts, the widening circle in B03.9, the S04 cyan parabola, step lines in B03.11). Cannon recoil = translate the group; flash and smoke are pre-built per shot (opacity / translate only). Everything else is translate / rotate / opacity / paint.but."
+    - "S04 left panel: pre-render ONLY the frames where it changes (TA fall 60 f, ruler ticks + bracket 40 f, B04.7 join 30 f) at 1080x1920, crop to 540x1920, cache in build/cache/s04_panel/; hold frames reuse the last image. Swap per tick with img.paint.but(texture=read_only_uint8_array)."
+    - "moon_face.png: one still of moon_globe from the S03 opening camera (Sun side), 1024 px, cached."
+    - "Bloom + SSAO on every frame is the main cost: draft 30 fps 540x960, final 60 fps 1080x1920. One render at a time (workflow v2)."
+
+  sound:
+    music: >-
+      Music narrates: a soft night pulse (felt piano + low strings, ~84 BPM) that BREATHES in the
+      holds and STOPS before the two reveals (B03.1 hold: drops out; B04.1 hold: pulls back), drops out
+      for each cannon hold (B03.3, B03.5, B03.7) and swells on 'all the way around' (B03.8), a
+      lift on 'The numbers match' (B04.7) and a resolved, quiet return to the opening motif for
+      the loop. Ducked under every Speech (Sound.duck).
+    sfx: "sampled one-shots only: apple thud on grass, stem snap, three escalating cannon BOOMS (B03.3 < B03.5 < B03.7), whoosh (cannonballs, sideways arrow), thud + dust puff on landing, clock tick, fast tick run, crash flash (boom + glassy shimmer), reverse-tape whirr (rewinds), soft chime (match), payoff hit (low thump + bell) on each section's hero word."
+
+beats:
+
+  # ───────────────────────────── S01 · Hook (s01_hook) ─────────────────────────────
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.0, 2.7]          # est
+    vo: "Can you [answer this]?"  # new hook 2026-11-23 (was: Newton asked [the question of the century].)
+    intent: "Frame 0 is already moving: a real moonlit orchard, an apple falling under a huge Moon. The viewer feels 'night, apple, Moon' before a word is understood."
+    composition: {TOP: "the Moon disc (upper sky, px y ~185)", STAGE: [tree, falling apple HA, grass], CAPTION: "kit captions only"}
+    set: >-
+      Orchard world, full set (dome, Moon disc at canonical moon_dir() drifting +0.15 deg/s, ground,
+      hills, farmhouse, tree with canopy apples, three windfalls incl. TA). HA at frame 0: stem just
+      snapped, 1.3 cm below HERO_APPLE, falling in 0.26x slow motion (z = 2.2 - 0.013 - 0.5 g (0.26 t)^2).
+    camera: >-
+      Frame 0 = HeroS01: phi 94, theta -106, zoom 1.0, fd 11, pin (0.5, -0.4, 2.6) -> (-0.32, 0.68).
+      Linear push zoom 1.0 -> 1.08 over the beat (0.03/s, matches the loop seam), pin fixed.
+      No other move: the falling apple is the motion.
+    motion:
+      - "frame 0: HA already falling (slow-mo 0.26x), two leaves shaken loose with it flutter down (unlit-free PBR leaf quads, 0.5 m/s, sway)"
+      - "[the question of the century] @0.8-2.7: HA keeps falling; it lands in the grass at L0 on 'century' (@2.4): squash 0.85 for 2 frames, one 4 cm bounce, roll 6 cm toward camera; slow-mo ramps to 1.0x across the landing (0.2 s) so the bounce is real-time"
+      - "cue 'Newton' @0.0-0.4: stars twinkle (60 stars, opacity sine 2.5-6 s periods: always running)"
+    light: "orchard rig; Moon halo breathing."
+    media: "none"
+    overlays: "none (kit caption only)"
+    enter: [orchard set, tree, HA (falling), Moon disc, windfalls]
+    exit: []
+    transition_in: "loop: identical to B05.1's last frame (state and camera velocity)."
+    transition_out: "continuous: push continues into B01.2; HA rests at L0."
+    sfx: "night ambience (crickets, faint wind in leaves); a soft apple thud on grass at the landing @2.4"
+    music: "opening motif enters on frame 0 (soft felt-piano pulse), no downbeat until 'century' which lands with the thud"
+    hero_moment: false
+    risks: "HA is small at this framing (r 0.075 -> ~20 px): add a faint warm rim (moonlit spec) so it reads; check on a phone. Slow-mo here must not be confused with S04's real-time second (S04 shows a clock; here nothing claims time). The Moon disc sits at px y ~185 (above TOP, inside the HARD tier): verify it isn't covered by the Shorts top bar."
+    why: "A moving first frame stops the scroll; slow motion makes the everyday fall feel momentous, matching 'question of the century'."
+    built: "s01_hook (2026-11-23, round-5 models): HeroS01 camera (eye (0.9,-6.6,1.35)), loop push zoom x(1+0.03t); HA hangs under the hero limb LIMB[21] and falls in slow motion (SLOWMO 0.12, so it is still falling mid-frame on 'apple falls'). No leaf flutter."
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [2.7, 5.0]          # est (3.5 voice + 1.5 hold)
+    vo: "If the [apple falls], /0.3 does [the Moon] fall too?"
+    intent: "Pose the hook: the apple's fall, then the same question pointed at the Moon. The camera physically goes from apple to Moon."
+    composition: {TOP: "Moon", STAGE: "apple + its glowing fall line, then the rise to the Moon", CAPTION: "kit"}
+    set: "HA at L0 in the grass. Everything from B01.1."
+    camera: >-
+      @0.0-1.9: push continues linear zoom 1.08 -> 1.14 (HeroS01 framing: the hero frame at 'the
+      Moon'). @1.9-4.2: CRANE + TILT UP from the apple to the Moon, ease_in_out_cubic, arriving on
+      'too?' (@3.3) then settling: phi 94 -> 118, theta -106 -> -104, zoom 1.14 -> 1.5, fd 11,
+      pin (0.5, -0.4, 2.6) -> (0.3, -0.3, 5.5) with screen point (-0.32, 0.68) -> (-0.4, -3.2),
+      tuned so the Moon disc ends centred near (-0.45, 1.6) (diameter ~1.6 u) and the canopy top
+      dips below the caption band. HOLD @3.5-5.0: settle drift phi 118 -> 119, zoom 1.5 -> 1.55
+      (ease_out).
+    motion:
+      - "[apple falls] @0.4-1.2: HA's fall line draws top -> bottom as a glowing cyan tube r 0.014 from HERO_APPLE to L0 (0.5 s, ease_in_quad: it accelerates like the fall), then a small gold pull arrow pops onto the apple (L0 + 0.7 -> L0 + 0.2, r 0.016, ease_out_back(1.3), 0.25 s), exactly HeroS01"
+      - "[the Moon] @1.5-2.3: the Moon disc's halo flares (opacity 0.45 -> 0.8 -> 0.5, 0.6 s) and a thin bone-white ring pulses out from its rim (r x1.0 -> 1.4, fades) as the camera starts to rise"
+      - "cue 'fall too?' @2.3-3.5: as the camera climbs, the canopy slides down through the frame; three canopy apples sway (stem pendulum 2 deg, 1.2 s)"
+    hold:
+      seconds: 1.5
+      plays: "@3.5-5.0: camera finishes its rise and settles on the Moon. Changes: @3.6 a thin cloud wisp slides across the lower frame (+x 0.4 m/s, opacity 0 -> 0.35 -> 0); @4.2 the halo breathes up; @4.6 five stars near the Moon twinkle in sequence. Music breathes."
+    light: "orchard rig; halo flare on 'the Moon'."
+    media: "none"
+    overlays: "none"
+    enter: [cyan fall line, small gold pull arrow]
+    exit: ["HA ground apple: removed and HA re-hung at HERO_APPLE during the hold while off-frame (flashback reset for S02)", "cyan fall line and small gold arrow: fade 0.3 s once off-frame"]
+    transition_in: "continuous push from B01.1."
+    transition_out: "camera at rest on the Moon; S02 tilts back down from here."
+    sfx: "a soft rising air swell under the climb; nothing on the hold except music"
+    music: "on 'the Moon' the pulse lifts a fifth; hold: sustained chord, the pulse breathes out"
+    hero_moment: true
+    risks: "Hero still HeroS01 is the frame at 'the Moon' (zoom 1.14 vs the still's 1.0: re-check framing). The rise must keep the disc inside STAGE_CORE at the end, not in TOP."
+    why: "The question is a direction: the camera literally travels the distance the viewer is asked to imagine."
+    built: "Gold dots appear down the apple's path on 'apple'; a small gold pull arrow (dotted shaft + cone) rides beside the falling apple from 'falls'; crane to the Moon on 'does...too' (zoom x2.4: the Moon ~1.9 u). No Moon ring (glow lines retired)."
+
+  # ───────────────────────────── S02 · The apple (s02_apple) ─────────────────────────────
+  - beat: B02.1
+    scene: s02_apple
+    t: [7.7, 5.4]          # est
+    vo: "About 360 years ago, [Newton] asked exactly that, / [on his family farm], / watching [a falling apple]."  # new 2026-11-23
+    intent: "Ground the story in a real person and place, then replay the apple honestly (real-time fall)."
+    composition: {TOP: "portrait top edge", STAGE: "farmhouse on the horizon with Newton's portrait framed in the dusk sky above it; then HA on the tree", CAPTION: "kit"}
+    set: "Orchard; HA re-hung at HERO_APPLE; portrait quad (opacity 0) at (12.0, 34.5, 9.5), 4.4 x 5.4 m canvas + 0.25 m dark-walnut frame, facing the camera."
+    camera: >-
+      @0.0-1.2 ('Years later, Newton'): tilt down from the Moon, ease_in_out_cubic: phi 119 -> 93,
+      theta -104 -> -110 (view azimuth -> 70 deg = the farmhouse), switching to a TELEPHOTO on the
+      farmhouse: pin farmhouse centre (13, 36, 2.5) -> (-0.4, -1.2), fd 11 -> 48 (camera stays
+      near the orchard, ~(-3, -9, 1.8); Build: hold camera position with three.camera_basis while
+      fd grows), zoom 1.55 -> 4.0 so the house spans ~55 % of STAGE_CORE width; lands on 'farm'
+      (@3.5) with a slow 2 % push continuing. @3.9-4.6 ('with a'): WHIP back to the tree, 0.7 s
+      ease_in_out_cubic: fd 48 -> 11, zoom 4.0 -> 1.6, theta -110 -> -106, pin HA (0.95, -0.75,
+      2.2) -> (-0.5, 0.9). @4.6-5.4: tilt down with the falling apple: pin z follows HA (lag 0.15 s),
+      ending pin (0.95, -0.75, 0.9) -> (-0.5, 0.0).
+    motion:
+      - "cue 'Newton' @0.8: the portrait fades in over the farm (opacity 0 -> 1, 0.8 s smooth) and settles 0.3 m downward (a gentle 'hung' feel); its frame catches the warm rim light"
+      - "[on his family farm] @2.3-3.9: the farmhouse windows warm up (glow x1.4) and chimney smoke rises (12 soft grey translucent puffs drifting up 0.4 m/s); camera lands on 'farm'"
+      - "[a falling apple] @4.2-5.4: HA's stem snaps on 'falling' (@4.6), HA falls REAL TIME (0.66 s, ease = true gravity) and lands at L0 on 'apple' end (@5.3): squash, one small bounce"
+      - "cue 'with' @3.9: the portrait slides out of frame right with the whip (never fades in view); retired once off-frame"
+    light: "B02.1 'dusk': rim 0.18 -> 0.6, windows x1.4, key 2.4 -> 2.0, exposure 1.15 -> 1.05 from 'Newton'; back to look values over B02.2's first 0.6 s."
+    media: >-
+      DOWNLOADED 2026-11-22 (user OK): portrait of Isaac Newton by Sir Godfrey Kneller, 1689
+      (Wikimedia Commons, public domain: file 'GodfreyKneller-IsaacNewton-1689.jpg'), saved as
+      assets\media\portrait\kneller_newton_1689.jpg (1364 x 1916), cropped to 4:5 head-and-shoulders, credit in
+      assets\media\CREDITS.md ("Godfrey Kneller, Portrait of Isaac Newton (1689), public domain,
+      via Wikimedia Commons"). Shown as a framed canvas in the dusk sky above the farmhouse
+      (STAGE, upper half), never as a name card.
+    overlays: "none"
+    enter: [portrait, chimney smoke]
+    exit: ["portrait (whipped off-frame right, then removed)", "chimney smoke (keeps rising, off-frame)"]
+    transition_in: "continuous from the B01.2 hold (camera tilts down from the Moon)."
+    transition_out: "HA lands at L0; the camera is low on the apple for the gag."
+    sfx: "warm evening ambience swells for the farm (distant dog, wind); whoosh on the whip; stem snap + apple thud @5.3"
+    music: "motif in a warmer register (strings), soft"
+    hero_moment: false
+    risks: "Media not downloaded yet (needs the user's OK). Telephoto via fd 48 while the camera keeps its position needs camera_basis maths; check that the tree does not block the house (house is right of the trunk in this view). The look has no dusk sky: 'dusk' is carried by the warm windows and rim only."
+    why: "Real person, real place (H1, H2) without a name card; the replayed apple is the honest version: real speed, no bonk."
+    built: "s02_apple: telephoto to the farmhouse (front faces the camera) with Kneller's portrait fading in above the roof on 'Newton'; windows warm up; whip back to the tree; HA falls in real time. Chimney smoke dropped. New hook (2026-11-23): the camera arrives at the farmhouse 0.6 s after 'Newton' and pushes slowly; whip back on 'watching'."
+
+  - beat: B02.2
+    scene: s02_apple
+    t: [13.1, 3.5]         # est
+    vo: "And no, /0.5 it didn't [hit him on the head]."
+    intent: "Bust the myth with a laugh: a cartoon bonk, frozen and crossed out in the 'not real' colour."
+    composition: {STAGE: "head silhouette under the tree, cartoon apple above it; HA lying at L0 beside it", CAPTION: "kit"}
+    set: "HA at L0. Gag pieces (hidden): head-and-shoulders silhouette 1.7 m at (0.35, -1.45, 0) facing camera; cartoon apple r 0.12 at (0.35, -1.45, 3.2)."
+    camera: >-
+      @0.0-0.8: push and lift onto the gag: phi 96, theta -106, zoom 1.6 -> 1.9, pin (0.35, -1.45,
+      1.55) -> (-0.5, 0.6), ease_out_quart landing on 'no'. Holds; on 'hit' a 3-frame camera bump
+      (0.04 u down, back). Frozen during the freeze (@2.9-3.2), then @3.2-3.5 starts easing toward
+      HA's branch (pin -> (0.95, -0.75, 2.2)) as HA rewinds.
+    motion:
+      - "cue 'no' @0.4: the silhouette pops up from the grass (rises 1.7 m in 0.3 s, ease_out_back(1.2)) beside HA"
+      - "cue 'didn't' @1.6: the cartoon apple drops in from the top of the frame (ease_in_quad, 0.4 s)"
+      - "[hit him on the head] @2.0-3.5: BONK on 'hit' (@2.0): the cartoon apple squashes 0.6, three white impact strokes flick out, the silhouette's head dips 0.08 and springs back; the apple bounces up 0.5 m; on 'head' (@2.9) everything in the gag FREEZES (desaturates to 30 % in 0.1 s) and a magenta strike-through (whatif tube r 0.04 + halo) draws diagonally across the gag, upper-left -> lower-right, 3.2 m long, 0.25 s ease_out_quart"
+      - "cue end @3.2-3.5: the crossed-out gag tips over backwards into the grass and fades (0.3 s); HA REWINDS from L0 up its fall line to its branch (reverse fall, 0.4 s, same cyan trail in reverse), stem re-attaches"
+    light: "rim back to 0.18 by @0.6; key 2.4."
+    media: "none"
+    overlays: "none (the strike-through is a 3D glowing tube in the scene)"
+    enter: [head silhouette, cartoon apple, impact strokes, magenta strike-through]
+    exit: ["silhouette, cartoon apple, strike-through: tip over and fade @3.2-3.5 (gag over)"]
+    transition_in: "continuous from the landed apple."
+    transition_out: "HA back on its branch; camera already easing to it for B02.3."
+    sfx: "cartoon 'bonk' (wood block + squeak) on 'hit'; record-scratch on the freeze/strike; reverse-tape whirr on the rewind"
+    music: "music stops dead on 'no' (comic pause, 0.5 s silence), plinks back in after the strike"
+    hero_moment: false
+    risks: "Keep the gag silhouette generic (no face, no likeness). Freeze = per-object stop + desaturate (vertex colours via paint.but), not a frame freeze (stars keep twinkling). The rewind must read as 'undo', not as physics: same reverse-tape sound as B03.10."
+    why: "H4: the myth is fun, so show it as a cartoon and cross it out; magenta already means 'not real' before S03 uses it for the ghost."
+    built: "Gag as planned (flat silhouette, sticker apple, BONK strokes, magenta strike-through bar, tips over); the apple rewinds up to its stem with cyan dots below it (not a tube)."
+
+  - beat: B02.3
+    scene: s02_apple
+    t: [16.6, 8.3]         # est (7.3 voice + 1.0 hold)
+    vo: "The Earth pulls the apple down. /0.2 But [how high does that pull reach]? /0.25 [The treetop?] /0.2 [The clouds?] /0.4 [The Moon?]"
+    intent: "Make the pull a visible gold line and push it up, milestone by milestone, until it touches the Moon; then fly up the line into the Moon."
+    composition: {TOP: "the Moon disc (then filling the frame)", STAGE: "HA + gold arrow, then the gold line climbing through treetop and clouds", CAPTION: "kit (over the canopy at the hero frame: background only)"}
+    set: "HA on its branch at HERO_APPLE; cloud layer at z 28 (opacity 0.35, drifting); Moon disc textured with moon_face.png (48x180)."
+    camera: >-
+      @0.0-0.6: land on HA: phi 96, theta -106, zoom 1.9 -> 2.0, fd 11, pin HA -> (-0.5, -0.6),
+      ease_out_quart. @2.4-4.6 ('how high does that pull reach'): CRANE UP following the line's
+      head: phi 96 -> 104, pin (0.95, -0.75, 2.2) -> (1.5, 1.8, 4.6), zoom 2.0 -> 1.3,
+      ease_in_out_cubic, landing on 'treetop' (@5.0). @5.3-6.0 ('clouds'): tilt up phi 104 -> 109,
+      zoom 1.3 -> 1.08, pin -> (0.6, 0.6, 4.5) -> (0.0, -2.0). @6.3-7.0 ('Moon'): arrive EXACTLY at
+      HeroS02: phi 112, theta -106 (moon_az - 184), zoom 1.0, fd 11, pin (0.3, 0, 4.4) ->
+      (0.08, -2.62), ease_out_quart landing on 'Moon'. HOLD @7.3-8.3: PUSH INTO THE MOON:
+      camera position fixed, re-aim + zoom: the look direction rotates onto the disc centre
+      (phi -> ~124, theta -> ~-102) while zoom 1.0 -> 9.0 (ease_in_cubic: accelerating up the
+      line), ending with the disc centred at (-0.52, 1.2), diameter 9.0 u = the swap frame.
+    motion:
+      - "cue 'pulls the apple down' @0.8-2.2: a gold arrow (r 0.03, head 0.12) draws downward under HA (HA - 0.15 -> HA - 0.75, 0.4 s, pointing at the ground = the Earth's centre); HA tugs down 3 cm on its stem twice in rhythm with 'pulls' and 'down' (ease_out_back), its branch dips 2 cm"
+      - "[how high does that pull reach] @2.6-4.6: the pull becomes a line: a solid gold tube r 0.03 grows UP from HA along moon_dir() (the drifted direction) to the canopy top (z 4.6), 1.6 s ease_in_out_cubic; its head is a bright gold bead"
+      - "[The treetop?] @4.8-5.5: the bead bursts out of the canopy at z 4.6: a gold ring pulse (r 0.1 -> 0.35, fades 0.4 s), the nearest leaf cluster rustles (noise wobble 0.2 s)"
+      - "[The clouds?] @5.7-6.4: the line continues DASHED (dash 1.2, gap 0.9, r 0.05) up to the cloud layer at z 28; where it pierces, the cloud tears a small hole and a second gold ring pulses"
+      - "[The Moon?] @6.7-7.3: the dashes race on up and touch the Moon disc on 'Moon'; the disc rim flashes gold-white (ring r 1.0 -> 1.25, 0.3 s) = HeroS02"
+      - "cue 'The Earth' @0.0: HA sways once as the camera lands"
+    hold:
+      seconds: 1.0
+      plays: "@7.3-8.3, silent: the camera flies up the dashed gold line into the Moon (zoom 1.0 -> 9.0); dashes stream past downward (they are fixed in the world, the camera rises); @7.8 the halo swells and bloom ramps 0.12 -> 0.35 so the sky corners go pale moonglow; @8.3 the disc fills the width: ONE-FRAME SWAP to the space Moon (global.transitions.moon_swap)."
+    light: "exposure 1.15 -> 1.3 and bloom 0.12 -> 0.35 over the hold."
+    media: "none"
+    overlays: "none"
+    enter: [gold pull arrow on HA, gold solid line to treetop, gold dashed line to the Moon, ring pulses, cloud layer]
+    exit: ["the whole orchard world at the swap frame (replaced by the space world; the orchard set is rebuilt in S04/S05)", "gold line (stays in the orchard; reborn as the space dashed line in B04.1)"]
+    transition_in: "continuous from the rewind (camera already easing onto HA)."
+    transition_out: "the Moon disc fills the frame -> one-frame swap -> S03 frame 0 (space Moon globe, same circle)."
+    sfx: "a gold 'ping' at each milestone (treetop, clouds, Moon: rising pitch); hold: a long airy whoosh swelling into the Moon; at the swap a soft sub drop + silence"
+    music: "rising three-step figure on 'treetop / clouds / Moon'; on 'Moon' a held chord; the hold is SILENT (music cuts on the swap frame)"
+    hero_moment: true
+    risks: "Clouds are not in world.py or the hero still: Build adds the cloud plane. HeroS02's canopy sits in the caption band (background only; check the caption box stays readable). The disc at zoom 9 needs the 48x180 upgrade + moon_face texture or it goes blurry. Re-aiming while keeping the camera position needs camera_basis maths."
+    why: "H3 as an image: the pull is a line you can climb; dashed = the open question. Flying into the Moon is the bridge between the two worlds."
+    built: "Gold dotted pull arrow under HA on 'pulls'; a gold dotted line (dots growing with distance) climbs apple -> treetop -> clouds -> Moon, beads pop at treetop/clouds; DEVIATION: ends on apple + line + Moon from under the tree, not the HeroS02 twig framing (from inside the scene the hero limb crosses the Moon); hold pushes into the Moon until it overfills the width. Cloud plane added; Moon drift 0.03 deg/s."
+
+  # ───────────────────────────── S03 · Falling and missing (s03_throw) ─────────────────────────────
+  - beat: B03.1
+    scene: s03_throw
+    t: [24.9, 5.2]         # est (4.2 voice + 1.0 hold)
+    vo: "But if the Moon is falling, /0.4 [why doesn't it ever hit us?]"
+    intent: "Pull back from the Moon to reveal the Earth below it: the obvious problem, a falling Moon that never arrives."
+    composition: {TOP: "Moon (end, upper right)", STAGE: "Earth low with the mountain on top; Moon above", CAPTION: "kit (over the Earth's lower half: background)"}
+    set: >-
+      Space world: star field, lit Earth with clouds + atmosphere ring, mountain on +z, Moon globe
+      at orbit angle 68 deg (3.30, 0, 8.16), static. Moonglow glare overlay at opacity 1.
+    camera: >-
+      @0.0-2.3 PULL BACK + ORBIT, ease_in_out_cubic in log-zoom, landing on 'falling': from the swap
+      frame (phi 75, theta -150, fd 30, zoom ~10.2, pin Moon (3.30, 0, 8.16) -> (-0.52, 1.2)) to the
+      WIDE: phi 80, theta -90, fd 30, zoom 0.68, pin Earth centre (0, 0, 0) -> (-0.9, -2.6) (Earth
+      top + mountain at y ~-1.2, Moon at ~(1.35, 2.95)). The orbit swings the Sun from behind the
+      camera to screen-left: the Moon goes from full to gibbous as we pull away. @2.3-5.2 slow
+      push zoom 0.68 -> 0.72 (linear).
+    motion:
+      - "@0.0-0.6: glare overlay decays (leaving the atmosphere); stars resolve"
+      - "cue 'falling' @1.6-2.3: the Earth rises into frame from below as the pull-back completes; clouds rotating"
+      - "[why doesn't it ever hit us?] @2.7-4.2: on 'hit' (@3.6) the Moon LURCHES toward the Earth (0.45 along the radius, ease_in_quad 0.25 s), stops dead (2-frame 0.02 u shudder); a faint gold dashed hairline flickers on from the Moon to the Earth's centre (opacity 0 -> 0.5 -> 0.2) as if asking"
+    hold:
+      seconds: 1.0
+      plays: "@4.2-5.2: music drops out. @4.3 the hairline fades; @4.4-5.2 the Moon eases back up to its orbit point (ease_in_out, 0.8 s); the Earth turns, clouds drift. The question sits."
+    light: "space rig; glare + bloom 0.35 -> 0.14 over 0.6 s."
+    media: "none"
+    overlays: "glare (pinned 2D radial gradient, first 0.6 s)"
+    enter: [space world, Earth, atmosphere ring, mountain, Moon globe, gold hairline (brief)]
+    exit: ["glare (decayed)", "gold hairline (fades in the hold)"]
+    transition_in: "one-frame swap from B02.3's Moon disc (same circle, same crater texture)."
+    transition_out: "camera at the wide; pushes in to the summit as the mountain rises (B03.2)."
+    sfx: "on the swap: deep airy whoomp fading into space silence; a dull 'thunk' on the lurch"
+    music: "re-enters on 'But' as a low drone; DROPS OUT for the hold"
+    hero_moment: false
+    risks: "Swap match (size, brightness, craters) must be checked frame-by-frame in inspect. The Earth's lower half sits under the caption band: acceptable (backdrop), the mountain must stay above y -2.0."
+    why: "The pull-back answers 'where are we' (space) and states the problem visually: if it falls, why is it still up there?"
+    built: "s03_throw: crossfade from S02's last frame onto the space Moon at the same size; pull back to the Earth wide on 'falling'; the Moon lurches 0.45 toward the Earth on 'hit', back up in the hold. No hairline."
+
+  - beat: B03.2
+    scene: s03_throw
+    t: [30.1, 3.8]         # est
+    vo: "Put a cannon [on top of a very tall mountain]."
+    intent: "Set up the thought experiment as a physical machine: a very tall mountain rises out of the Earth and a cannon rolls onto its top, aimed along the ground."
+    composition: {STAGE: "HeroS03Fire framing: summit + cannon centre-left, the Earth's lit limb curving away right and down", CAPTION: "kit"}
+    set: >-
+      Wide from B03.1. world.mountain() (flat summit) translated 0.6 down inside the Earth (hidden);
+      cannon group from W.cannon(recoil=0, s=1.8) parked off the summit at x -0.6 (hidden behind
+      the mountain's far slope until it rolls in); muzzle point M = (0.27, 0, 2.24).
+    camera: >-
+      @0.4-3.6 PUSH IN to the summit, ease_in_out_cubic landing on 'mountain': from the wide (phi 80,
+      theta -90, zoom 0.72, fd 30, pin Earth centre -> (-0.9, -2.6)) to HeroS03Fire: phi 80, theta
+      -98, zoom 2.6, fd 22, pin summit + (0.45, 0, -0.25) = (0.45, 0, 1.86) -> CORE + (0, 0.6) =
+      (-0.52, 1.38). The Moon leaves the top of the frame on the way in.
+    motion:
+      - "cue 'cannon' @0.8: a soft iron clank off-screen (the cannon is coming); the Earth keeps turning"
+      - "[on top of a very tall mountain] @1.15-3.8: @1.2-2.4 the mountain RISES out of the Earth's top (translation +0.6 along z, ease_out_quart 1.2 s; never scaled), a ring of grey rock dust rolling out across the surface at its base, a 4 % overshoot and settle on 'very tall' (@2.9); @2.7-3.6 the cannon ROLLS onto the flat summit from -x (translation, wheels turning 1.5 rev, ease_out with a 0.02 settle bounce), landing barrel-level, aimed +x along the ground, on 'mountain'"
+    light: "space rig (Sun from the left, shadows off, exposure 1.25): the mountain's left face lit, snow cap catching the Sun."
+    media: "none"
+    overlays: "none"
+    enter: [mountain (rising), cannon, rock dust ring]
+    exit: ["rock dust ring (settles and fades 0.6 s)"]
+    transition_in: "continuous push from the B03.1 wide."
+    transition_out: "camera at rest on the summit (HeroS03Fire) with the cannon ready."
+    sfx: "deep rumble while the mountain rises; wooden wheels + iron clank as the cannon rolls in"
+    music: "a low, expectant pulse returns (timpani roll under, very soft)"
+    hero_moment: false
+    risks: "Wheels are children of the cannon group: rotate them separately about their axles (or skip the spin if inspect shows it can't read at this size). Newton wrote of throwing a stone (M6): no on-screen text mentions a stone, a cannon or Newton here."
+    why: "A cannon makes 'faster' controllable and audible; the tall mountain lifts the shot above the air (the thought experiment's premise), shown, not said."
+    built: "Mountain (h 0.6, no snow cap) rises out of the Earth on 'top'; cannon (scale 0.12) rolls on from -x on 'mountain'; push to the HeroS03Fire framing."
+
+  - beat: B03.3
+    scene: s03_throw
+    t: [33.9, 2.2]         # est (0.4 voice + 1.8 hold)
+    vo: "[Fire.]"
+    intent: "The first shot, SEEN in silence: boom, flash, smoke, recoil, and the ball curving down to the ground near the mountain."
+    composition: {STAGE: "HeroS03Fire: cannon recoiling, flash and smoke at the muzzle, the ball's cyan trail curving down over the limb", CAPTION: "kit ('Fire.' only, then empty during the hold)"}
+    set: "Cannon at rest on the summit; ball 1 (W.cannonball r 0.045) loaded (hidden in the barrel)."
+    camera: >-
+      HeroS03Fire, static except: boom shake @0.2 (0.02 u, 8 Hz, decay 0.25 s); then a slow
+      linear push zoom 2.6 -> 2.7 through the hold (the ball's arc stays in frame; its landing
+      near (0.55, 0, 1.5) sits at screen ~(-0.26, 0.44)).
+    motion:
+      - "[Fire.] @0.2 (on 'Fire'): BOOM: W.muzzle_flash(M, size=1.6) for 3 frames at full, fading 0.15 s; W.smoke(M, n=9, spread=0.28) blooms out of the muzzle and drifts +x/up 0.15 u/s, puffs spreading apart and fading over 1.8 s; RECOIL: the cannon group jumps back along -x by recoil 0.03 x s 1.8 = 0.054 (0.06 s) and springs forward again (0.5 s ease_out); ball 1 leaves the muzzle"
+    hold:
+      seconds: 1.8
+      plays: "@0.4-2.2, no voice: ball 1 flies W.throw_path(0.45, start=M) at the shared time scale (one circular period = 7.5 s video, path index played linearly = honest physics), a cyan trail tube r 0.012 drawing behind it, curving down over the Earth's limb; it lands ~@1.1 near the mountain's foot: thud, a puff of 8 grey dust grains (0.4 s) and a cyan landing mark (ring r 0.05 lying on the surface) appears; @1.4-2.2 smoke thins and drifts, the cannon settles, dust drifts down. Music OUT for the whole hold."
+    light: "bloom 0.14 -> 0.3 -> 0.14 over the flash (0.2 s)."
+    media: "none"
+    overlays: "none"
+    enter: [muzzle flash 1, smoke 1, ball 1, cyan arc 1, landing mark 1, dust puff 1]
+    exit: ["muzzle flash (gone after 0.15 s)", "dust puff (settles)"]
+    transition_in: "continuous; the camera has just landed on the summit."
+    transition_out: "ball 1 resting at its landing mark; smoke thinning."
+    sfx: "BOOM 1 (sampled cannon, medium, short tail); faint whoosh of the ball; thud + dust on landing"
+    music: "drops out on 'Fire' for the whole hold"
+    hero_moment: false
+    risks: "Anchor still HeroS03Fire is this hold (ball at 40 % of path 1). Flash spikes are unlit tubes: check bloom does not white out the frame (wheels' NaN-normal issue already fixed in world.py). The 1.8 s hold is the main event: the landing must happen inside it with >= 0.6 s left for it to read."
+    why: "The user asked to SEE the firing with the voice paused: the hold is the shot."
+    built: "On 'Fire': short burst flash (no rays), smoke puffs, recoil; ball 1 flies throw_path(0.45) with cyan dots behind; the camera pulls back in the hold so the landing is in frame (deviation: plan kept the summit close-up)."
+
+  - beat: B03.4
+    scene: s03_throw
+    t: [36.1, 2.3]         # est
+    vo: "It falls back [to the ground]."
+    intent: "Name what was just seen: the ball fell back to the ground; the mark stays as the reference."
+    composition: {STAGE: "summit + arc 1 + landing mark", CAPTION: "kit"}
+    set: "Ball 1 at its landing mark; arc 1 at full; smoke remnants."
+    camera: "HeroS03Fire; linear push continues zoom 2.7 -> 2.75, pin unchanged."
+    motion:
+      - "cue 'falls back' @0.4-1.2: the cyan arc re-glints from the muzzle down to the mark (0.4 s sweep), the gold pull arrow flicks on under ball 1 for 0.5 s (pointing at the Earth's centre: why it came down)"
+      - "[to the ground] @1.15-2.3: landing mark 1 PULSES (ring r 0.05 -> 0.12 -> 0.05, glow x1.6, 0.4 s) on 'ground'; then arc 1 dims to 0.6; the cannon is reloaded: a new ball 2 rolls into the muzzle (hidden) and the barrel settles (0.3 s)"
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: ["smoke 1 (gone)"]
+    transition_in: "continuous from the hold."
+    transition_out: "arc 1 dim, mark 1 lit; cannon ready."
+    sfx: "a small 'ting' on the mark pulse; faint mechanical reload clunk"
+    music: "two soft notes back in under the voice"
+    hero_moment: false
+    risks: "none beyond B03.3."
+    why: "Voice after picture: the viewer has already seen it, the line confirms it."
+    built: "Landing mark (a larger cyan dot) pulses on 'ground'."
+
+  - beat: B03.5
+    scene: s03_throw
+    t: [38.4, 3.0]         # est (1.2 voice + 1.8 hold)
+    vo: "[Fire it faster.]"
+    intent: "Second shot, louder and faster, seen in silence: the ball flies a longer arc and lands much farther round the Earth."
+    composition: {STAGE: "summit upper-left, the long arc sweeping right and down round the limb to a far landing", CAPTION: "kit ('Fire it faster.' only)"}
+    set: "Arc 1 + mark 1 (dim 0.6); ball 2 loaded."
+    camera: >-
+      Static HeroS03Fire until the shot; boom shake @0.9 (0.035 u, 8 Hz, decay 0.3 s). HOLD
+      @1.2-3.0 FOLLOW the long arc, ease_in_out_cubic: zoom 2.75 -> 1.8, theta -98 -> -94, pin
+      (0.45, 0, 1.86) -> (0.8, 0, 1.3) with screen point (-0.52, 1.38) -> (-0.52, 0.9), so the far
+      landing (~60-70 deg round from the summit; measure from throw_path(0.72)) arrives inside
+      STAGE_CORE right of centre.
+    motion:
+      - "[Fire it faster.] @0.9 (on 'faster'): BIGGER BOOM: W.muzzle_flash(M, size=2.2) (3 frames full, fade 0.2 s), W.smoke(M, n=12, spread=0.36), stronger recoil 0.06 x 1.8 = 0.108 (springs back 0.6 s); ball 2 leaves the muzzle"
+    hold:
+      seconds: 2.2  # was 1.8: the landing needs room (Gate C round 2)
+      plays: "@1.2-3.0, no voice: ball 2 flies W.throw_path(0.72, start=M) at the same time scale (~1.9 s flight), cyan trail r 0.014; @1.5 it passes high over landing mark 1 (which glints as it is overtaken); it curves down round the limb and lands ~@2.8 much farther round the Earth: thud, dust puff, landing mark 2; smoke drifts and thins behind at the summit. Music OUT."
+    light: "bloom 0.14 -> 0.36 -> 0.14 over the flash."
+    media: "none"
+    overlays: "none"
+    enter: [muzzle flash 2, smoke 2, ball 2, cyan arc 2, landing mark 2, dust puff 2]
+    exit: ["muzzle flash 2 (gone)", "dust puff 2 (settles)"]
+    transition_in: "continuous."
+    transition_out: "ball 2 at mark 2; camera reframed to show both marks."
+    sfx: "BOOM 2 (louder, longer tail than 1); a longer whoosh; distant thud + dust"
+    music: "drops out for the hold"
+    hero_moment: false
+    risks: "Flight ~1.9 s vs 1.8 s hold: the landing at ~2.8 leaves only 0.2 s; if the read-through shortens the line, fire on 'Fire' instead of 'faster' (Build). The far landing must stay left of x 2.52."
+    why: "Same rig, more speed, visibly farther: the comparison is made by the two marks."
+    built: "Bigger flash/smoke/recoil on 'faster'; ball 2 throw_path(0.72) lands farther round (same framing as shot 1's pull-back)."
+
+  - beat: B03.6
+    scene: s03_throw
+    t: [41.4, 1.5]         # est
+    vo: "It lands [farther away]."
+    intent: "Point at the comparison: mark 2 beyond mark 1."
+    composition: {STAGE: "both arcs, mark 1 near the mountain, mark 2 far round the limb", CAPTION: "kit"}
+    set: "Arcs 1-2, marks 1-2, ball 2 at mark 2."
+    camera: "linear push zoom 1.8 -> 1.85, pin unchanged."
+    motion:
+      - "[farther away] @0.4-1.5: mark 1 pulses (@0.5), then mark 2 pulses bigger (@0.9) with a short cyan sweep running along the surface from mark 1 to mark 2 (0.4 s): farther; arc 2 dims to 0.6; ball 3 rolls into the barrel (reload, 0.3 s)"
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [surface sweep (brief)]
+    exit: ["surface sweep (fades 0.3 s)", "smoke 2 (gone)"]
+    transition_in: "continuous."
+    transition_out: "cannon loaded for the third shot."
+    sfx: "two 'tings' a step apart, the second higher"
+    music: "two notes, rising"
+    hero_moment: false
+    risks: "Very short beat (1.5 s): the two pulses must be 0.4 s apart to read as a sequence."
+    why: "Show, then measure: the distance is compared mark to mark."
+    built: "Mark 1 then mark 2 pulse on 'farther'."
+
+  - beat: B03.7
+    scene: s03_throw
+    t: [42.9, 4.4]         # est (1.9 voice + 2.5 hold)
+    vo: "Now fire it [really fast]."
+    intent: "Third shot, the biggest: the camera pulls back to the whole Earth while the ball flies on and on and never comes down."
+    composition: {STAGE: "summit close at the shot; then the whole Earth (HeroS03 framing) with the ball racing round its right side", CAPTION: "kit ('Now fire it really fast.' then empty)"}
+    set: "Arcs 1-2 + marks (dim 0.6); ball 3 loaded. Shot 3's orbit plane is nudged to y = -0.1 (start M + (0, -0.1, 0), hidden in the flash/smoke) so the ball can whip past just in front of the barrel in B03.8 instead of through it."
+    camera: >-
+      @0.0-1.5 ease back onto the summit, ease_in_out_cubic: zoom 1.85 -> 2.4, theta -94 -> -96,
+      pin (0.45, 0, 1.86) -> (-0.52, 1.38). Boom shake @1.6 (0.05 u, 7 Hz, decay 0.4 s). HOLD
+      @1.9-4.3 PULL BACK to the whole Earth while the ball flies, ease_in_out_cubic: phi 80 -> 78,
+      theta -96 -> -90, zoom 2.4 -> 1.3, fd 22 -> 30, pin -> (0, 0, 0.35) with screen point ->
+      (-0.37, 0.63) (HeroS03 with its screen point raised 0.45 so the bigger circle, r 2.25, stays
+      above the caption band).
+    motion:
+      - "cue 'Now fire it' @0.0-1.15: ball 3 loaded; the cannon's barrel glints (a sun specular sweep) as the camera closes in"
+      - "[really fast] @1.15-1.9: BIGGEST BOOM on 'fast' (@1.6): W.muzzle_flash(M, size=3.0) (4 frames full, fade 0.25 s), W.smoke(M, n=16, spread=0.45), strongest recoil 0.1 x 1.8 = 0.18 (springs back 0.7 s); ball 3 leaves the muzzle at circular speed (W.throw_path(1.0, start=M + (0, -0.1, 0), turns=1.0)), one lap = 7.5 s (48 deg/s), cyan trail r 0.026"
+    hold:
+      seconds: 3.0  # was 2.5: the ball must round the far side inside the hold
+      plays: "@1.9-4.4, no voice: the ball flies on and on as the camera pulls out: @2.1 it overtakes landing mark 1, @2.6 mark 2 (each glints as passed) and does NOT come down; the ground curves away beneath it, the gap between ball and ground staying the same; @3.4 the whole Earth is in frame, the ball rounding the right side; @4.0-4.4 it dives round the lower right toward the far side (lap angle ~134 deg at the hold's end), the trail now a long open arc. Music OUT."
+    light: "bloom 0.14 -> 0.45 -> 0.14 over the flash (biggest)."
+    media: "none"
+    overlays: "none"
+    enter: [muzzle flash 3, smoke 3, ball 3, cyan trail 3 (growing circle)]
+    exit: ["muzzle flash 3 (gone)", "smoke 3 (drifts, fades by the hold's end)"]
+    transition_in: "continuous."
+    transition_out: "ball ~3/8 round; whole Earth framed (HeroS03)."
+    sfx: "BOOM 3 (the biggest, with a long rolling tail); a long whoosh that keeps going, fading through the hold"
+    music: "drops out for the hold; only the boom's tail"
+    hero_moment: false
+    risks: "Script HOLD says the ball 'rounds the far side' inside the hold: with one lap timed to close on 'around' (B03.8) it reaches the far side (180 deg) ~1 s into B03.8, so the hold shows it diving round toward it. The y = -0.1 plane nudge must not be visible (check in inspect at the summit close-up)."
+    why: "The pull-back is the reveal: as the frame widens the viewer watches the ground fall away under a ball that never lands."
+    built: "Back to the summit, biggest shot on 'fast'; ball 3 on an exact circle timed to close on 'around'; pull back to the whole Earth (HeroS03)."
+
+  - beat: B03.8
+    scene: s03_throw
+    t: [47.3, 5.0]         # est
+    vo: "The round Earth [curves away beneath it]. /0.3 [It falls all the way around.]"
+    intent: "Payoff: falling and missing makes a circle; the ball comes all the way round and whips past the cannon."
+    composition: {STAGE: "HeroS03: Earth + mountain + cannon + full cyan circle, ball with mint sideways and gold pull arrows", CAPTION: "kit"}
+    set: "Ball 3 at lap angle ~134 deg; trail open; arcs 1-2 + marks dim."
+    camera: "HeroS03 framing: phi 78, theta -90 -> -92 (linear drift), zoom 1.3 -> 1.36 (push landing on 'around', ease_out_quart @3.6-4.7), fd 30, pin (0, 0, 0.35) -> (-0.37, 0.63)."
+    motion:
+      - "cue 'The round Earth' @0.0-1.15: the ball passes under the Earth (far side, ~180 deg @0.95); @0.3 the HeroS03 arrows grow onto it (mint sideways along the path 0.75 long, gold pull toward the Earth's centre 0.4 long; 0.3 s) and ride with it"
+      - "[curves away beneath it] @1.15-2.7: the GROUND'S CURVE GLOWS under the path: the atmosphere ring brightens +40 % in a 60 deg window that travels beneath the ball, and a thin muted gauge (#6F7FA6, r 0.01) from the ball straight down to the ground keeps the SAME length while the ground curves away under it; arcs 1-2 dim to 0.35"
+      - "[It falls all the way around.] @3.0-5.0: the ball climbs the left side and comes over the top; on 'around' (@4.7) it WHIPS PAST the cannon (just in front of the barrel) and the trail CLOSES into a full circle: the circle flashes (opacity 0.7 -> 1.0, glow r x1.6, 0.3 s) and stays bright; the ball keeps circling"
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [mint sideways arrow, gold pull arrow, muted ground gauge, limb glow window]
+    exit: ["ground gauge + limb glow (fade @2.7-3.0)"]
+    transition_in: "continuous from the B03.7 hold."
+    transition_out: "full circle; the ball circling; about to widen into the Moon's orbit."
+    sfx: "a whoosh-by as the ball passes the cannon on 'around', then PAYOFF HIT"
+    music: "re-enters under 'The round Earth' and SWELLS on 'all the way around', resolving on 'around'"
+    hero_moment: true
+    risks: "Deviation from HeroS03: the still shows the Moon upper-left at ~5.5 u; here the Moon stays on its stylised r 8.8 orbit (needed for B03.9's widening), off-frame above. The still's screen point is raised 0.45 here (the cannon's circle is r 2.25, its bottom would sit in the caption band). The still's stone is now the cannonball."
+    why: "The section's thesis frame, earned by three shots the viewer watched."
+    built: "Mint sideways + gold pull dotted arrows ride ball 3; the dotted circle closes on 'around'. No limb-glow window / ground gauge."
+
+  - beat: B03.9
+    scene: s03_throw
+    t: [52.3, 6.9]         # est
+    vo: "That's [the Moon]. /0.2 It's always falling toward us. /0.2 But it's also [racing sideways], / about [a kilometre every second]."
+    intent: "The cannonball's circle IS the Moon's orbit: always falling toward us, always racing sideways."
+    composition: {TOP: "'1 km every second' lettering", STAGE: "Earth low, the Moon on its orbit arc above with gold and mint arrows", CAPTION: "kit"}
+    set: "Ball 3 circling at r 2.25 (just past the summit, a ~75 deg); mountain + cannon on top; Moon at a = 68 deg (3.30, 0, 8.16), static; arcs 1-2 dim."
+    camera: >-
+      @0.0-1.2 PULL BACK, ease_in_out_cubic landing on 'Moon': phi 78 -> 80, theta -92 -> -90,
+      zoom 1.36 -> 0.62, pin Earth centre (0, 0, 0) -> (0.2, -2.4) (Moon arrives near (2.2, 2.7),
+      the orbit arc spans the frame). @1.2-6.9 slow track: pin x 0.2 -> -0.3 following the Moon
+      (linear).
+    motion:
+      - "[the Moon] @0.4-1.2: the cyan circle WIDENS (r 2.25 -> 8.8, 0.8 s ease_in_out_cubic, rebuilt per frame) carrying the ball outward; its angular speed eases 48 -> 0 deg/s (drifting ~7 deg onto the Moon's angle) and it arrives AT the Moon on 'Moon', merging with a small white flash (ball retired); the mountain and cannon sink back into the Earth (0.6 s, small at this zoom); arcs 1-2 and landing marks fade 0.4 s"
+      - "cue 'always falling toward us' @1.4-3.3: a gold pull arrow draws from the Moon toward the Earth's centre (length 1.6, r 0.035 x 1/zoom) on 'falling' (@2.0); gold chevrons flow down it (period 0.5 s): the pull never stops"
+      - "[racing sideways] @4.3-5.2: a long mint arrow SHOOTS out along the orbit tangent (clockwise: up-right, length 0 -> 2.6, ease_out_quart 0.4 s) and the Moon starts moving, accelerating to 6 deg/s along the orbit (ease_in 0.6 s); both arrows ride with it (gold always at the Earth's centre)"
+      - "[a kilometre every second] @5.6-6.9: lettering '1 km every second' (mint, 56 px, halo) sets in TOP at (-0.5, 4.5) on 'kilometre'; from 'every' a small mint tick drops onto the orbit behind the Moon once per second (@5.9, @6.9), each with a clock tick: countable seconds"
+    light: "space rig."
+    media: "none"
+    overlays: "TOP: '1 km every second' (mint lettering), until B03.10 'stopped' (fades 0.3 s)"
+    enter: [Moon orbit circle (widened), gold pull arrow on the Moon, mint sideways arrow on the Moon, mint second ticks, '1 km every second']
+    exit: ["ball 3 (merges into the Moon)", "mountain + cannon (sink)", "arcs 1-2 + landing marks (fade)"]
+    transition_in: "continuous; the circle from B03.8 becomes the orbit."
+    transition_out: "Moon moving at ~55 deg; arrows riding."
+    sfx: "a rising shimmer as the circle widens; whoosh on 'racing'; two clock ticks"
+    music: "a new steady pulse = the Moon's motion (it continues under S03)"
+    hero_moment: false
+    risks: "Widening circle tube rebuilt per frame (200 pts). Lettering is a quantity, not arithmetic (OK for the general audience). Tick spacing is not to scale: no claim made."
+    why: "M5: one shape carries from the cannonball to the Moon, so the idea transfers by itself."
+    built: "The circle widens onto the Moon on 'Moon' (the Moon waits off-screen at the meeting angle); mountain and cannon sink; gold pull arrow from 'falling'; mint arrow + Moon moving on 'racing'; '1 km every second' lettering. Camera frames Earth + Moon (pin = their midpoint). No second ticks."
+
+  - beat: B03.10
+    scene: s03_throw
+    t: [59.2, 6.5]         # est (5.0 voice + 1.5 hold)
+    vo: "If it ever stopped, / it would [fall straight down] / and [crash into Earth]."
+    intent: "The what-if, shown in its own colour: without the sideways motion the Moon would fall straight in. Then undo it."
+    composition: {STAGE: "Moon upper right, the magenta ghost dropping down the radius to the Earth low in frame", CAPTION: "kit"}
+    set: "Moon at ~55 deg moving; arrows riding; orbit bright."
+    camera: >-
+      @2.3-4.1 FOLLOW the ghost down, ease_in_out_cubic landing on 'crash': zoom 0.62 -> 0.85, pin
+      Earth centre -> (-0.1, -1.4) (the Earth rises into STAGE). Impact shake @4.1: 0.06 u, 6 Hz,
+      decay 0.35 s. HOLD: @5.3-6.5 ease back to zoom 0.62 -> 0.75, pin Earth centre -> (-0.6, -2.2)
+      (toward B03.11's framing).
+    motion:
+      - "cue 'stopped' @1.0-1.5: the Moon's motion freezes (6 -> 0 deg/s in 0.3 s); the mint sideways arrow RETRACTS to nothing (0.3 s); a magenta ghost Moon separates from it (opacity 0 -> 0.45, 0.3 s); the real Moon and the orbit dim to 0.35; '1 km every second' fades"
+      - "[fall straight down] @2.3-3.5: the ghost falls straight toward the Earth's centre along the gold arrow (which travels with it), ease_in_quad from r 8.8 to the surface (r 2.04), 1.8 s total, a magenta streak trail (0.5 s persistence) behind it"
+      - "[crash into Earth] @3.9-5.0: impact @4.1 on 'crash': the ghost squashes flat (0.08 s) and a magenta flash bursts on the surface (unlit disc r 0 -> 1.0, opacity 1 -> 0, 0.5 s; 6 magenta shards fly out and fade), bloom spike, camera shake"
+    hold:
+      seconds: 1.5
+      plays: "@5.0-6.5: @5.0-5.3 the flash glow decays; @5.3-6.2 REWIND: the ghost re-forms at the surface and rises back up the straight path in reverse (ease_in_out_cubic 0.9 s, streak reversed) and merges into the real Moon (magenta dissolves 0.2 s); @6.2 the Moon and orbit undim, the mint arrow regrows (0.3 s) and the Moon moves again."
+    light: "bloom spike 0.14 -> 0.5 (3 frames) -> 0.14 (0.4 s) at impact."
+    media: "none"
+    overlays: "none"
+    enter: [magenta ghost Moon, magenta streak, crash flash + shards]
+    exit: ["ghost (merges back into the Moon at the end of the rewind)", "flash + shards (decay)"]
+    transition_in: "continuous."
+    transition_out: "the real Moon moving again with both arrows."
+    sfx: "tape-stop (pitch-down) on 'stopped'; falling whistle; CRASH FLASH (boom + glassy shimmer) on 'crash'; reverse-tape whirr on the rewind"
+    music: "music cuts on 'stopped'; a low riser under the fall; silence after the boom; the Moon pulse returns as the Moon moves again"
+    hero_moment: false
+    risks: "Keep the crash stylised (no damage to the Earth; the flash is only magenta = 'not real'). Ghost = translucent PBR-less copy: check it sorts correctly over the Earth."
+    why: "M5's counterfactual is the clearest proof that the sideways speed matters; the rewind says 'this does not happen'."
+    built: "What-if acted by the Moon itself (no ghost): on 'stopped' it stops, falls straight down along magenta dots, crashes on 'crash' (magenta flash sprite, shake), rewinds up in the hold and moves again."
+
+  - beat: B03.11
+    scene: s03_throw
+    t: [65.7, 10.7]        # est (9.2 voice + 1.5 hold)
+    vo: "But it never stops. /0.2 So every moment, it moves [forward], / and falls [a little]. /0.3 [Forward, and down.] /0.2 [Forward, and down.] /0.3 That makes [a circle]."
+    intent: "The mechanism: a straight step forward, a small drop back onto the circle, repeated, becomes the orbit."
+    composition: {STAGE: "the Moon left of CORE, its forward steps running right-down, gold drops toward the Earth (off-frame lower-left)", CAPTION: "kit"}
+    set: "Moon at ~55 deg, moving; arrows riding; orbit bright."
+    camera: >-
+      @0.0-1.5 ('But it never stops'): move to the STEP framing, ease_in_out_cubic: phi 80, theta
+      -90, zoom 0.75 -> 1.2, fd 30, pin = the Moon -> (-1.6, 1.2). @1.5-7.7 TRACK the Moon: pin
+      follows the Moon's position with 0.4 s lag (linear, eased ends) so each new step starts
+      left of CORE. @7.7-9.2 PULL BACK on 'a circle': zoom 1.2 -> 0.62, pin Earth centre ->
+      (-0.6, -2.4), ease_in_out_cubic landing on 'circle'. Hold: zoom 0.62 -> 0.6 (linear).
+    motion:
+      - "cue 'never stops' @0.5: the Moon keeps gliding; the orbit dims to 0.35 (focus on the steps); the riding arrows fade (0.3 s)"
+      - "[forward] @3.5: STEP 1 forward: a mint DASHED straight line (dash 0.22, gap 0.14, r 0.03) draws from the Moon along the tangent, length 3.0 (0.35 s), and the Moon slides along it (0.45 s ease_in_out)"
+      - "[a little] @4.6-5.4: STEP 1 down: a gold arrow draws from the line's end toward the Earth's centre, length 0.5 (0.2 s), and the Moon drops along it onto the (dim) circle (0.3 s ease_in_quad); step lines stay at 0.6"
+      - "[Forward, and down.] @5.4-6.5: STEP 2, same pair, 'Forward' @5.4 / 'down' @6.1"
+      - "[Forward, and down.] @6.5-7.7: STEP 3, 'Forward' @6.5 / 'down' @7.2; the three step pairs now form a visible polygon hugging the circle"
+      - "[a circle] @8.5-9.2: the cyan orbit relights 0.35 -> 1.0 with a bright sweep running through every step vertex (0.7 s): the steps sit on the circle"
+    hold:
+      seconds: 1.5
+      plays: "@9.2-10.7: the steps continue, SMALLER AND FASTER: forward lengths 2.0, 1.4, 1.0, 0.7, 0.5, 0.35, 0.25, 0.18 ... with step times 0.5 -> 0.08 s; their opacity falls with their size (dashes and gold drops blur into a shimmer on the line) until the Moon glides smoothly on the cyan orbit; @10.4 the mint sideways and gold pull arrows grow back onto the Moon (0.3 s)."
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [mint dashed forward steps, gold drop arrows]
+    exit: ["step lines: fade as they shrink in the hold (all gone by the end)", "riding arrows: out at 'never stops', back at the end of the hold"]
+    transition_in: "continuous."
+    transition_out: "Moon at ~ -40 deg on the smooth orbit with its arrows."
+    sfx: "a soft tick per forward step and a lower tock per drop; in the hold the ticks accelerate into a whirr that resolves into a sustained tone"
+    music: "pulse locks to the steps (step = beat); the hold accelerates and resolves on the smooth orbit"
+    hero_moment: false
+    risks: "Steps are exaggerated (3.0 forward, 0.5 drop on r 8.8; ~19 deg per step) for legibility: never labelled with distances. Tracking camera + per-frame step tubes: keep <= 3 rebuilds per frame (pre-build each step tube, reveal by moving the Moon; only the drawing one rebuilds)."
+    why: "The core 'why doesn't it fall straight down' answer the user asked for, built by repetition until the circle appears."
+    built: "Forward-and-down steps: mint dotted forward lines + gold dotted drops on the words, then smaller and faster in the hold; the dotted orbit relights on 'circle'."
+
+  - beat: B03.12
+    scene: s03_throw
+    t: [76.4, 2.7]         # est
+    vo: "It keeps falling, /0.2 and [it keeps missing]."
+    intent: "The big picture: the whole orbit, the Moon gliding round, falling and missing."
+    composition: {STAGE: "the whole orbit (diameter 17.6) around a small Earth, Moon gliding round", CAPTION: "kit"}
+    set: "Moon at ~ -40 deg with arrows; orbit bright."
+    camera: "@0.0-1.5 PULL BACK to the full orbit, ease_in_out_cubic: phi 80 -> 74, theta -90, zoom 0.6 -> 0.33, pin Earth centre -> (-0.52, 0.6) (orbit spans x -3.5..2.4). @1.5-2.7 hold framing; then B04.1 pushes back in."
+    motion:
+      - "cue 'keeps falling' @0.3-1.2: the gold pull arrow pulses twice (in step with 'keeps' and 'falling')"
+      - "[it keeps missing] @1.5-2.7: the Moon GLIDES clockwise round the bottom, left side and up to the top of its orbit (from -40 deg round to 90 deg, 230 deg in 2.7 s, ease_in_out), a short cyan comet trail behind it; it sweeps past under the Earth (missing); the arrows fade (@1.8-2.4); it eases to rest exactly above the Earth (a = 90 deg, (0, 0, 8.8))"
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [cyan comet trail]
+    exit: ["riding arrows (fade on 'missing')", "comet trail (fades as the Moon slows)"]
+    transition_in: "continuous."
+    transition_out: "Moon parked at the top of its orbit, directly above the Earth's top (where the apple marker will appear)."
+    sfx: "a long swoosh around the orbit, panned left -> right"
+    music: "S03's pulse resolves; a short tail"
+    hero_moment: false
+    risks: "Script SHOT says 'once round the full orbit': it travels 230 deg (round the bottom to the top) so S04 can start with the Moon above the apple; reads as a full sweep. At zoom 0.33 the Moon is ~40 px across: fine for a wide."
+    why: "Puts the whole idea in one picture before switching to the evidence."
+    built: "Pull back to the whole orbit; the Moon glides round to the top of its orbit (a = 90)."
+
+  # ───────────────────────────── S04 · Same pull (s04_check) ─────────────────────────────
+  - beat: B04.1
+    scene: s04_check
+    t: [79.1, 5.2]         # est (4.2 voice + 1.0 hold)
+    vo: "But is it [the same pull] as the apple's? /0.3 Newton [checked]."
+    intent: "Join the apple and the Moon with the same gold line as in B02.3: the question, now in space."
+    composition: {TOP: "Moon", STAGE: "Earth low with a glowing apple marker on top; the gold dashed line up to the Moon", CAPTION: "kit"}
+    set: "Space; Moon at (0, 0, 8.8); apple marker (W.apple model, r 0.16, red, waxy, with a soft red glow ring) hidden on the Earth's top at (0, 0, 1.6)."
+    camera: "@0.0-1.2 PUSH IN, ease_in_out_cubic landing on 'same pull': phi 74 -> 80, zoom 0.33 -> 0.62, pin Earth centre -> (-0.52, -2.6) (Earth top at y -1.6, Moon at y ~2.9). Hold: zoom 0.62 -> 0.66 (linear)."
+    motion:
+      - "cue 'But is it' @0.3: the apple marker rises out of the Earth's top (0.3 s, ease_out_back) with a red glow ring rippling out across the surface: 'the orchard is here'"
+      - "[the same pull] @1.2-2.3: apple and Moon both glow (red ring / bone-white ring pulse together); the gold DASHED line (same style as B02.3: dash 0.5, gap 0.38, r 0.03 / zoom) draws from the apple straight up to the Moon (0.9 s)"
+      - "cue 'as the apple's' @2.3-3.1: the dashes flow upward (0.6 u/s)"
+      - "[checked] @3.6-4.2: two muted ruler end-ticks snap on at the apple and at the Moon (r 0.012, 0.2 s each, a tick sound each): something is about to be measured"
+    hold:
+      seconds: 1.0
+      plays: "@4.2-5.2: anticipation; music pulls back. @4.3 the dash flow slows to a stop; @4.7 the apple marker's glow and the Moon's rim breathe once together; the Earth keeps turning."
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [apple marker, gold dashed line (space), ruler end-ticks]
+    exit: []
+    transition_in: "continuous from B03.12."
+    transition_out: "both ends lit, line still."
+    sfx: "a soft 'pop' for the apple marker; a rising gold ping as the line reaches the Moon; two small ticks on 'checked'"
+    music: "pulls back to a single held note for the hold"
+    hero_moment: false
+    risks: "The apple marker is wildly oversized on the stylised Earth: it is a marker (never presented as scale)."
+    why: "Returns the thread (the dashed question line) so 'same pull' is a visual rhyme with B02.3."
+    built: "s04_check: apple marker (a real apple, stylised size) pops on top of the Earth on 'apple's'; a gold dotted line apple -> Moon on 'same pull', pulses on 'checked'."
+
+  - beat: B04.2
+    scene: s04_check
+    t: [84.3, 5.8]         # est
+    vo: "The Moon is so far away, / Earth's pull up there is [thousands of times weaker]."
+    intent: "The pull reaching the Moon is real but very weak: a fat arrow becomes a thread."
+    composition: {STAGE: "fat gold arrow at the apple (bottom), its copy climbing the line, a hair-thin arrow at the Moon (top)", CAPTION: "kit"}
+    set: "As B04.1."
+    camera: "Static framing with a slow linear drift up the line: pin Earth centre screen y -2.6 -> -2.9, zoom 0.66 -> 0.7 (the Moon end gains size for the thinning)."
+    motion:
+      - "cue 'The Moon' @0.2: a FAT gold arrow (a bundle of 40 strands r 0.011 packed into r 0.07, length 0.7) slams onto the apple pointing down into the Earth (0.25 s, ease_out_back)"
+      - "cue 'so far away' @0.8-2.3: a copy of the bundle lifts off and travels UP the dashed line to the Moon (1.5 s, ease_in_out_cubic): the distance is felt as travel"
+      - "cue 'Earth's pull up there' @2.3-4.2: the copy turns at the Moon to point down at the Earth and settles"
+      - "[thousands of times weaker] @4.2-5.8: the copy THINS: strands peel away one after another and drift off as gold dust (fading 0.6 s each), the bundle radius 0.07 -> 0.012, length 0.7 -> 0.35, until ONE hair-thin strand remains (1.2 s); the fat arrow at the apple pulses once beside it for comparison"
+    light: "space rig."
+    media: "none"
+    overlays: "none"
+    enter: [fat gold bundle arrow (apple), its travelling copy (Moon)]
+    exit: ["gold dust (fades)"]
+    transition_in: "continuous."
+    transition_out: "fat arrow at the apple, hair at the Moon."
+    sfx: "a heavy 'thump' for the fat arrow; airy glide up the line; a dry rustle of shedding strands"
+    music: "low strings descend as the arrow thins"
+    hero_moment: false
+    risks: "The hair (r 0.012 at zoom 0.7 ~2 px) is thinner than the 5 px rule on purpose; bloom keeps it visible: check on a phone. 40 strands = 40 tubes (static, translated); shedding = opacity + translate only."
+    why: "M1/M2 without numbers: 'thousands of times weaker' becomes a bundle that sheds to one strand."
+    built: "Gold dotted pull arrows at the apple (long) and at the Moon (shrinks to a stub on 'thousands of times weaker')."
+
+  - beat: B04.3
+    scene: s04_check
+    t: [90.1, 3.0]         # est (1.5 voice + 1.5 hold)
+    vo: "So in [one second],"
+    intent: "Split the tall frame: left the apple in the orchard, right the Moon in space. First the apple's one second."
+    composition: {TOP: "left: '1 second' + dial; right: dimmed", STAGE: "left panel: TA at the top of a 0-5 m ruler beside the tree; right panel: the Moon (dim)", CAPTION: "kit"}
+    set: >-
+      Left panel image sequence (orchard, S04ApplePanel camera phi 92, theta -100, zoom 1.0, fd 12,
+      pin (1.2, -0.8, 2.6) -> (0, 0.4), house ON): TA held at (1.25, -1.1, 4.9) on the tall limb,
+      muted 0-5 m ruler at x 1.7 with a tick each metre. Right: live space.
+    camera: >-
+      Right (live space) @0.0-1.0: the space camera re-pins onto the Moon and flattens into the
+      diagram, ease_in_out_cubic: phi 80 -> 90, theta -90, fd 30 -> 200, zoom 0.7 -> 1.0, pin Moon
+      (0, 0, 8.8) -> (0.75, 2.72) (HeroS04 right panel; the Earth limb glows at the panel bottom).
+      Left: the panel's own camera is static (pre-rendered).
+    motion:
+      - "cue 'So' @0.0-0.6: SPLIT: the orchard panel slides in from the left (left edge x -8 -> -4, ease_out_quart 0.6 s) with a thin highlight split rule (#FFF3D6 50 %, 3 px) at its right edge, x 0; the space view slides right with it; the apple marker, dashed line and arrows leave downward with the Earth"
+      - "[one second] @0.8-1.5: '1 second' (white, 46 px, halo) sets at (-2.0, 4.6) and a 1-second dial (muted ring r 0.4, one white hand at 12) draws under it at (-2.0, 3.6); the right panel dims to 0.35"
+    hold:
+      seconds: 1.5
+      plays: "@1.5-3.0, silent except one tick: @1.8 TA's stem snaps and TA FALLS in real time from 4.9 m to the ground in 1.0 s (cyan trail behind), the dial's hand sweeping exactly one turn with it; as it passes each metre the ruler tick lights (5 ticks, bottom ones last); @2.8 it lands: thud + the clock's single tick."
+    light: "left: orchard rig (pre-rendered); right: space rig."
+    media: "none"
+    overlays: "'1 second' title, 1-second dial (left TOP); split rule"
+    enter: [left orchard panel (TA, ruler, cyan fall trail), split rule, '1 second', 1-second dial]
+    exit: ["apple marker, space dashed line, bundle arrows (leave the frame with the Earth, then retired)"]
+    transition_in: "continuous from B04.2 (the space view slides right)."
+    transition_out: "TA on the ground, ruler lit."
+    sfx: "a soft slide for the split; the hold: only the fall's air and ONE clock tick + thud at the landing"
+    music: "music holds a single quiet note under the silent second"
+    hero_moment: false
+    risks: "TA starts above the canopy top (4.3 m): needs the tall limb (set) so it doesn't float. Pre-rendered panel frames must cover the fall at 60 fps."
+    why: "M3: a real-time second the viewer can feel, counted on a ruler."
+    built: "The orchard panel wipes across the full frame, the camera cuts to the near-ortho diagram behind it, the panel narrows to the left half; '1 second' / '1 minute' titles. Panel = pre-rendered frames (board/heroes.py S04LeftAnim -> build/s04_panel)."
+
+  - beat: B04.4
+    scene: s04_check
+    t: [93.1, 2.3]         # est
+    vo: "the apple falls [about five metres]."
+    intent: "Measure the apple's drop: about 5 m."
+    composition: {STAGE: "left panel: ruler + gold 5 m bracket + '5 m'", CAPTION: "kit"}
+    set: "TA at the bottom of the ruler; ticks lit."
+    camera: "left: static (panel); right: static diagram (dim)."
+    motion:
+      - "cue 'falls' @0.6: the cyan fall line re-glints top -> bottom (0.3 s)"
+      - "[about five metres] @1.2-2.3: the ruler's ticks count up 1-2-3-4-5 bottom -> top (0.08 s apart, a soft tick each) and the gold 5 m BRACKET draws top -> bottom beside the ruler (x 1.55, from 4.9 to 0.02 m, r 0.03, caps r 0.022; 0.5 s); '5 m' (gold, 52 px, halo) pops at (-0.75, 0.25) (ease_out_back)"
+    light: "unchanged."
+    media: "none"
+    overlays: "'5 m' gold lettering (left)"
+    enter: [gold 5 m bracket (left), "'5 m' (left)"]
+    exit: []
+    transition_in: "continuous."
+    transition_out: "left panel complete; focus moves right."
+    sfx: "five rising soft ticks then a gold 'ding' on the bracket"
+    music: "a two-note motif (the '5 m' motif) that will repeat in B04.6"
+    hero_moment: false
+    risks: "Bracket in the panel is 3D (pre-rendered) so it exists in the live orchard after the B04.7 swap; '5 m' is 2D lettering pinned at the same place."
+    why: "Show, then measure: the ticks count before the number appears."
+    built: "Left: the apple's real 1 s fall from 5 m with gold dots, then the gold dimension line grows; '5 m'."
+
+  - beat: B04.5
+    scene: s04_check
+    t: [95.4, 3.9]         # est (1.9 voice + 2.0 hold)
+    vo: "And in [one whole minute],"
+    intent: "Now the Moon's minute: a straight line it would follow, and the path it really takes, peeling away and down."
+    composition: {TOP: "right: '1 minute' + 60-tick dial", STAGE: "right panel: the Moon, mint dashed straight line, cyan path bending down", CAPTION: "kit"}
+    set: >-
+      Right panel diagram (world x/z = screen x/y at fd 200): Moon at screen (0.75, 2.72) r 0.44.
+      Compressed from HeroS04 to clear the button rail: path end / bracket at x 2.35 (was 3.25),
+      parabola y = 2.72 - 1.92 (x - 0.75)^2.
+    camera: "right: static diagram camera (phi 90, theta -90, fd 200, zoom 1.0); slight push zoom 1.0 -> 1.03 over the hold (linear)."
+    motion:
+      - "cue 'And in' @0.0-0.5: the left panel dims to 0.5 (still legible); the right panel undims to 1.0"
+      - "[one whole minute] @0.6-1.9: '1 minute' (white, 46 px, halo) sets at (2.0, 4.6) and a 1-minute dial (muted ring r 0.4 with 60 small tick marks) draws under it at (2.0, 3.6); the mint DASHED straight line draws from the Moon to the right along its tangent at y 2.72 to x 2.9 (0.6 s): where it would go"
+    hold:
+      seconds: 2.0
+      plays: "@1.9-3.9: the clock races round: the hand sweeps one turn in 2.0 s and its 60 ticks light one by one (countable seconds); the Moon starts along the straight line, then PEELS OFF it and drops along the cyan path (x linear in time, y falling quadratically = honest uniform fall), the cyan path drawing behind it; at 3.9 the Moon sits at the path end (2.35, -2.2) under the end of the dashed line."
+    light: "space rig (right)."
+    media: "none"
+    overlays: "'1 minute' title + 60-tick dial (right TOP)"
+    enter: ['1 minute', 1-minute dial, mint dashed straight line, cyan bent path]
+    exit: []
+    transition_in: "continuous."
+    transition_out: "Moon at the bottom of its bent path."
+    sfx: "a fast run of 60 tiny ticks accelerating under the hold"
+    music: "music re-enters under the racing clock with a tense ostinato"
+    hero_moment: false
+    risks: "Deliberately exaggerated bend (the real minute's drop is invisible on this scale): the diagram never claims scale. Moon at x 2.35 with r 0.44 overlaps the rail by ~0.27 u: acceptable for a moving object, re-check."
+    why: "M3, part 2: the would-go line makes 'falls' measurable for the Moon."
+    built: "Right: mint dotted 'would-go' line on 'whole'; the Moon's minute (sideways ~ t, drop ~ t^2) with cyan dots behind it."
+
+  - beat: B04.6
+    scene: s04_check
+    t: [99.3, 2.7]         # est
+    vo: "the Moon falls [about five metres too]."
+    intent: "The payoff: the Moon's minute-drop is drawn the same height as the apple's second-drop."
+    composition: {TOP: "'1 second' | '1 minute'", STAGE: "HeroS04: two gold 5 m brackets level across the split", CAPTION: "kit"}
+    set: "Moon at the path end; left panel at 0.5."
+    camera: "static both panels; on 'too' a 2 % push on the right (zoom 1.03 -> 1.05, ease_out_quart)."
+    motion:
+      - "cue 'falls' @0.8: the cyan path re-glints from the Moon's start to its end (0.3 s)"
+      - "[about five metres too] @1.2-2.7: the gold 5 m BRACKET draws top -> bottom at x 2.35 from the dashed line (y 2.72) down to the Moon's centre (y -2.2), 0.5 s, caps; '5 m' (gold, 52 px) pops at (1.25, 0.25), level with the left '5 m'; on 'too' (@2.3) the left panel undims and BOTH brackets pulse together (glow r x1.6, 0.3 s)"
+    light: "unchanged."
+    media: "none"
+    overlays: "'5 m' gold lettering (right)"
+    enter: [gold 5 m bracket (right), "'5 m' (right)"]
+    exit: []
+    transition_in: "continuous."
+    transition_out: "both brackets level: ready to join."
+    sfx: "the '5 m' two-note motif again (same pitch: they match) + PAYOFF HIT on 'too'"
+    music: "the '5 m' motif answered; a held breath"
+    hero_moment: true
+    risks: "Deviation from HeroS04: the still shows the Moon at the START of its bent path; here it has travelled to the END (it does the verb 'falls'), and the right-panel geometry is compressed 0.9 u left to clear the rail. Brackets must be pixel-level (same top and bottom y) across the split."
+    why: "The comparison is made with the eye, not arithmetic: same height, same gold."
+    built: "Right: gold dimension line grows on 'metres'; '5 m' on 'too'."
+
+  - beat: B04.7
+    scene: s04_check
+    t: [102.0, 6.9]         # est (5.4 voice + 1.5 hold)
+    vo: "[The numbers match.] /0.3 [Same pull.] /0.2 From the apple, [all the way to the Moon]."
+    intent: "The two marks become one line; the frame becomes one world; the gold pull line runs solid from the apple to the Moon (the B02.3 question, answered)."
+    composition: {TOP: "the orchard Moon disc (end)", STAGE: "join across the split, then the orchard: TA on the grass, solid gold line up to the Moon", CAPTION: "kit"}
+    set: "Split state from B04.6. Live orchard (identical to the panel's last image) ready behind, camera = panel camera with pin screen (-1.85, 0.4); Moon disc at canonical moon_dir() - 0.75 deg."
+    camera: >-
+      @0.0-1.9: static. @1.9-5.4 CRANE from the panel camera to the loop framing, ease_in_out_cubic
+      landing on 'Moon': phi 92 -> 94, theta -100 -> -106, zoom 1.0 -> 0.85, fd 12 -> 11, pin
+      (1.2, -0.8, 2.6) -> (0.5, -0.4, 2.6) with screen (-1.85, 0.4) -> (-0.32, 0.68). Hold: static.
+    motion:
+      - "[The numbers match.] @0.0-1.15: two gold horizontal lines draw from each bracket's top and bottom toward the split (0.5 s, from both sides), meeting at x 0 with a small spark: the two marks are joined into one figure across both panels; the two '5 m' slide in and merge into one '5 m' at (0, 0.25)"
+      - "[Same pull.] @1.15-1.9: ONE-FRAME SWAP of the left image for the live orchard (identical); the split rule dissolves (0.3 s) and the space panel WIPES OFF to the right (left edge x 0 -> 4.2, 0.7 s ease_in_out_cubic) revealing the orchard full-frame; the horizontal join lines and the merged '5 m', the dials and the '1 second' / '1 minute' titles fade (0.3 s); the gold bracket remains beside the ruler"
+      - "cue 'From the apple' @1.9-3.1: TA's red rim glows (pulse on 'apple'); the ruler fades (0.4 s)"
+      - "[all the way to the Moon] @3.1-5.4: the bracket's top bends over and becomes the pull line: a SOLID gold tube (r 0.03, glow) grows from TA along moon_dir() up past the canopy and through the sky to the Moon disc (2.0 s, ease_in_out_cubic), the bracket fading into it; it touches the disc on 'Moon' with a gold rim flash"
+    hold:
+      seconds: 1.5
+      plays: "@5.4-6.9, a held breath on the joined line: @5.6 and @6.3 a bright pulse travels up the line from the apple to the Moon (0.6 s each); the halo breathes; HA hangs on its branch above (unmoved)."
+    light: "orchard rig (live) from 'Same'."
+    media: "none"
+    overlays: "join lines + merged '5 m' (2D, gone by @1.9)"
+    enter: [gold join lines, live orchard, solid gold pull line (orchard)]
+    exit: ["space panel (wiped off; space world retired)", "left panel image (swapped)", "both brackets (one fades into the line, the right leaves with the space panel)", "dials, titles, ruler, '5 m'"]
+    transition_in: "continuous from the split."
+    transition_out: "orchard at zoom 0.85 in the loop framing, solid gold line apple -> Moon."
+    sfx: "a bright chime on 'match'; a warm whoosh as the panel wipes; a low swell up the line ending in a gold shimmer at the Moon"
+    music: "MUSIC LIFT on 'The numbers match' (full chord, strings), sustained through the hold"
+    hero_moment: false
+    risks: "The live/panel swap must be pixel-identical (same camera incl. the -1.85 screen shift, same light, house ON, same Moon drift offset): check a difference image in inspect. Line from TA (1.25, -1.1) along moon_dir must clear the trunk and canopy edge (it passes x ~1.5-2.4 m: verify)."
+    why: "M3 answered visually; the thread pays off: the dashed question line of B02.3 returns solid."
+    built: "Both '5 m' pulse on 'numbers'/'match'; on 'Same pull' the panel covers again, the camera cuts back to space and the panel wipes off left; the gold dots run from the apple all the way to the Moon. DEVIATION: ends in space (S05 crossfades into the orchard) instead of expanding the orchard panel."
+
+  # ───────────────────────────── S05 · Sting (s05_sting) ─────────────────────────────
+  - beat: B05.1
+    scene: s05_sting
+    t: [108.9, 5.0]        # est (ends at 113.9 = loop seam)
+    vo: "[That's gravity.] /0.3 The apple falls. /0.25 [The Moon falls too.] /0.4 [It just never lands.]"
+    intent: "Name it, then close the loop: the apple will fall, the Moon falls too, and never lands. The last frame becomes frame 0."
+    composition: {TOP: "Moon disc", STAGE: "HeroS01: tree, HA on its branch, TA in the grass", CAPTION: "kit"}
+    set: "Orchard from B04.7 (solid gold line apple -> Moon); HA on its branch; TA + two windfalls in the grass; Moon disc at canonical - 0.75 deg."
+    camera: "Linear push zoom 0.85 -> 1.0 over the whole beat (0.03/s), phi 94, theta -106, fd 11, pin (0.5, -0.4, 2.6) -> (-0.32, 0.68): ends EXACTLY on HeroS01 = frame 0 with the same velocity as B01.1."
+    motion:
+      - "[That's gravity.] @0.0-0.8: the solid gold line flares (brightness x1.6, 0.15 s) on 'gravity', then splits at its middle and retracts: the upper half into the Moon, the lower half into TA (0.6 s, ease_in_out_cubic); a short gold afterglow on both ends fades by @1.6"
+      - "cue 'The apple falls.' @0.8-1.9: HA dips on its stem (3 cm tug, a brief small gold flick arrow under it, 0.3 s) and a cyan light-streak runs down its future fall line HA -> L0 (0.4 s, fades 0.5 s)"
+      - "[The Moon falls too.] @1.9-3.5: a thin cyan orbit arc (the S03 orbit seen from the ground: a great-circle arc through the disc, opacity 0.6) sweeps across the sky through the Moon (draws 0.6 s, fades 0.8 s); a small gold flick arrow under the disc points down toward the horizon (0.4 s); the disc drifts along the arc (+0.75 deg over the beat, linear) toward its canonical position"
+      - "[It just never lands.] @3.5-5.0: the arc is gone by @4.2; the Moon keeps drifting (it does not land); on 'lands' (@4.8) HA's stem SNAPS and HA starts to fall in 0.26x slow motion: at the last frame it is 1.3 cm below its branch = frame 0"
+    light: "orchard rig, exactly S01's values; halo phase matched to frame 0."
+    media: "none"
+    overlays: "none"
+    enter: [cyan streak (brief), cyan sky arc (brief), gold flick arrows (brief)]
+    exit: ["solid gold pull line (retracts into both ends)", "all brief streaks/arcs/arrows (gone by @4.2)"]
+    transition_in: "continuous from B04.7's hold."
+    transition_out: "LOOP: last frame = S01 frame 0 (global.transitions.loop)."
+    sfx: "PAYOFF HIT on 'gravity' (low thump + bell, the biggest of the video); night ambience returns; a tiny stem snap on 'lands' (the same snap that frame 0 continues)"
+    music: "the opening motif returns, resolved and quiet; the last bar is cut to lead seamlessly into the first (loop-safe tail)"
+    hero_moment: true
+    risks: "Loop seam: camera velocity, HA position/velocity, Moon drift, halo phase and star twinkle phases must all match frame 0 (qa loop check). The cyan sky arc must not read as a trajectory 'to the ground': it is drawn as a wide arc high in the sky."
+    why: "Ends on the thesis in the opening image; 'never lands' over an apple just starting to fall makes the loop the punchline."
+    built: "s05_sting: crossfade into the orchard; 'apple falls': an apple (windfall W5, present in S01 too) drops from the limb tip with gold dots; 'Moon falls too': tilt to the Moon with a cyan dotted path across the sky; 'never lands': HeroS05 framing; a 1.6 s silent hold (scene code) settles exactly on S01's frame 0 with HA just letting go."

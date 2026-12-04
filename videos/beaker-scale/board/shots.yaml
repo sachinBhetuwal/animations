@@ -1,0 +1,274 @@
+# beaker-scale: THE shot plan (Gate C). Stills: board/lookdev.py (one class per frame named below).
+# Units: 1 = 3 cm, z up. cam = (phi, theta, zoom, look). t = [start, duration] s from board/beat_timings.json
+# (approved Puck take). "@12.3" = on the word spoken at that second.
+
+global:
+  quality_bar: >-
+    Lit PBR 3D in a real kitchen, real scanned/photo textures, a modelled human hand, no flat
+    backgrounds; every line has its own visible event; three media (3D, hand-drawn notebook,
+    real photo), each with one job.
+  media:
+    3d: "what happens: the finger, the scales, the drop"
+    notebook: "why it happens: hand-drawn pages (sketch.py), strokes drawn on in Build"
+    photo: "one real memory: floating in a pool (assets/media/photos, CC0)"
+    rule: "3D <-> page/photo by 0.35 s dissolve (calm-camera); never a hard cut into 2D"
+  environment: >-
+    Poly Haven studio_country_hall panorama as a soft-focus backdrop dome (pano_yaw -8) and light;
+    oak veneer table; bathroom (tiles, wall, skirting) only for B05.2's shoelace shot.
+  lighting:
+    golden: "S01-S03, B05.2 shoelaces, B06.1 opening: low warm spot from left, warm back rim, soft window-pane shadows painted on the table only"
+    night: "S04, S05, B06.1 scissors: one warm lamp pool, soft blue back edge, orange side edge, room nearly dark"
+    flare: "the answer (B05.1 from 'down'): warm burst aimed at the right glass, back rim up"
+    dynamic:
+      - "golden: the pane shadows drift 0.35 units/s across the table; key intensity breathes ±6% over 6 s"
+      - "guess holds: the lamp pool tightens (angle -18%) and everything but the readout/plaques dims 25% over 0.6 s"
+      - "@52.9 'So now try a harder one': golden -> night over 1.2 s (the room's lights go down, the lamp comes on)"
+      - "B04.2: the three plaques light one at a time as spoken"
+      - "@78.3 'down': night -> flare in 0.15 s, bloom 0.14 -> 0.22, eases back over 1.5 s"
+      - "last 0.6 s: night -> golden into frame 0 (loop)"
+  materials: >-
+    Glass: thin lathes, 0.07 alpha wall, painted highlight strips. Water: blue 0.2-0.3 alpha, bright
+    surface ring, surface level always horizontal. Steel ball: mirror colours sampled from the room
+    (world.chrome; recompute when the camera moves). Ping-pong: satin white. Thread: a fine twisted red
+    string with a knot at each end. Hand: MakeHuman mesh, painted skin and nails. Brass balance, brushed plates.
+  motifs:
+    amber: "the water's weight (+4 segments, weight arrow, push passed to the scale)"
+    cyan: "water pushing up"
+    red: "the thread (and the laces in the shoelace comparison)"
+    objects: "the finger (S01-S03, S06), the kitchen scale (S01-S03, S06), the two glasses (S04-S06)"
+  physics:
+    - "true size; glass 9 x 11 cm, water 9 cm, balls 4 cm"
+    - "finger 3 cm under: +4 g on the LCD and a 0.7 mm water rise (computed from the mesh)"
+    - "balance travel ±8 deg between stops; the steel ball stays still on its wire and stays under water"
+    - "never show the reading change or the beam move before its spoken reveal"
+  camera_language: >-
+    One move per beat, 1.2-2.5 s smooth ease, then hold while things happen. No fly-throughs
+    except the pull-back into the balance at S04. Angles change between beats (eye level, low side,
+    close). Hero stays above y 1330 px.
+  render_cost: >-
+    Static: backdrop, table, scale, balance, stand, hand meshes (transform only). Rebuilt per frame:
+    water surface while it moves, thread, arrows. Chrome colours only when the camera moves.
+    Draft per scene; one render at a time.
+
+beats:
+  - beat: B01.1
+    scene: s01_finger
+    t: [0.0, 3.47]
+    vo: "Dip your finger into a glass of water on a kitchen scale."
+    intent: "a thing you could do yourself, already happening"
+    composition: {STAGE: "finger above, glass, LCD 580 g", CAPTION: kit}
+    stills: [key_B01_1_a, key_B01_1_b, hero_s01]
+    camera: "key_B01_1_a -> key_B01_1_b (77,-90,0.85) -> (75,-82,1.12), 0.9 s to 3.4 s, smooth push and slight turn, lands on 'scale' @2.9"
+    motion:
+      - "[your finger] frame 0 the hand is already coming down: tip +1.9 -> +1.25 units over the beat, with a 1 mm tremor"
+      - "[kitchen scale] @2.6 the LCD wakes: digits flicker 0 -> 580 in 0.4 s; plate dips 1 mm and settles"
+      - "pane shadows drift; two small light glints run round the rim @1.4 'glass'"
+    light: golden
+    media: 3d
+    overlays: "580 g on the scale's LCD"
+    transition_out: "continuous camera"
+    sfx: "soft scale beep @2.9"
+    hero_moment: true
+    built: "motion preview (board/motion.py): the LCD stays on 580 and only its backlight flares on 'kitchen scale' (rolling digits would hint at an answer before the question); the plate does not dip"
+
+  - beat: B01.2
+    scene: s01_finger
+    t: [3.47, 3.16]
+    vo: "If you touch only water, does the number change?"
+    intent: "the question; eyes on the number"
+    stills: [key_B01_2_a]
+    camera: "(75,-82,1.12) -> (70,-90,1.5) look the LCD, 3.5 -> 5.2 s, lands on 'number' @5.5"
+    motion:
+      - "@4.4 'water' a ripple ring pulses once on the water surface under the fingertip"
+      - "[the number change] @5.4 finger stops 0.2 units over the water; LCD digits give one hopeful blink"
+      - "pause 0.6 s: only the LCD glows; pool tightens"
+    light: "golden; dim all but LCD 25%"
+    media: 3d
+    overlays: "LCD"
+
+  - beat: B02.1
+    scene: s02_guess
+    t: [6.63, 6.67]
+    vo: "Now, your hand is holding your finger up, and your finger never touches the glass, so the scale shouldn't feel a thing."
+    intent: "the wrong belief looks right; the viewer guesses"
+    stills: [key_B02_1_a, key_B02_1_b, hero_s02]
+    camera: "(70,-90,1.5) -> (84,-104,0.82) low side against the bright window 6.6 -> 8.2 s; then -> (83,-96,1.35) 9.0 -> 10.2 s"
+    motion:
+      - "[your hand] @7.5 the finger lifts to +0.7; a thin white line draws from fingertip up into the arm, arrowhead last @8.6 'up'"
+      - "[touches the glass] @9.4 line fades; fingertip rises to +1.75; double arrow stretches between tip and rim @9.6-10.1, a small gap tick on 'glass'"
+      - "'shouldn't feel a thing' @11.2 the camera eases onto the LCD; arrow fades"
+      - "pause 0.92 s (12.4-13.3): finger perfectly still; 580 g large; light pool tightens; one low heartbeat"
+    light: "golden; hold dims"
+    media: 3d
+    overlays: "LCD"
+    hero_moment: true
+
+  - beat: B03.1
+    scene: s03_why
+    t: [13.3, 6.08]
+    vo: "In goes your finger, and the number goes up. It stays up for as long as your finger is in there."
+    intent: "the belief breaks on screen"
+    stills: [key_B03_1_a, key_B03_1_b]
+    camera: "-> (78,-90,1.18) 13.3 -> 13.8 s, then still"
+    motion:
+      - "[In goes your finger] @13.8-14.8 finger dips from +0.5 to 3 cm under; splash ring; water rises 0.7 mm past a thin white mark of the old level"
+      - "[goes up] @15.4 LCD rolls 580 -> 584, a dark '+4' segment field appears; plate dips; light kicks 8% warmer"
+      - "'stays up' @16.7 finger bobs 3 mm twice; the number holds both times"
+    light: golden
+    media: 3d
+    overlays: "584 g and +4 in LCD segments"
+    sfx: "water plip @14.2, beep @15.4"
+
+  - beat: B03.2
+    scene: s03_why
+    t: [19.38, 13.27]
+    vo: "Here's why. Picture the spot your finger is taking up filled with water instead. That little blob of water wouldn't sink. It would just sit there, because the water around it is holding it up, with a push that exactly matches its weight."
+    intent: "the water around holds a finger-shaped bit of water by exactly its weight"
+    stills: [key_B03_2_a, key_B03_2_b, hero_s03]
+    camera: "-> (84,-90,1.68) eye level into the glass 19.4 -> 21.2 s; dissolve to the notebook @24.6; page push-in 1.00 -> 1.05 over the rest"
+    motion:
+      - "'the spot' @21.5 a bright outline traces the submerged fingertip"
+      - "[water] @23.5 the finger slides out upward; the outline fills with brighter water; LCD back to 580"
+      - "'wouldn't sink' @25.9 the blob sinks 2 mm as a feint and does not; settles"
+      - "dissolve @24.6-24.95 to the page: glass, water wash and blob already inked"
+      - "[the water around it is holding it up] @28.3 two small side arrows draw, then the big cyan arrow rises into the blob's underside, lands @29.5"
+      - "'exactly matches' @30.9 the amber weight arrow draws down to the same length; two short ticks mark the equal ends @32.0 'weight'"
+    light: golden
+    media: "3d -> notebook"
+    overlays: "arrows on the page"
+    sfx: "pencil strokes, soft pop on 'weight'"
+    hero_moment: true
+
+  - beat: B03.3
+    scene: s03_why
+    t: [32.65, 8.21]
+    vo: "Now put your finger back in that spot. The water around it can't tell the difference, so it pushes your finger up just as hard. That's why you feel lighter in a pool."
+    intent: "same spot, same push; you know this from the pool"
+    stills: [key_B03_3_a, key_B03_3_b]
+    camera: "page still; dissolve to the photo @39.0; slow push 1.00 -> 1.07 toward the face, 39.0 -> 40.9"
+    motion:
+      - "[your finger] @33.5 the drawn hand (traced from the 3D hand) slides down into the outline, replacing the blue shape: watercolour first, then ink, nail last; two ripple strokes on landing"
+      - "'can't tell' @36.0 the water wash ripples; the arrows do not move at all"
+      - "[pushes your finger up] @37.1 the cyan arrow thickens once, same length"
+      - "'pool' @40.2 dissolve landed: the floating photo; a water caustic shimmer passes over it"
+    light: "photo graded to match"
+    media: "notebook -> photo (CC0, Wikimedia/Unsplash)"
+    overlays: none
+    transition_out: "dissolve 0.35 s back to 3D"
+
+  - beat: B03.4
+    scene: s03_why
+    t: [40.86, 11.59]
+    vo: "And your finger pushes back down on the water, just as hard. The scale is under all that water, so the number climbs by the weight of that little blob. So it's that water's weight that shows up, not your finger's."
+    intent: "the push goes down to the scale: the number is the water's weight"
+    stills: [key_B03_4_a, key_B03_4_b]
+    camera: "(78,-90,1.08) look (-0.75,-0.8,2.75), arrives by 41.5, holds"
+    motion:
+      - "[down on the water] @42.4 amber arrow drives down from the fingertip; water surface shivers"
+      - "'scale is under' @44.9 a second amber segment travels down through the water to the plate, lands @45.6; plate dips 1 mm"
+      - "[the weight of that little blob] @47.4 the water blob lifts out beside the glass, same shape and size; amber thread of light runs from it to the +4 @48.4"
+      - "'water's weight' @49.7 blob and +4 pulse together twice"
+      - "'not your finger's' @51.3 the finger itself dims 30% and the blob stays bright"
+    light: golden
+    media: 3d
+    overlays: "+4 in LCD segments"
+    sfx: "tick on +4"
+
+  - beat: B04.1
+    scene: s04_glasses
+    t: [52.45, 18.51]
+    vo: "So now try a harder one. Two matching glasses with equal water sit on a balance that's held level. In the left one, a ping-pong ball is held under by a thread tied to the bottom. In the right one, a steel ball the same size hangs under water, on a wire from a stand beside the balance, never touching the glass."
+    intent: "set the puzzle so every difference is seen"
+    stills: [hero_s04, key_B04_1_a, key_B04_1_b]
+    camera: >-
+      @52.9 the one fly move: the kitchen scale slides out left as the camera pulls back to the balance
+      (79,-90,0.73) by 55.6; -> left close (82,-104,1.25) 58.9 -> 60.4; -> low right (86,-70,0.98)
+      63.2 -> 65.0; back to the wide by 70.0
+    motion:
+      - "[Two matching glasses] @55.2 the glasses are set down one after the other, water sloshing level @56.3; a faint equal-level line crosses both"
+      - "'held level' @58.2 the hand arrives and steadies the left plate"
+      - "[ping-pong ball] @60.1 ball tugs upward twice on its thread; 'tied to the bottom' @62.0 knot glints"
+      - "[steel ball] @64.4 it is lowered on the wire into the right glass, ripple rings; swings once"
+      - "'stand beside the balance' @67.9 a rim of light runs down the stand to its foot on the table"
+      - "'never touching' @69.2 steel ball sways without meeting the wall"
+    light: "golden -> night 52.9-54.1"
+    media: 3d
+    overlays: none
+    sfx: "lamp click @52.9, glass set-downs, soft water"
+    hero_moment: true
+
+  - beat: B04.2
+    scene: s04_glasses
+    t: [70.96, 5.61]
+    vo: "Let go of the balance, and which happens: left side down, right side down, or does it stay level?"
+    intent: "commit to a guess"
+    stills: [key_B04_2_a, key_B04_2_b]
+    camera: "(78,-91,0.64) look (-0.7,0,3.4) by 71.5, holds"
+    motion:
+      - "[left side down] @73.3 a ghost beam dips left; LEFT plaque lights"
+      - "[right side down] @74.3 ghost dips right; RIGHT lights"
+      - "[does it stay level] @75.3 ghost levels; LEVEL lights; the real beam never moves"
+      - "pause 0.8 s: hand on the plate trembles; all three plaques breathe; pool tightens"
+    light: night
+    media: 3d
+    overlays: "LEFT / LEVEL / RIGHT brass plaques on the base"
+    sfx: "three wood ticks, one heartbeat"
+
+  - beat: B05.1
+    scene: s05_answer
+    t: [76.57, 12.79]
+    vo: "The steel side goes down. It's your finger all over again. The water pushes up on that ball with the weight of a ball of water that size, and the ball pushes down on the water just as hard, while the wire holds the rest of the ball's weight."
+    intent: "the answer, then it is the finger again"
+    stills: [key_B05_1_a, key_B05_1_b, hero_s05]
+    camera: "still through the drop; -> (82,-85,0.86) look the right glass 79.1 -> 80.6"
+    motion:
+      - "@76.9 fingers open and lift away; beam starts to move only now"
+      - "[steel side] @77.2-78.3 right side falls to its stop, accelerating; bounce once; water sloshes and levels; RIGHT lights"
+      - "'finger all over again' @79.3 a small finger outline flashes round the steel ball"
+      - "[weight of a ball of water] @82.3 a water ball of the same size slides out from the steel ball and back"
+      - "[pushes down on the water] @85.0 cyan arrow into the ball @81.5, amber arrow down into the glass @85.3, equal length"
+      - "'wire holds the rest' @87.5 the wire brightens and tightens with a twang"
+    light: "night -> flare @78.3"
+    media: 3d
+    overlays: "RIGHT plaque lit"
+    sfx: "thunk on the stop @78.3, shimmer"
+    hero_moment: true
+
+  - beat: B05.2
+    scene: s05_answer
+    t: [89.36, 18.83]
+    vo: "On the left, the ball, the thread and the water are all inside one glass, with nothing outside the glass holding them. So all that pushing and pulling cancels out. It's like standing on a bathroom scale and pulling up on your own shoelaces: the number won't budge. So the only extra on that side is the ping-pong ball itself, which weighs almost nothing."
+    intent: "inside one closed glass nothing can add weight but the things themselves"
+    stills: [key_B05_2_a, key_B05_2_b, key_B05_2c_a]
+    camera: "push to the left glass 89.4-90.8; dissolve to page @90.8; dissolve to bathroom @98.2 (low front, slow push); dissolve to the balance @102.9 (79,-90,0.7)"
+    motion:
+      - "[inside one glass] @92.4 on the page: ball, thread, water inked in turn @90.5-91.7; one loop drawn round the whole glass"
+      - "'nothing outside' @93.7 a hand outline sketched outside the loop is scribbled out"
+      - "[cancels out] @96.8 the two equal red thread arrows (drawn @95.8 'pushing', @96.4 'pulling') get struck through"
+      - "[pulling up on your own shoelaces] @99.8 two clenched fists (thumbs inward) grab the laces and heave hard twice: laces snap taut, a thin white up-arrow beside each fist, forearms tremble, heels strain"
+      - "'won't budge' @101.8 the 154 lb LCD blinks and does not change"
+      - "@103.7 'extra' a wobbling drop of water (world.water_ball) rises above the right glass and a ping-pong ball above the left"
+      - "[ping-pong ball] @105.2 the ping-pong ball glows; 'almost nothing' @107.4 it bobs like a feather while the water ball sags its side"
+    light: "flare -> golden (bathroom) -> night"
+    media: "notebook -> 3d bathroom -> 3d balance"
+    overlays: "154 lb on the bathroom scale's LCD"
+    sfx: "pencil scratches, lace creak, light ping"
+
+  - beat: B06.1
+    scene: s06_end
+    t: [108.19, 9.04]
+    vo: "Don't believe me? Put a glass on your kitchen scale and see. Then tell me: if we cut the ping-pong ball's thread before letting go, which side goes down?"
+    intent: "try it, then argue in the comments"
+    stills: [key_B06_1_a, key_B06_1_b, hero_s06]
+    camera: "kitchen (73,-100,1.0) by 108.8; dissolve @111.3 to the balance close (75,-93,1.85) looking slightly down into the left glass; -> frame 0 on the last 0.6 s"
+    motion:
+      - "[kitchen scale] @109.8 the finger dips again; 580 -> 584 +4"
+      - "[cut the ping-pong ball's thread] @112.3-113.4 the small scissors, held level and wholly inside the glass, swim in from the left until the thread stands between the open blades; they hover, never close"
+      - "'before letting go' @113.8 the hand steadies the plate again, beam level"
+      - "'which side goes down' @115.4 LEFT and RIGHT plaques blink alternately; no answer"
+      - "@116.6-117.23 dissolve to frame 0 (hand above the glass, golden), loop"
+    light: "golden -> night -> golden"
+    media: 3d
+    overlays: "LCD; plaques"
+    sfx: "beep, tiny snip-snip with no cut"
+    hero_moment: true

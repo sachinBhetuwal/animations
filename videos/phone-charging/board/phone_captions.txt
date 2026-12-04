@@ -1,0 +1,29 @@
+hero_s01: last 20 percent take?
+hero_s02: between those carbon layers.
+hero_s03: squeeze past the crowd
+hero_s04: growing tiny metal spikes
+hero_s05: only as fast as they can
+key_B01.1_a: Plug a dead phone in,
+key_B01.1_b: last 20 percent take?
+key_B01.2_a: just a few more minutes.
+key_B01.2_b: almost as long as the first 80
+key_B02.1_a: bigger laptop charger
+key_B02.1_b: pouring water in a glass.
+key_B02.2_a: thin layers of carbon,
+key_B02.2_b: a giant parking garage.
+key_B02.3_a: billions of lithium ions
+key_B02.3_b: between those carbon layers.
+key_B03.1_a: every spot is wide open.
+key_B03.1_b: first open spot it reaches.
+key_B03.2_a: hits 80 percent,
+key_B03.2_b: four out of five spots taken
+key_B03.3_a: squeeze past the crowd
+key_B03.3_b: empty spots deep in the back
+key_B04.1_a: force them in at full speed
+key_B04.1_b: squeeze inside fast enough.
+key_B04.2_a: turn into raw lithium metal,
+key_B04.2_b: growing tiny metal spikes
+key_B05.1_a: your phone backs off the flow
+key_B05.1_b: only as fast as they can
+key_B05.2_a: stopping at 80 percent
+key_B05.2_b: the slower it has to go.

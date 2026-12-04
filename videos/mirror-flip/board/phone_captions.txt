@@ -1,0 +1,6 @@
+hero_s01: and it comes out backwards.
+hero_s02: upside down, or normal?
+hero_s03: It's upside down.
+hero_s04: it reads perfectly normally.
+hero_s05: front to back.
+hero_s06: who turned around

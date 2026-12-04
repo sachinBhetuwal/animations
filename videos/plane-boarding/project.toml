@@ -1,0 +1,45 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "plane-boarding"
+title = "Back-to-front boarding is one of the slowest"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"    # Puck, picked by the user 2026-11-29 from a 4-voice audition (sound/audition/)
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["random", "faster", "wait", "together", "twice", "order"]   # drawn in gold (picked at Gate C, 2026-11-29)
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-29 (angle 1: the race)"
+B_script = "approved 2026-11-29 (draft 3, Gemini Puck fast Shorts style, sound/voice_take/take.wav trimmed to 70.0 s)"
+C_storyboard = "approved 2026-11-29 (2D stills; user: \"Build all scenes\", hook motion preview and video-review skipped)"
+E_final = "delivered 2026-11-29 (user: \"if it's ready, put it in right place, generate cover\"; cover approved: \"Cover is good\"; review e1 FAIL points not fixed)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)

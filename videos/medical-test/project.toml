@@ -1,0 +1,46 @@
+[video]
+slug = "medical-test"
+title = "Your test came back positive. Are you sick?"
+length_seconds = [60, 120]
+max_seconds = 120
+format = "9:16"
+
+[voice]
+backend = "gemini"
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+
+[captions]
+style = "glass"
+keywords = ["positive", "99%", "right?", "everyone", "one", "9%", "90%", "rare"]
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]
+fps = 30
+preset = "slow"
+crf = 16
+
+[cover]
+poster = "board/poster.png"   # board/thumb.py + thumb_letter.py ("99% SICK?"), approved 2026-12-01
+
+[metadata]
+titles = ["99% accurate test says positive. Are you sick?", "Your test came back positive. Now what?",
+          "Can you guess what a positive test means?"]
+description = """A rare disease, a 99% accurate test, and your result says positive. Make your guess before the video answers it.
+
+The numbers are a simple illustration, not a description of any real test. If you have a result of your own, talk to your doctor about it."""
+instagram = """Your test says positive, and the test is 99% accurate. Guess your chances first, then watch. What did you pick?"""
+hashtags = ["#health", "#probability", "#shorts"]
+music_credit = "Original soundtrack made for this video (no credit required)."
+
+[gates]
+A_research = "approved 2026-12-01"
+B_script = "approved 2026-12-01"
+C_storyboard = "approved 2026-12-01"
+E_final = "approved 2026-12-01 (video and cover)"

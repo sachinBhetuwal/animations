@@ -1,0 +1,258 @@
+# Sampled SFX cues (kit.mix [mix] sfx_cues). Kenney packs, CC0 (assets\\LICENSES.md).
+# Edited per sound\\sound_design.md (2026-11-21): music owns So/hides/music/B05.2; hook pulses rise; B07.1 echoes the hook.
+
+[[cue]]
+beat = "B01.1"
+word = "mountain"
+offset = -0.05
+file = "RPGsounds_Kenney/OGG/footstep04.ogg"
+gain = -9.0
+rate = 0.7
+[[cue]]
+beat = "B01.1"
+word = "four"
+offset = 0.0
+file = "RPGsounds_Kenney/OGG/footstep02.ogg"
+gain = -10.0
+rate = 0.85
+[[cue]]
+beat = "B01.1"
+word = "four"
+offset = 0.42
+file = "RPGsounds_Kenney/OGG/footstep05.ogg"
+gain = -10.0
+rate = 1.0
+[[cue]]
+beat = "B01.1"
+word = "four"
+offset = 0.84
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -9.0
+rate = 1.2
+[[cue]]
+beat = "B02.1"
+offset = 0.0
+file = "kenney_interfaceSounds/Audio/maximize_004.ogg"
+gain = -13.0
+rate = 0.75
+[[cue]]
+beat = "B02.1"
+word = "random"
+file = "RPGsounds_Kenney/OGG/chop.ogg"
+gain = -10.0
+[[cue]]
+beat = "B02.1"
+word = "height"
+file = "RPGsounds_Kenney/OGG/chop.ogg"
+gain = -12.0
+rate = 1.2
+[[cue]]
+beat = "B02.2"
+word = "static"
+file = "kenney_interfaceSounds/Audio/glitch_002.ogg"
+gain = -9.0
+[[cue]]
+beat = "B02.2"
+word = "hills"
+file = "kenney_interfaceSounds/Audio/error_004.ogg"
+gain = -11.0
+[[cue]]
+beat = "B02.3"
+word = "similar"
+file = "kenney_interfaceSounds/Audio/scroll_003.ogg"
+gain = -11.0
+[[cue]]
+beat = "B02.3"
+word = "heights"
+edge = "end"
+file = "kenney_interfaceSounds/Audio/confirmation_001.ogg"
+gain = -12.0
+[[cue]]
+beat = "B03.1"
+word = "ken"
+offset = -0.1
+file = "kenney_interfaceSounds/Audio/open_002.ogg"
+gain = -11.0
+[[cue]]
+beat = "B03.2"
+word = "grid"
+file = "RPGsounds_Kenney/OGG/footstep07.ogg"
+gain = -11.0
+[[cue]]
+beat = "B03.2"
+word = "slope"
+file = "kenney_interfaceSounds/Audio/switch_003.ogg"
+gain = -11.0
+[[cue]]
+beat = "B03.3"
+word = "ramp"
+file = "kenney_interfaceSounds/Audio/pluck_001.ogg"
+gain = -11.0
+[[cue]]
+beat = "B03.4"
+word = "blend"
+file = "kenney_interfaceSounds/Audio/maximize_006.ogg"
+gain = -12.0
+[[cue]]
+beat = "B03.6"
+word = "zero"
+file = "kenney_interfaceSounds/Audio/tick_002.ogg"
+gain = -10.0
+[[cue]]
+beat = "B03.7"
+word = "award"
+file = "kenney_interfaceSounds/Audio/confirmation_004.ogg"
+gain = -9.0
+[[cue]]
+beat = "B04.1"
+word = "hills"
+file = "RPGsounds_Kenney/OGG/footstep03.ogg"
+gain = -10.0
+rate = 0.75
+[[cue]]
+beat = "B04.2"
+word = "add"
+file = "RPGsounds_Kenney/OGG/footstep06.ogg"
+gain = -10.0
+rate = 0.9
+[[cue]]
+beat = "B04.3"
+word = "add"
+file = "RPGsounds_Kenney/OGG/footstep08.ogg"
+gain = -10.0
+rate = 1.05
+[[cue]]
+beat = "B04.4"
+word = "rocks"
+file = "RPGsounds_Kenney/OGG/doorClose_2.ogg"
+gain = -9.0
+[[cue]]
+beat = "B04.7"
+word = "twice"
+file = "kenney_interfaceSounds/Audio/glass_002.ogg"
+gain = -11.0
+[[cue]]
+beat = "B05.1"
+word = "height"
+file = "kenney_interfaceSounds/Audio/maximize_008.ogg"
+gain = -11.0
+rate = 0.6
+[[cue]]
+beat = "B06.1"
+word = "overhang"
+offset = 0.55
+file = "kenney_interfaceSounds/Audio/error_006.ogg"
+gain = -9.0
+[[cue]]
+beat = "B06.2"
+word = "3d"
+file = "kenney_interfaceSounds/Audio/minimize_007.ogg"
+gain = -11.0
+rate = 0.7
+[[cue]]
+beat = "B06.2"
+word = "density"
+file = "kenney_interfaceSounds/Audio/select_004.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.3"
+word = "stone"
+file = "RPGsounds_Kenney/OGG/footstep09.ogg"
+gain = -9.0
+[[cue]]
+beat = "B06.3"
+word = "water"
+file = "kenney_interfaceSounds/Audio/drop_004.ogg"
+gain = -10.0
+[[cue]]
+beat = "B06.4"
+word = "ground"
+file = "RPGsounds_Kenney/OGG/doorClose_4.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.5"
+word = "cliffs"
+file = "RPGsounds_Kenney/OGG/creak2.ogg"
+gain = -13.0
+[[cue]]
+beat = "B06.6"
+word = "maps"
+file = "kenney_interfaceSounds/Audio/open_004.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.7"
+word = "continentalness"
+file = "kenney_interfaceSounds/Audio/select_001.ogg"
+gain = -12.0
+[[cue]]
+beat = "B06.7"
+word = "erosion"
+file = "kenney_interfaceSounds/Audio/select_002.ogg"
+gain = -12.0
+[[cue]]
+beat = "B06.7"
+word = "peaks"
+file = "kenney_interfaceSounds/Audio/select_003.ogg"
+gain = -12.0
+[[cue]]
+beat = "B06.8"
+word = "height"
+file = "kenney_interfaceSounds/Audio/switch_005.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.8"
+word = "steepness"
+file = "kenney_interfaceSounds/Audio/switch_006.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.8"
+word = "jaggedness"
+file = "kenney_interfaceSounds/Audio/switch_007.ogg"
+gain = -11.0
+[[cue]]
+beat = "B06.9"
+word = "jagged"
+file = "kenney_interfaceSounds/Audio/maximize_009.ogg"
+gain = -10.0
+rate = 0.65
+[[cue]]
+beat = "B06.9"
+word = "256"
+file = "kenney_interfaceSounds/Audio/confirmation_002.ogg"
+gain = -10.0
+[[cue]]
+beat = "B06.10"
+word = "octaves"
+file = "kenney_interfaceSounds/Audio/glass_004.ogg"
+gain = -11.0
+[[cue]]
+beat = "B07.1"
+offset = 0.05
+file = "kenney_interfaceSounds/Audio/minimize_009.ogg"
+gain = -11.0
+rate = 0.7
+[[cue]]
+beat = "B07.1"
+word = "seed"
+file = "kenney_interfaceSounds/Audio/tick_004.ogg"
+gain = -11.0
+[[cue]]
+beat = "B07.1"
+word = "mountain"
+file = "RPGsounds_Kenney/OGG/footstep04.ogg"
+gain = -11.0
+rate = 0.8
+[[cue]]
+beat = "B07.1"
+word = "^same"
+nth = 0
+file = "RPGsounds_Kenney/OGG/footstep04.ogg"
+gain = -10.0
+rate = 0.7
+[[cue]]
+beat = "B07.1"
+word = "^same"
+nth = 1
+file = "RPGsounds_Kenney/OGG/footstep05.ogg"
+gain = -10.0
+rate = 0.85

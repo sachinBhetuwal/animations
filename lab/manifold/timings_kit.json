@@ -1,0 +1,22 @@
+{
+  "KitHero": {
+    "render_s": 1.97,
+    "stills_s": 0.39,
+    "manifold": ""
+  },
+  "KitCut": {
+    "render_s": 1.35,
+    "stills_s": 0.73,
+    "manifold": ""
+  },
+  "KitSlabs": {
+    "render_s": 0.71,
+    "stills_s": 0.5,
+    "manifold": ""
+  },
+  "KitMorph": {
+    "render_s": 0.79,
+    "stills_s": 0.4,
+    "manifold": ""
+  }
+}

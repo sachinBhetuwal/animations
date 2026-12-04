@@ -1,0 +1,43 @@
+# Gate state and settings for phone-charging.
+
+[video]
+slug = "phone-charging"
+title = "Why does the last 20% take as long as the first 80%?"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"    # Puck, fast Shorts creator style (picked by user 2026-11-29)
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["80", "20", "almost", "carbon", "ions", "open", "squeeze", "metal", "spikes", "trickle", "slower"]
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-29 (Angle 1: last-20% race & intuitive carbon-layer journey)"
+B_script = "approved 2026-11-29 (draft 1, Gemini Puck high-energy Shorts take at 0.84x tempo, sound/voice_take/take.wav, 75.9 s)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)

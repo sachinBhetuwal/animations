@@ -1,0 +1,71 @@
+# One shot per beat. Regions: TOP (formula), STAGE (hero, 3D), CAPTION (burned-in words).
+# Persistent objects: ball, can (glass wall + rims), formula. Born once, never cut, only moved,
+# recoloured or morphed. Camera: 3D phi 74° theta -62° fd 26 unless noted; slow orbit 0.06 rad/s.
+# Colour rule: gold = the ball's areas, teal = the can's, coral = the "why" factor, cream = equal/payoff.
+
+- beat: B01.1
+  scene: s01_hook
+  composition: {STAGE: [ball falling into can], CAPTION: on}
+  motion: frame 0 the ball is already mid-fall above the can (no static frame); lands with a soft bounce on "ball"; can wall tints teal on "side of this can"
+  camera: slow orbit starts at frame 0
+  enter: [ball, can]
+  sfx: soft thud on landing
+- beat: B01.2
+  scene: s01_hook
+  composition: {TOP: "4πr²", STAGE: [ball in can]}
+  motion: "Exactly" = ball skin flashes gold while can side flashes teal in sync; 4πr² writes in TOP on its word
+  enter: [formula]
+- beat: B01.3
+  scene: s01_hook
+  composition: {TOP: "4πr²", STAGE: [ball in can]}
+  motion: one focus at a time; ball brightens (can dims to 35 %), then can brightens (ball dims)
+- beat: B02.1
+  scene: s02_slices
+  composition: {TOP: "4πr² (dimmed)", STAGE: [ball, can, two cut planes]}
+  motion: two thin translucent planes slide in from the left (away from the button rail) and stop at z = 0.15R and 0.45R
+  enter: [planes]
+  sfx: soft whoosh
+- beat: B02.2
+  scene: s02_slices
+  composition: {STAGE: [ball band gold, can band teal, counters under the can]}
+  motion: bands light up together on "same area"; counters "2πrh = 2πrh" count up together
+  enter: [ball band, can band, counters]
+  sfx: two ticks, in unison
+- beat: B02.3
+  scene: s02_slices
+  composition: {STAGE: [bands lower, counters]}
+  motion: planes glide down to z = -0.6R..-0.3R; bands follow; counters change and stay equal; "Still equal" = counters pulse
+- beat: B02.4
+  scene: s02_slices
+  composition: {STAGE: [bands at top: ball band is a thin ring near the pole, can band full width]}
+  motion: planes rise to 0.7R..0.95R; the visual contrast is the point (small ring vs full band), counters still equal
+- beat: B03.1
+  scene: s03_why
+  composition: {STAGE: [side-on cross-section: circle in square, one band, radius arrow, slant width arrow]}
+  motion: one camera move (phi 74° -> 90°, theta -> -90°, fd 26 -> 90) so 3D flattens into the cross-section; the 3D band becomes its 2D profile (two short arcs on the circle, two segments on the can); then 2D overlays: "shorter" = horizontal radius at the band shrinks (coral), "tilted" = the arc's chord tips, "wider" = slant width vs vertical height bracket
+  camera: dolly to orthographic-like side view
+  enter: [cross-section overlays]
+- beat: B03.2
+  scene: s03_why
+  composition: {STAGE: [cross-section], labels: "× cos θ" by the radius, "÷ cos θ" by the slant}
+  motion: the two coral labels slide together and annihilate into a cream "= 1" flash on "They cancel"
+  sfx: soft chime
+- beat: B04.1
+  scene: s04_payoff
+  composition: {STAGE: [ball in can, bands], TOP: "4πr²"}
+  motion: back to 3D (reverse camera move); bands sweep bottom to top, each ball band and can band lighting in pairs (fast ticks), until the can's whole side is teal
+  sfx: rising ticks
+- beat: B04.2
+  scene: s04_payoff
+  composition: {STAGE: [rectangle 2πr wide × 2r tall, braces]}
+  motion: the teal can side peels at a seam and unrolls flat toward the camera (mesh morph cylinder -> plane), scaling to fit the STAGE width; ball fades to 35 % behind; brace "2πr" under it on "2πr", brace "2r" at its left on "2r"
+- beat: B04.3
+  scene: s04_payoff
+  composition: {TOP: "4πr²", STAGE: [rectangle, "2πr × 2r" -> "4πr²"]}
+  motion: brace labels fly into "2πr × 2r", which morphs (TransformMatchingTex) into "4πr²" and slides up onto the TOP formula, which flashes cream
+  sfx: low swell + music lift
+- beat: B05.1
+  scene: s05_sting
+  composition: {STAGE: [ball above can, as frame 0], TOP: empty}
+  motion: rectangle rolls back into the can wall; ball rises, hangs, and drops in on "This one" -> last frame equals frame 0 (loop)
+  exit: [formula]

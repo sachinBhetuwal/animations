@@ -1,0 +1,549 @@
+# board/shots.yaml: THE shot plan for honest-map, v2 (2026-11-21, after the first draft).
+# v1 (approved at Gate C, built as draft 1) is in board/archive/shots_v1_built.yaml; its contact
+# sheet is qa/draft_v1_contact_1s.png. v2 keeps the look, the voice and the timing; it rewrites
+# what MOVES. Build reads only this file. Deviations during Build go in `built:` + decisions.md.
+# Units: scene units; camera angles in degrees; t: [start, dur] from build/readthrough.json
+# (117.5 s). Cues name the word; Build takes its time from the cached voice (common.Beat).
+# Geometry and projections: world.py (R = 1.2, LON0 = 15°E, Mercator cut ±84°, desk top z = -1.9).
+# Look: look.py ("chart room"), unchanged from Gate C.
+
+global:
+  why_v2: >-
+    Draft 1 looked right in every still and was dull in motion (qa/draft_v1_contact_1s.png).
+    Diagnosis: (1) long holds: S01 shows one map with a highlight for 15 s, S04.2 6 s, S05.3–5
+    10 s on a nearly fixed limb close-up, S07.2–3 11 s; (2) the visual vocabulary was "light a
+    country + letter a label": the narration's verbs (voted, sail, stretch, press, walk, slice,
+    pick) were said but never acted; (3) the subject was small: flat maps as a thin strip across
+    a big desk, maths lines 1–3 px at phone size; (4) ideas didn't carry: each section brought
+    new marks and dropped them. v2 fixes all four with the rules below.
+  motion_rules:
+    - "DO THE VERB. Every bracketed word and every verb in the VO gets an on-screen action by an object (something moves, grows, tears, sails, walks, slices), not a label on a still thing."
+    - "DENSITY. The subject changes every 1–1.5 s. No hold over 2 s where only the camera drifts; a camera move alone never counts as the change."
+    - "SHOW, THEN MEASURE. Every number in the VO (164, 14, 4×, 3×, same area) is built from countable things on screen (seats, copies, coins, tiles, bars), never only written."
+    - "FILL THE FRAME. The hero fills ≥ 60 % of STAGE_CORE's width. Flat maps are framed on the region the VO talks about (camera travels across the sheet), not as a whole-world strip with desk above and below. Never rescale geometry: the camera goes there."
+    - "THICK ENOUGH TO READ. Maths lines ≥ 5 px at 1080 wide at their framing (glow r ≥ 0.012 × 1/zoom); lettered labels ≥ 52 px; filled shapes beat outlines."
+    - "THREADS. Three objects carry across sections: the GOLD COINS (equal discs: B03.2 Mercator stamps → B03.4 on the globe → S05 patches + tiles → B06.1), the TRUE-SIZE GREENLAND (B01.2 → B03.3 → B04.2 → B06.1 → B07.2), and the SLICE STRIPES (B07.1 ball → can → Lambert → Equal Earth)."
+    - "ONE FOCUS AT A TIME, but the rest is alive: non-focus objects dim to LOOK.dim, never freeze in full light."
+  quality_bar: >-
+    Final-renderer look, never flat: the lit chart-room set, the Earth as ONE textured mesh that
+    morphs between globe, paper tube and flat maps, physical props on the desk acting out the
+    VO (ship, orange, press glass, walker, slicing plane), maths as glowing lines and countable
+    pieces, camera moves landing on words, one hero moment per section, real media where a person
+    is introduced (Mercator, Archimedes, Lambert; placeholders until the files exist).
+  environment: >-
+    Unchanged (Gate C): a cartographer's desk at night; walnut desk (world.desk) fading into a dark
+    study (world.room_dome r 150, bokeh). The globe floats at the origin, 0.7 R above the desk.
+    Flat maps are paper sheets on the desk (z = desk + 0.03), north = +y.
+  lighting: >-
+    Unchanged rig (common.Stage): environment 0.22, desk-lamp SpotLight (the only shadow caster),
+    key sun, cool rim sun, a camera-side fill for side views. The lamp pool FOLLOWS the action
+    (lamp_to tracks the subject: the ship, the peel, the walker, the slicing plane) so light
+    itself moves in every section.
+  materials: >-
+    Unchanged (look.py, world.py) plus v2 props: brass (metallic 1, roughness 0.3) for the ship
+    token, the walker pin, the compass and the slicing plane's rim; glass press plate = opacity
+    0.12 slab + ring rims; orange = vertex-coloured pitted skin (peel_colors) on a sphere; gold
+    coins = unlit gold discs with a pale rim (as the S05 patches); tiles = 2D pinned gold squares
+    with a 1 px ink gap. Labels stay LETTERED (Georgia Bold Italic, halo, hairline leader + dot);
+    boxes only for captions and the headline strip.
+  props:
+    - "hemicycle: 165 brass seat studs in 5 arcs, our own abstract assembly (no UN emblem, no country identities): 164 light gold, 1 lights lie red. Lies on the desk/map in B01.1."
+    - "ship: brass token 0.22 long (hull = lofted wedge, one triangular sail), kit.meshes; casts the lamp shadow."
+    - "compass: brass ring + needle (2D-flat mesh lying on the sheet, r 0.28)."
+    - "orange: sphere r 0.55 with peel texture (peel_colors), peel cap = peel_mesh."
+    - "press glass: 2.2 × 2.2 × 0.04 slab, opacity 0.12, ring rims, descends from z +1.5."
+    - "gold coins: discs of 6° spherical radius (equal area on the globe), drawn through the current projection (world.small_circle + rotate_to)."
+    - "walker: a brass map pin (sphere head + short needle) that slides along a surface path leaving gold dots."
+    - "level: a short cream bar with a bubble, laid tangent to the globe's limb (S05)."
+    - "slicing plane: thin glass disc r 1.9 with a gold rim, horizontal (S07)."
+  motifs:
+    - "ONE Earth mesh, morphing (as v1): Mercator → globe → Mercator → globe → tube → Lambert → tube → Lambert → tube/can → Lambert → Equal Earth → flip-through → toward Mercator. Second sheet only in B06.2."
+    - "Colour = meaning (unchanged): greenland cyan #7FDBFF, africa orange #FF9A3C, stretch rose #FF6FA8, squash violet #A68CFF, area gold #F7D560, lie red #FF4D5E."
+    - "True-size Greenland copies are ALWAYS world.rotate_to (rigid move on the sphere), then drawn through the current projection: they change size by themselves as they travel."
+    - "Our own headline strip opens and closes the video (no outlet or UN branding)."
+  transitions: >-
+    No cuts; each scene's last frame is the next one's first (save_state); section hand-offs are
+    morphs of the Earth mesh (common.route: flat → wall → tube → sphere). Loop: B07.3's last 0.5 s
+    morphs Equal Earth 60 % toward Mercator with the strip on; S01 frame 0 continues from there.
+  camera_language:
+    - "Flat-map comparisons stay TOP-DOWN (phi 12–16°) for true proportions, but the camera TRAVELS: it pans across the sheet with the action (ship, copies, circle) instead of framing the whole world."
+    - "Travel between states may tilt (phi 30–60°) and orbit; globe/tube shots 3/4 (phi 66–74°)."
+    - "S05 side views exactly side-on, near-orthographic (phi 88–90°, F 90), Greenland on the right limb."
+    - "Moves land on the cue word, ease in-out sine 0.6–1.4 s. Tracking shots (camera follows a moving prop) are linear with eased ends."
+    - "Frame: hero in STAGE_CORE; nothing important right of x 880 px or below 1330 px."
+    - "Never rescale geometry; the camera goes to it."
+  render_cost: >-
+    As v1 (65 k-vertex Earth morph per frame, highlights at 0.5°) plus: hemicycle 165 studs (one
+    MeshMobject), 14–28 Greenland copies (precomputed per projection, moved by rotate_to per
+    frame only while travelling), tile overlays (2D, cheap), slice stripes = a stripe texture
+    layer on the same lon/lat grid (one extra Earth layer, no new geometry). Draft ≈ 2–3 min
+    total; one render at a time.
+
+beats:
+  # ───────────────────────────── S01 · Hook ─────────────────────────────
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 5.49]
+    vo: "This September, [the UN voted, 164 to 1], to stop making [Africa] look small."
+    intent: "A real vote you can SEE counted, on the map everyone knows, then the victim of that map."
+    composition: {TOP: "headline strip; the 164–1 tally under it", STAGE: "hemicycle of seat studs lying on the map over the South Atlantic; then Africa", CAPTION: "kit"}
+    set: "Mercator sheet on the desk, frame 0 continues the loop morph; strip on."
+    camera: >-
+      Frame 0 already travelling: top-down phi 16°, zoom 2.4, pin on the hemicycle (mercator(-20°,
+      -10°)), sliding east 0.4 units/s. On 'Africa' pull back zoom 2.4 → 1.5 and pin →
+      mercator(10°, 25°) (1.0 s), so the reveal widens from the vote to the map.
+    motion:
+      - "frame 0: 165 brass studs stand on the sheet in a 5-row hemicycle (radius 0.6–1.1), dark"
+      - "'the UN voted' (≈1.1): studs light gold in a fast sweep from left to right, the tally under the strip rolls 0 → 164 in step (old-style figures roll like a mechanical counter)"
+      - "'164' (2.05): the last gold stud lights, the counter lands with a gold flash and a 2 % camera bump"
+      - "'1' (3.22): one stud at the far right lights lie red, '1' drops in beside the tally"
+      - "'stop making' (≈3.7): the studs sink into the paper (z -0.05, 0.4 s, staggered) as the camera pulls back"
+      - "[span 2] 'Africa' (4.42): Africa fills orange from the coast inward (highlight with a radial reveal from its outline, 0.5 s); on 'small' (≈5.1) the inflated north (Greenland, Canada, Russia, Antarctica) tints pale lie red for a moment and Africa looks visibly smaller among them"
+    overlays: "TOP: headline strip; tally '164 – 1' (in favour / against)"
+    enter: [hemicycle, tally, africa highlight, north tint]
+    exit: [hemicycle (sinks)]
+    sfx: "news-sting swell; a fast run of tiny clicks while the studs light; a hard thock on '164'; a low buzz on '1'"
+    hero_moment: true
+    risks: "165 studs in one mesh (instanced by hand, 165 × 24 tris): fine. The hemicycle is abstract (no emblem, no countries)."
+    why: "The number 164 becomes 164 things lighting up; the reveal ends on the map that the vote was about."
+    built: "v2 s01_hook. As planned: common.Hemicycle (one vertex-coloured mesh, colours set per frame via paint.but(fill=…)), tally = common.Ticker (precomputed labels). Studs fade in over the first 0.3 s (S07's last frame has none). Africa fades in with its coast glow (no radial reveal). North tint 0.45."
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [5.74, 6.88]
+    vo: "On the Mercator map, [Greenland] looks about as big as [Africa]. Africa is [fourteen times bigger]."
+    intent: "Put the two side by side on this map (they look equal), then show 14 true Greenlands filling Africa."
+    composition: {STAGE: "Atlantic column: Greenland top, Africa centre-low; camera travels between them", CAPTION: "kit"}
+    set: "Mercator sheet; Africa lit; strip slides up and fades at the start."
+    camera: >-
+      'Mercator map': a lettered cartouche 'MERCATOR · 1569' stamps in the sheet's corner while the
+      camera tilts up to Greenland (pin mercator(-40°, 70°), zoom 1.9, 0.8 s, landing on
+      'Greenland'). Then TRACKS the Greenland copy south (linear, eased ends) to Africa (pin
+      mercator(18°, 3°), zoom 1.7), arriving on 'Africa'. On 'fourteen' push zoom 1.7 → 2.0.
+    motion:
+      - "beat start: strip slides up and fades; cartouche 'MERCATOR · 1569' lettered on the sheet (cream ink, stamps in with a 0.15 s scale 1.1 → 1)"
+      - "[span 1] 'Greenland' (7.61): Greenland fills cyan"
+      - "'looks about as big as' (≈8.2–9.2): a cyan OUTLINE copy of Mercator's Greenland (same shape, same screen size, NOT true size) lifts and slides down the Atlantic and lays over Africa: they look about the same"
+      - "[span 2] 'Africa' (9.30): the outline settles on Africa, both pulse together once"
+      - "[span 3] 'fourteen times bigger' (11.29–12.57): the outline snaps to Greenland's TRUE size there (rotate_to, 0.25 s, a visible shrink) and becomes a filled cyan tile; 13 more true-size copies drop into Africa one by one (0.06 s apart, each with a tick) until 14 fill it (positions packed inside Africa offline, overlaps < 10 %); a lettered count runs 1 → 14 beside Africa"
+    overlays: "count '14' (cyan, lettered) at Africa's right, leader to the block"
+    enter: [cartouche, greenland highlight, mercator-size outline, 14 true-size copies, count]
+    exit: [headline strip]
+    sfx: "a stamp on the cartouche; slide whoosh with the outline; 14 rising ticks"
+    hero_moment: true
+    risks: "packing: precompute 14 centres inside Africa where each rotate_to copy fits (world.py helper, saved to board/africa_pack.json)."
+    why: "'Looks as big' is shown as an equal-looking overlay, '14 times' as 14 real copies: the claim is counted, not stated."
+    built: "v2 s01_hook. common.Copies (copy 0 starts as Mercator's own Greenland, big = 1, slides onto Africa, shrinks on 'fourteen'); 13 more drop in from 7° north. Packing: common.africa_pack (greedy raster on Lambert, cached in board/africa_pack.json; copies overlap a little, Africa's edges show). Cartouche in TOP (in STAGE it covered Greenland/Africa)."
+
+  - beat: B01.3
+    scene: s01_hook
+    t: [12.87, 2.77]
+    vo: "So why is the world's most famous map [this wrong]?"
+    intent: "The whole map gets marked wrong, like a corrected exam."
+    composition: {STAGE: "the whole Mercator sheet, top-down", CAPTION: "kit"}
+    set: "Mercator sheet; the 14 copies inside Africa; Greenland lit."
+    camera: "On 'most famous map' a fast pull back zoom 2.0 → 1.15, pin mercator(0°, 25°) (0.7 s) so the whole sheet fills the frame width, then a slow push 1.15 → 1.22."
+    motion:
+      - "beat start: the 14 copies fly back up the Atlantic in a stream and re-merge into the big Mercator Greenland (0.6 s, each growing as it goes north: rotate_to path) — 14 small ones become one huge one"
+      - "[span 1] 'this wrong' (15.05): red ink rings scribble around Greenland, Antarctica, Russia and Canada in turn (draw-on 0.18 s each, 0.1 s apart, hand-wobbled ellipses r 0.012); a lettered red 'this wrong?' over the Atlantic"
+    overlays: "'this wrong?' (lie red)"
+    enter: [red ink rings, "'this wrong?'"]
+    exit: [14 copies (merged into Greenland)]
+    sfx: "a rising whoosh as the copies fly north; four quick red-pen scratches"
+    hero_moment: false
+    risks: "copies re-growing on the way north is the same rotate_to path reversed: precomputed."
+    why: "Watching 14 small ones become one huge Greenland is the lie in motion; the red rings say the whole map is wrong, not one island."
+    built: "v2 s01_hook. As planned; pull-back to zoom 1.02 with screen x 0 (CORE's x cut the sheet's left edge); 'this wrong?' over the South Atlantic; rings and label clear in the last 0.35 s."
+
+  # ───────────────────────────── S02 · A ball won't lie flat ─────────────────────────────
+  - beat: B02.1
+    scene: s02_flat
+    t: [15.89, 5.09]
+    vo: "The Earth is [a ball], and a ball won't lie flat. [Press an orange peel flat], and it tears."
+    intent: "Make 'a ball won't lie flat' physical: a press plate comes down and the peel tears."
+    composition: {STAGE: "globe upper half; orange and press on the desk, lower half", CAPTION: "kit"}
+    set: "Mercator sheet with red rings (fading)."
+    camera: "Crane phi 14° → 58° landing on 'ball' (1.3 s), then dolly down toward the desk (zoom 1.6 → 1.9) as the orange rolls in; lamp follows the orange."
+    motion:
+      - "[span 1] 'a ball' (16.43): the sheet curls into the globe (common.route) and the globe spins one turn as it closes (theta of the mesh 0 → 360°, ease out), red rings fade"
+      - "'won't lie flat' (≈17.5): the globe's own northern skin bulges up and springs back (a 0.3 s wobble of the mesh above 45°N, +4 % radius) as if it refused to be pressed"
+      - "[span 2] 'Press an orange' (18.69): an orange rolls in from the left on the desk and stops under the globe; its top peel cap lifts off and lays itself upside down on the desk"
+      - "'flat' (19.52): the glass press plate drops onto the cap (0.25 s, ease in), presses it (peel t 0 → 0.6), rims flash on contact"
+      - "'tears' (20.32): the cap rips into 8 petals (t 0.6 → 0.85, 0.2 s ease_out_expo), pith shows at the tips; the plate lifts a little on the snap"
+    light: "lamp_to follows the orange then the cap"
+    enter: [orange, peel cap, press glass]
+    exit: [mercator sheet (becomes the globe), red rings]
+    sfx: "paper curl + globe spin; orange roll; glass clunk on 'flat'; a wet rip on 'tears'"
+    hero_moment: true
+    risks: "globe wobble = per-vertex radial bump on the sphere route (cheap)."
+    why: "A plate pressing and the peel tearing makes the geometry fact a thing you can feel."
+    built: "v2 s02_flat. Morph.spin (globe spins up) and Morph.bulge (the refusal wobble) added to common. The orange is a vertex-coloured sphere; its upper half IS the peel dome (peel_mesh dz = Rp), the body fades as the cap lifts. Glass plate = common.glass_plate, riding the peel's top."
+
+  - beat: B02.2
+    scene: s02_flat
+    t: [21.23, 3.92]
+    vo: "So every flat map [stretches something]. The question is: [what]?"
+    intent: "Close the tears by stretching, then name the three things that could stretch."
+    composition: {STAGE: "peel top-down, filling STAGE_CORE; three lettered candidates around it", CAPTION: "kit"}
+    set: "torn peel under the glass; globe dim above."
+    camera: "Crane to top-down over the peel (phi 58° → 16°, zoom 1.9 → 2.6, 0.9 s from the beat start) so the peel fills the frame."
+    motion:
+      - "[span 1] 'stretches something' (22.55): the plate presses down again and the petals are dragged sideways to close every gap (0.9 s); the grid printed on the peel shears with them and each cell tints rose by how much it stretched (heat colour from cream to rose)"
+      - "'The question is' (≈23.6): three candidates pop around the peel, each a tiny animated mark with a lettered word: 'size?' (a gold square swelling), 'shape?' (a violet circle turning into an oval), 'distance?' (a cream ruler stretching)"
+      - "[span 2] 'what' (24.76): all three pulse together, the peel's grid flashes rose once; hold"
+    overlays: "three lettered candidates (gold / violet / cream), ≥ 52 px"
+    enter: [peel grid heat, three candidates]
+    exit: []
+    sfx: "rubber stretch under 'stretches'; three ticks for the candidates; silence before 'what?'"
+    hero_moment: false
+    risks: "heat colour per grid segment = segment length ratio, recomputed per frame from peel_mesh"
+    why: "'What?' gets a visible answer set; 'size' and 'shape' are the two the video will trade."
+    built: "v2 s02_flat. Grid heat = common.peel_grid (ring colour by s/sin s). Candidates (common.candidates) sit in a row in TOP (around the peel they collided). Glass steps back to 0.35 after the stretch."
+
+  # ───────────────────────────── S03 · Mercator's choice ─────────────────────────────
+  - beat: B03.1
+    scene: s03_mercator
+    t: [25.40, 7.11]
+    vo: "In 1569, [Mercator] drew a map for sailors: [a straight line] on it is a steady compass heading."
+    intent: "Show WHY Mercator is useful: a ship sails one straight line holding one heading."
+    composition: {TOP: "Mercator portrait card (left), then gone", STAGE: "North Atlantic on the Mercator sheet, ship + compass", CAPTION: "kit"}
+    set: "globe; peel; candidates fade."
+    camera: >-
+      Crane back to top-down as the globe unwraps (1.4 s, lands on 'Mercator'), pin
+      mercator(-45°, 40°), zoom 2.0. From 'straight line' TRACK the ship east (linear) to
+      mercator(-10°, 47°) by 'heading'.
+    motion:
+      - "beat start: the peel and plate slide off left and fade; the globe unwraps onto the desk as the Mercator sheet (route reversed)"
+      - "[span 1] 'Mercator' (27.18): portrait card slides in TOP-left, holds, slides out on 'sailors'; a ruler and the brass compass slide onto the map"
+      - "'for sailors' (≈29.0): the brass ship sets down at Chesapeake (-75°, 38°) with a small bob"
+      - "[span 2] 'a straight line' (30.21): the ruler lays a straight cream line to the Channel (-5°, 49°); the ship sails along it, leaving an ink wake; the compass rides beside the ship and its needle-to-course angle stays fixed"
+      - "'steady compass heading' (≈31.4): at every meridian the ship crosses, a gold angle wedge stamps between meridian and course (6 wedges, all the same angle); lettered 'one heading' at the last"
+    light: "lamp_to follows the ship"
+    media: "Mercator (Hogenberg 1574) portrait card; placeholder until the file exists"
+    enter: [mercator sheet, card, ruler, compass, ship, course line, angle wedges]
+    exit: [peel, press glass, globe (becomes the sheet), card]
+    sfx: "page turn on the card; wood knock as the ship sets down; water hiss under the sail; a soft tick per wedge"
+    hero_moment: false
+    risks: "wedges at meridian crossings: course in Mercator is a straight line, so crossings are analytic"
+    why: "Equal angle wedges along a straight line ARE 'a steady compass heading': the viewer sees why sailors loved this map before seeing its price."
+    built: "v2 s03_mercator. PORTRAIT STILL A PLACEHOLDER. No ruler: the course draws behind the ship (wake). Ship = common.ship_mesh (two-layer sail: back-to-back faces bloomed white). 4 wedges at 60/45/30/15°W."
+
+  - beat: B03.2
+    scene: s03_mercator
+    t: [32.75, 6.41]
+    vo: "The price: [the land stretches] more and more toward the poles, [four times too big] by sixty degrees north."
+    intent: "One gold coin carried north swells continuously; at 60° four equator coins fit inside it."
+    composition: {STAGE: "a meridian column over Africa → Europe → Arctic; the camera travels north with the coin", CAPTION: "kit"}
+    set: "Mercator sheet, ship and line (fade at the start)."
+    camera: "Top-down; pin on the coin as it travels (mercator(20°, 0°) → (20°, 60°)), zoom 2.2 → 1.9 so the growing coin stays inside STAGE_CORE; lands at 60° on 'four'."
+    motion:
+      - "beat start: ship, line, wedges fade; a gold coin (6° spherical radius, true equal-area disc) sets down on the equator over Africa"
+      - "[span 1] 'the land stretches' (33.64): the coin slides north along 20°E (rotate_to + Mercator each frame) and SWELLS as it goes; at 30° and at every 15° it leaves a faint copy of itself behind (a trail of growing stamps); a lettered gauge beside it runs '1.0× … 1.3× … 2×' (area, sec² φ)"
+      - "[span 2] 'four times too big' (36.82): at 60°N the gauge hits a red '4×'; four equator-size coins drop into the big coin in a 2 × 2 pattern and just fill it"
+      - "'sixty degrees north' (≈37.9): the 60° parallel draws across the sheet as a cream line, lettered '60° N'"
+    overlays: "gauge (lettered, cream → red at 4×); '60° N'"
+    enter: [gold coin, coin trail, four small coins, 60° parallel, gauge]
+    exit: [ship, course line, compass, wedges]
+    sfx: "a rising slide whistle-like tone with the coin; four pings as the small coins drop; low thunk on '4×'"
+    hero_moment: true
+    risks: "trail stamps must stay readable on the map: gold fill 0.35, rim 1.0"
+    why: "One object, one journey: 'more and more' is continuous motion, '4×' is four coins in one."
+    built: "v2 s03_mercator. Coin radius 8° (6° read too small). Four equator coins can't sit in a 2× circle as discs, so each POURS into one quarter of the 60° coin (circle → quarter-sector morph, same area). Camera pin follows the coin each frame."
+
+  - beat: B03.3
+    scene: s03_mercator
+    t: [39.41, 3.01]
+    vo: "[Greenland swells]. [Africa], on the equator, doesn't."
+    intent: "Same journey, with the two countries from the hook."
+    composition: {STAGE: "Atlantic column, Greenland top, Africa low", CAPTION: "kit"}
+    set: "Mercator sheet, coins (fade)."
+    camera: "Top-down, pull back zoom 1.9 → 1.45 with pin mercator(-12°, 40°) (0.6 s) so the column fits."
+    motion:
+      - "[span 1] 'Greenland swells' (39.45): a true-size cyan Greenland starts at the equator (beside Africa) and slides north to its home (rotate_to path, 0.9 s), swelling as it goes, and lands exactly on Mercator's Greenland, which flashes"
+      - "[span 2] 'Africa' (40.58): a true-size Africa outline (rotate_to identity, cream dashed) drops onto Mercator's Africa"
+      - "'doesn't' (42.01): it fits almost exactly: a click, a gold flash on the outline"
+    enter: [true-size greenland, africa outline]
+    exit: [coins, trail, gauge]
+    sfx: "inflating whoosh on 'swells'; a flat click on 'doesn't'"
+    hero_moment: false
+    risks: "none (rotate_to copies exist)"
+    why: "Repeats the coin's lesson on real countries: latitude decides the lie."
+    built: "v2 s03_mercator. Greenland starts at (-28°, 2°) beside Africa. Africa's copy (continent minus Madagascar) slides down from 14°N and settles (a click + glow)."
+
+  - beat: B03.4
+    scene: s03_mercator
+    t: [42.67, 3.23]
+    vo: "So, can a map keep sizes [honest]?"
+    intent: "Back to the globe, where sizes are true: equal coins sit on it, the equator lights where paper will touch."
+    composition: {STAGE: "globe 3/4 in STAGE_CORE with coins", CAPTION: "kit"}
+    set: "Mercator sheet with outlines."
+    camera: "Crane top-down → 3/4 (phi 72°, theta -66°, zoom 2.0) landing on 'honest'; then a 0.05 rad/s orbit."
+    motion:
+      - "beat start: outlines fade; the sheet curls into the globe (route)"
+      - "'keep sizes' (≈44.3): five gold coins (6° radius) drop onto the globe at 0°, 30°, 60°, 75° (and one at -30°), all visibly the same size, each with a soft tick"
+      - "[span 1] 'honest' (45.26): the equator draws itself as a gold ring around the globe (0.5 s), coins glint once"
+    enter: [globe, five coins on the globe, equator ring]
+    exit: [mercator sheet]
+    sfx: "five soft ticks; a warm bell on 'honest'"
+    hero_moment: false
+    risks: "coins on the sphere = small sphere caps lifted 0.004 R (Earth layer with lat/lon range)"
+    why: "The coins are the 'sizes' to keep; they come back in S05 as the proof's patches."
+    built: "v2 s03_mercator. Coins = common.Disc (a lon/lat fan riding any Morph, so the same coin is drawn on globe, tube or map), at 39°E (faces the 3/4 camera), lats -30/0/30/60/75; they drop by lift 0.35 → 0.008."
+
+  # ───────────────────────────── S04 · The honest map ─────────────────────────────
+  - beat: B04.1
+    scene: s04_wrap
+    t: [46.15, 7.68]
+    vo: "Here's the simplest way. [Wrap paper around the globe] at the equator, [project every point straight out sideways], and [unroll it]."
+    intent: "Build Lambert's map as a machine: a scan plane sweeps up the globe and prints each latitude sideways onto the paper."
+    composition: {STAGE: "globe in the tube, 3/4, filling STAGE_CORE; then the sheet", CAPTION: "kit"}
+    set: "globe 3/4 with coins and gold equator."
+    camera: "Orbit 0.05 rad/s; on 'project' dolly in (zoom 2.0 → 2.3) and follow the scan plane's height with the pin (z -R → +R); on 'unroll' track the unrolling edge, then crane to top-down (1.6 s)."
+    motion:
+      - "'Here's the simplest way' (46.2): a paper sheet slides in on the desk and rises to stand in front of the globe"
+      - "[span 1] 'Wrap paper around the globe' (47.46): the paper rolls around the globe (route wall → tube, 1.2 s); where it touches the equator the rims ignite"
+      - "[span 2] 'project every point straight out sideways' (50.20–52.9): a glowing horizontal scan ring sweeps from the south pole to the north (2.4 s); at its height 36 gold rays shoot out from the globe's surface to the paper; behind it the land PRINTS onto the paper line by line (paper land layer with lat_range growing with the scan). The coins print too: their copies appear on the paper as gold patches"
+      - "[span 3] 'unroll it' (53.16): the scan ring fades; the tube unrolls (front-tangent roll) and tips onto the desk; the globe fades as the camera cranes over"
+    enter: [paper, scan ring, rays, printed land, printed coins, lambert sheet]
+    exit: [equator ring, globe (fades), scan ring, rays]
+    sfx: "paper slide and wrap; a rising scanner hum with rays crackling; long unroll"
+    hero_moment: true
+    risks: "printed land = Earth(lat_range) rebuilt per frame (only the vertex count changes: use opacity mask by latitude instead: one layer, uvs fixed, alpha by lat via a second texture row? simplest: 36 latitude strips toggled on)"
+    why: "'Every point' is shown as every latitude being visited; the paper fills in front of the viewer."
+    built: "v2 s04_wrap. Printed land = 12 latitude-band layers (15° each) switched on as the scan passes; coins print as Discs on the paper morph. Scan = gold ring at the paper + cream ring on the globe + 36 rays."
+
+  - beat: B04.2
+    scene: s04_wrap
+    t: [54.08, 6.83]
+    vo: "Now [Greenland] is small, and [Africa] is huge. But is this map honest, or lying... just differently?"
+    intent: "The fix you wanted (sizes right), then a visible doubt: the shapes don't match the globe."
+    composition: {STAGE: "Atlantic column of the Lambert sheet, top-down, filling the frame", CAPTION: "kit"}
+    set: "Lambert sheet top-down with the printed coins."
+    camera: "Push to the Atlantic column (zoom 1.0 → 1.8, pin lambert(-20°, 45°), 0.9 s), then track south with the Greenland copy to Africa, back north on 'honest'."
+    motion:
+      - "[span 1] 'Greenland' (54.28): the S01 red outline of Mercator's Greenland drops over Lambert's Greenland, then collapses to it (0.5 s): 'small'"
+      - "[span 2] 'Africa' (55.86): Africa fills orange; a true-size Greenland tile slides down to it and sits inside it, tiny (the S01 test again, now honest)"
+      - "'But is this map honest' (≈57.5): the printed coins on the sheet light: all the same AREA, but the northern ones are visibly wide and flat ovals"
+      - "'or lying... just differently?' (≈58.8–60.9): Greenland's true shape (as seen straight down on the globe) appears over Lambert's Greenland and is squeezed into it: a rose arrow pulls it wide, a violet arrow presses it flat; hold on the mismatch"
+    enter: [mercator greenland outline, true-size tile, coin highlights, true-shape greenland, rose and violet arrows]
+    exit: []
+    sfx: "a deflate on 'small'; a tick as the tile lands; a doubtful wobble under 'differently'"
+    hero_moment: false
+    risks: "true shape = Greenland's outline in an orthographic view centred on Greenland, scaled to the same area, placed at Lambert's centroid"
+    why: "Shows both the win (size) and the doubt (shape) as things the eye can check."
+    built: "v2 s04_wrap. Camera zoom 2.75–2.85 on the Atlantic column (Greenland stays a sliver at the top edge: that is Lambert). Mercator's Greenland = red outline collapsing onto Lambert's; true shape = common-style orthographic outline, area-matched; doubt marks clear in the 0.25 s hold."
+
+  # ───────────────────────────── S05 · Why it works ─────────────────────────────
+  - beat: B05.1
+    scene: s05_why
+    t: [61.16, 6.50]
+    vo: "Follow Greenland. Up here the globe is narrow, so the projection [stretches it], about [three times wider]."
+    intent: "The narrow ring at 70° is pushed out to the tube: the stretch is a ring growing."
+    composition: {TOP: "two bars: ring at 70° vs tube (1 : 3)", STAGE: "globe in tube, Greenland at the top facing camera", CAPTION: "kit"}
+    set: "Lambert sheet."
+    camera: "Follow: track Greenland as the sheet re-rolls (theta to Greenland's azimuth + 6°, phi 62°, zoom 2.2), lands on 'Greenland'; on 'narrow' tilt down a little to see the 70° ring as a circle (phi 62 → 48)."
+    motion:
+      - "beat start: the sheet re-rolls into the tube; the globe returns"
+      - "'Follow Greenland' (61.42): a cyan pin drops onto Greenland on the globe"
+      - "'narrow' (≈63.5): the 70° parallel lights as a small cream ring; the equator ring lights gold beside it for scale; two radius lines (R cos 70° and R) draw from the axis"
+      - "[span 1] 'stretches it' (65.11): the 70° ring grows outward to the tube's radius, carrying Greenland's patch with it: the patch widens east–west as it goes (patch morph sphere → tube, 0.8 s)"
+      - "[span 2] 'three times wider' (66.41): in TOP two lettered bars draw: the ring's length before (1 unit) and after (3 units), and three copies of the short bar slide end to end under the long one; '3× wider' (rose)"
+    overlays: "TOP bar comparison (rose), '3× wider'"
+    enter: [tube, globe, cyan pin, 70° ring, equator ring, radius lines, widened patch, bars]
+    exit: [lambert sheet]
+    sfx: "paper roll; a stretch zip as the ring grows; three ticks as the bars line up"
+    hero_moment: false
+    risks: "bars are 2D pinned (rose fill, 0.06 tall): ≥ 5 px"
+    why: "'Narrow' is a small ring, 'stretches' is that ring growing, '3×' is three short bars in one long."
+    built: "v2 s05_why. No tilt to phi 48 (kept phi 62). 'Follow Greenland' pin = a cyan arrow onto Greenland. Bars 1.15 wide, '3× wider' under them."
+
+  - beat: B05.2
+    scene: s05_why
+    t: [67.91, 2.60]
+    vo: "That should make it bigger. [But look from the side]."
+    intent: "Fake the expectation (it swells), then the swing that undoes it."
+    composition: {STAGE: "side view: circle + tube lines", CAPTION: "kit"}
+    set: "globe + tube + patch + bars."
+    camera: "ONE move to exactly side-on (phi 88°, theta = Greenland azimuth - 90°, F 90), landing on 'side' (69.89)."
+    motion:
+      - "'should make it bigger' (≈68.3): a ghost of Greenland's patch blooms to 3× its area on the tube (rose, 0.5 opacity): what you'd expect"
+      - "[span 1] 'look from the side' (69.50): during the swing the ghost deflates back; as the camera lands the side-view glows fade in (globe outline circle, tube edges); bars shrink to TOP-left"
+    light: "fill light fades in during the swing"
+    enter: [ghost patch, outline circle, tube edges]
+    exit: [ghost patch]
+    sfx: "a puff on 'bigger'; whoosh resolving into silence"
+    hero_moment: false
+    why: "The swing reveals the cancellation that the ghost said wouldn't happen."
+    built: "v2 s05_why. Ghost = rose outline of Greenland on the tube scaled 1.73× about its centre (3× area), deflating during the swing."
+
+  - beat: B05.3
+    scene: s05_why
+    t: [70.75, 4.42]
+    vo: "Up here, [the surface tilts]. [A long walk north] climbs only [a little height]."
+    intent: "See the tilt change, then watch a walker go far while a gauge barely rises."
+    composition: {STAGE: "side view, right limb; at the end close on 65–75°", CAPTION: "kit"}
+    set: "side view."
+    camera: "Stay WIDE first (whole limb, zoom 2.3) for the level's climb, then push to the limb at 70° (zoom 2.3 → 4.2, pin limb(70°) at CORE + (-1.2, 0.6)) during 'A long walk' (1.0 s). Not as tight as v1 (5.5): the circle's curve stays readable."
+    motion:
+      - "[span 1] 'the surface tilts' (71.42): the level (cream bar with bubble) sits tangent at the equator (standing vertical), then slides up the limb to 70°, rotating as it goes until it lies almost flat (0.9 s); the bubble rolls"
+      - "[span 2] 'A long walk north' (72.76): the brass walker pin walks from 65° to 75° along the surface (1.0 s) leaving gold dots (the arc); on the tube line a violet gauge needle tracks the walker's HEIGHT, moving only a little"
+      - "[span 3] 'a little height' (74.54): the gauge's violet bar lights between its start and end marks; lettered 'a long walk' (gold) on the arc and 'a little height' (violet) on the bar"
+    overlays: "'a long walk' (gold), 'a little height' (violet), ≥ 52 px"
+    enter: [level, walker, gold arc dots, height gauge]
+    exit: []
+    sfx: "a small spirit-level slosh; footstep ticks under the walk; one short high tick"
+    hero_moment: false
+    risks: "level and walker are tiny 3D props: scale them for zoom 4.2 (walker head r 0.03)"
+    why: "Tilt shown as a level lying down; long vs little shown as two things moving at once."
+    built: "v2 s05_why. Arc 60°–80° (not 65–75: too small to read) — arc 0.42 vs height 0.14, ratio 2.9. Close-up zoom 6.2, pinned between arc and paper line; the bars stand just INSIDE the paper line (clear of the button rail)."
+
+  - beat: B05.4
+    scene: s05_why
+    t: [75.43, 5.09]
+    vo: "The projection keeps only the height, so Greenland gets [about three times flatter]."
+    intent: "The long arc straightens into a bar; three heights fit into it."
+    composition: {STAGE: "limb close-up: gold bar (arc straightened) beside violet bar", CAPTION: "kit"}
+    set: "limb close-up as B05.3."
+    camera: "Hold at zoom 4.2 with a slow push; slight pan right to make room for the bars."
+    motion:
+      - "'The projection' (75.52): gold rays from every walker dot go straight sideways to the tube line, landing inside the short violet bar"
+      - "'keeps only the height' (≈77.0): the gold arc peels off the globe and straightens into a vertical gold bar (true length) standing beside the violet bar"
+      - "[span 1] 'about three times flatter' (78.85): three copies of the violet bar stack up beside the gold bar and match its length; lettered '3× flatter' (violet); Greenland's patch on the tube squashes vertically to match (0.5 s)"
+    enter: [rays, gold bar, three violet copies, "'3× flatter'"]
+    exit: [walker]
+    sfx: "a soft pip per ray; a stretch-straighten 'ting'; three ticks; a squash thump"
+    hero_moment: true
+    why: "The ratio arc : height = 2.9 is counted (three bars), the aha of the video (F13)."
+    built: "v2 s05_why. As planned, except the patch is not squashed again (it is already Lambert's image on the tube)."
+
+  - beat: B05.5
+    scene: s05_why
+    t: [80.77, 6.40]
+    vo: "[Three times wider], [three times flatter]: [same area]. And at every latitude, the two [match exactly]."
+    intent: "A tile square reshapes into a wide flat strip with the same tiles; then all the coins prove it at once."
+    composition: {TOP: "tile demo (2D)", STAGE: "3/4 globe in tube with coins; tile counts beside", CAPTION: "kit"}
+    set: "limb close-up; bars."
+    camera: "Hold for spans 1–2; on 'same area' pull out to 3/4 (phi 70°, theta -66°, F 22, zoom 1.6) landing on 'latitude'."
+    motion:
+      - "[span 1] 'Three times wider' (80.81): in TOP a 3 × 3 square of gold tiles (Greenland on the globe) stretches 3× wide (rose arrows): gaps open"
+      - "[span 2] 'three times flatter' (81.94): it squashes 3× flat (violet arrows): the 9 tiles slide into a 9 × 1 strip, no gaps, no overlap"
+      - "[span 3] 'same area' (83.22): the strip and the original square outline flash gold together; lettered 'same area'; tiles count '9 = 9'"
+      - "'every latitude' (84.58): the five coins on the globe push out to the tube together (rays), each landing as a patch: equator patch square, 75° patch a long thin strip; each sprouts its tile row (e.g. 9 tiles regrouped differently per row)"
+      - "[span 4] 'match exactly' (86.03): all patches flash gold together, every row reads the same tile count"
+    overlays: "TOP tile demo; per-patch tile counts (lettered gold)"
+    enter: [tile square, tile strip, coin patches on tube, tile counts]
+    exit: [side-view glows, bars, rays, level]
+    sfx: "two notes (one per span) resolving to a chord on 'same area'; five quick ticks and a chime on 'exactly'"
+    hero_moment: false
+    risks: "tile counts replace v1's km² rows (were small on a phone); counts are exact by construction"
+    why: "Tiles regrouping is what 'same area' means; the five coins from B03.4 close the thread."
+    built: "v2 s05_why. Tiles: the 3 × 3 square stretches 3× wide then 3× flat against its own ghost outline ('same area · 9 = 9'); per-patch readout is a lettered '×1.00' (paper ÷ globe area) with leaders for 4 coins (the 75° label collided)."
+
+  # ───────────────────────────── S06 · The price ─────────────────────────────
+  - beat: B06.1
+    scene: s06_price
+    t: [87.42, 5.57]
+    vo: "So every country keeps [its true size]. The price? [Shapes] are squashed flat near the poles."
+    intent: "Every country true (14 Greenlands pour into Africa's size), then shapes squashed live."
+    composition: {STAGE: "Lambert, Atlantic and Africa; then the far north", CAPTION: "kit"}
+    set: "3/4 globe in tube with patches."
+    camera: "Crane top-down as the tube unrolls, pin lambert(20°, 10°), zoom 1.6; on 'Shapes' pan north (pin lambert(-60°, 66°), zoom 2.0)."
+    motion:
+      - "beat start: patches fade; the tube unrolls onto the desk"
+      - "'every country' (≈88.0): a ripple of light runs out from the equator: each country flashes its tint in turn as the ring passes (0.8 s)"
+      - "[span 1] 'its true size' (88.87): 14 true-size Greenlands stream out of Greenland down the Atlantic and lay themselves into a block beside Africa (0.07 s apart); the block's outline and Africa's outline are the same area (gold rim on both)"
+      - "[span 2] 'Shapes' (90.97): block fades; Greenland, Alaska, Scandinavia: their true shapes (as seen from above on the globe) float over the map"
+      - "'squashed flat' (91.30): violet press arrows push down and each true shape is squeezed into its Lambert shape (0.5 s)"
+    enter: [lambert sheet, country ripple, 14 copies, true shapes, violet arrows]
+    exit: [tube, patches, globe]
+    sfx: "a shimmer for the ripple; 14 ticks; three squash thumps"
+    hero_moment: true
+    why: "'Every country' is shown as every country; the squash happens on screen instead of being labelled."
+    built: "v2 s06_price. Ripple = 18 latitude-band layers of an all-land mask. '1 Africa = 14 Greenlands' lettered. North close-up zoom 4.3 on Greenland + Scandinavia only (Alaska dropped: at a zoom that holds all three the true shapes are 0.3 units, unreadable)."
+
+  - beat: B06.2
+    scene: s06_price
+    t: [93.23, 2.71]
+    vo: "No flat map can keep both sizes and shapes."
+    intent: "The trade-off as a scorecard on two real sheets."
+    composition: {STAGE: "Mercator above, Lambert below, both top-down", CAPTION: "kit"}
+    set: "Lambert top-down, true shapes."
+    camera: "Pull back zoom 2.0 → 0.8, pin between the sheets (1.0 s)."
+    motion:
+      - "beat start: the Mercator sheet slides in above the Lambert sheet"
+      - "'sizes' (94.82): Greenland on each sheet: Lambert's gets a gold check ('sizes ✓', lettered), Mercator's a red cross"
+      - "'shapes' (95.34): the reverse: Mercator's Greenland shape matches the true shape (a rose outline snaps onto it, check), Lambert's gets a red cross"
+    overlays: "lettered checks/crosses beside each sheet"
+    enter: [mercator sheet, checks, crosses]
+    exit: [true shapes, violet arrows]
+    sfx: "paper slide; two tones (sizes low, shapes high) with ticks"
+    hero_moment: false
+    why: "Two checks, two crosses, and no map with two checks: the theorem as a scorecard."
+    built: "v2 s06_price. Verdicts are lettered words, not ✓/✗ glyphs (Georgia has none): Lambert 'true sizes' / 'squashed shapes', Mercator 'swollen sizes' / 'true shapes', over each sheet's Atlantic; frames glow with them."
+
+  # ───────────────────────────── S07 · Back to the news ─────────────────────────────
+  - beat: B07.1
+    scene: s07_sting
+    t: [96.19, 9.59]
+    vo: "The trick goes back to [Archimedes]: a ball and the can around it have the same surface, slice for slice. [Lambert] made it a map in 1772."
+    intent: "Archimedes' theorem as stripes: equal slices of ball and can light together and carry through to the map."
+    composition: {TOP: "Fetti card, then Lambert card", STAGE: "ball in a brass can 3/4; slicing plane", CAPTION: "kit"}
+    set: "two sheets."
+    camera: "Crane to 3/4 as the sheet rolls up (1.3 s); follow the slicing plane's height with the pin; on 'made it a map' crane to top-down as the can unrolls."
+    motion:
+      - "beat start: Mercator slides off; Lambert rolls into the tube"
+      - "[span 1] 'Archimedes' (97.26): Fetti card in; the tube becomes the brass can, the globe a plain ivory ball (cross-fade)"
+      - "'same surface' (≈100.3): the glass slicing plane descends and cuts once: the band on the ball and the band on the can light gold together; both bands lift out a little and slide apart to show their areas on two equal gold bars in TOP"
+      - "'slice for slice' (101.62): the plane runs down fast cutting 8 equal-height slices: ball and can are striped gold/cream band for band, every pair lighting at once"
+      - "[span 2] 'Lambert' (102.90): Lambert card replaces Fetti's"
+      - "'made it a map' (103.36): the striped can unrolls onto the desk as the Lambert sheet, the 8 stripes now straight bands of equal height across the map; the ball fades"
+    light: "lamp +15 % on brass; lamp_to follows the plane"
+    media: "Fetti 1620 and Lambert (Engelmann 1829) cards; placeholders until the files exist"
+    enter: [brass can, ivory ball, slicing plane, stripes, area bars, cards]
+    exit: [mercator sheet, cards, plane, ball]
+    sfx: "museum reverb; metal ring; eight quick slices; paper unroll"
+    hero_moment: true
+    risks: "stripes = one stripe texture layer on the lon/lat grid (bands by sin φ), shared by ball, can and sheet: they persist through the morph for free"
+    why: "The stripes are Archimedes' theorem, and keeping them on the map shows Lambert's map IS the can."
+    built: "v2 s07_sting. BOTH PORTRAITS STILL PLACEHOLDERS. One plane sweeps top → bottom (stops at the 5th band on 'same surface', finishes on 'slice for slice'); 8 bands light on ball (sphere_zone) and can (stripe layers on the paper morph) at once; TOP bars 'ball' = 'can'."
+
+  - beat: B07.2
+    scene: s07_sting
+    t: [106.03, 5.26]
+    vo: "[Equal Earth], the map the UN named, is a curvier cousin: [same deal], every size true."
+    intent: "Bend the striped map into Equal Earth; the stripes bend too and stay equal."
+    composition: {STAGE: "Equal Earth sheet top-down, filling the width", CAPTION: "kit"}
+    set: "Lambert sheet with stripes."
+    camera: "Top-down; zoom 1.0 → 1.15 as the edges curve, then glide south from Greenland to Africa (pin equal_earth(-20°, 60°) → (15°, 0°)) under 'every size true'."
+    motion:
+      - "[span 1] 'Equal Earth' (106.07): edges bend into Equal Earth's curves, stripes bend with them (same texture layer); a cartouche 'EQUAL EARTH · 2018' stamps in the corner"
+      - "'the map the UN named' (≈107.0): the headline strip flicks in for 0.6 s at TOP and away (a callback, not the return)"
+      - "[span 2] 'same deal' (109.44): stripes flash gold one by one from the equator outward, each band the same area; then fade"
+      - "'every size true' (110.32): a true-size Greenland tile travels from Greenland to Africa along with the camera, and 14 ghosts flicker inside Africa"
+    enter: [equal earth sheet, cartouche, strip flick, travelling tile, ghosts]
+    exit: [stripes]
+    sfx: "a paper flex under the bend; a run of soft chimes for the stripes"
+    hero_moment: false
+    why: "The same stripes surviving the bend say 'same deal' without words."
+    built: "v2 s07_sting. As planned; ghosts = 14 Copies at the africa_pack centres, faded in and out."
+
+  - beat: B07.3
+    scene: s07_sting
+    t: [111.54, 5.69]
+    vo: "Every map picks its lie. The UN just asked the world to pick [the one that's honest about size]."
+    intent: "Flip through the lies, then land on the honest one and loop."
+    composition: {TOP: "headline strip (returns)", STAGE: "the sheet flipping projections, then Equal Earth", CAPTION: "kit"}
+    set: "Equal Earth sheet."
+    camera: "Top-down; zoom 1.15 → 1.3 during the flip; last 0.5 s to frame 0's framing."
+    motion:
+      - "'Every map picks its lie' (111.54–113.0): the sheet flips through Mercator → Lambert → Equal Earth (0.45 s each); with each, a lettered name and its lie appear: 'Mercator · lies about size' (red), 'Lambert · lies about shape' (violet), 'Equal Earth · bends shapes gently' (gold)"
+      - "'The UN' (113.30): the headline strip slides back into TOP"
+      - "[span 1] 'the one that's honest about size' (115.46): the gold frame flashes; Africa and Greenland glow"
+      - "last 0.5 s: highlights to 0; the sheet morphs 60 % toward Mercator for the loop"
+    enter: [projection names, headline strip]
+    exit: [projection names]
+    sfx: "three card flips; news-sting tail; music resolves on 'size'"
+    hero_moment: true
+    risks: "the Equal Earth line must match F17 (equal-area, shapes bent less than Lambert's at high latitudes); check before Build"
+    why: "'Picks its lie' becomes the maps picking in front of you; the loop stays seamless."
+    built: "v2 s07_sting. Labels per F17: 'Mercator: true shapes, swollen sizes', 'Lambert: true sizes, squashed shapes', 'Equal Earth: true sizes, bent shapes'. The camera lands on S01's new frame 0 (zoom 2.4 on the vote studs)."

@@ -1,0 +1,326 @@
+# Music automation for perlin-minecraft (see sound_design.md). Times are global seconds from
+# build\mix\timeline_draft.json. Track: music/voxel_revolution.mp3, 120 BPM (1 bar = 2.0 s),
+# measured sections: intro 0-14 (sparse), A 14-59 (full), breakdown 59-77 (sparse), B 77-122 (full), tail 122-126.
+# Files under sfx/gen/ do not exist yet: render them procedurally (kit.sfx, our own = no licence), specs in sound_design.md.
+
+# ---- music segments ----------------------------------------------------------------
+[[seg]]   # S01 hook: sparse intro, dead stop before "So what is it?"
+at = 0.0
+src = "music/voxel_revolution.mp3"
+from = 0.0
+dur = 8.10
+fade_in = 0.0
+fade_out = 0.03
+gain = 0.0
+
+[[seg]]   # S02-S03: full groove A drops in on "Let's build one"
+at = 9.67
+src = "music/voxel_revolution.mp3"
+from = 14.0
+dur = 42.23          # to 51.90 (cut before the Perlin reveal)
+fade_in = 0.02
+fade_out = 0.03
+gain = 0.0
+
+[[seg]]   # "That's Perlin noise": drop into full B for the title + award
+at = 52.30
+src = "music/voxel_revolution.mp3"
+from = 77.0
+dur = 3.80           # to 56.10, bar-ish handoff into S04
+fade_in = 0.0
+fade_out = 0.25
+gain = 0.0
+
+[[seg]]   # S04 layers 1-4: the breakdown, built up a step per layer
+at = 56.10
+src = "music/voxel_revolution.mp3"
+from = 59.0
+dur = 17.10          # to 73.20 (dry gap before "Rocks.")
+fade_in = 0.2
+fade_out = 0.03
+gain = 0.0
+
+[[seg]]   # "Rocks." drop: full B (src 77 = the track's own breakdown->B boundary)
+at = 73.67
+src = "music/voxel_revolution.mp3"
+from = 77.0
+dur = 28.44          # to 102.11, flaw
+fade_in = 0.0
+fade_out = 0.4
+gain = 0.0
+
+[[seg]]   # S06 3D noise: breakdown again (mystery), full B arrives on "cliffs" ~124.8, runs to Y 256 and the sting
+at = 106.77
+src = "music/voxel_revolution.mp3"
+from = 59.0
+dur = 52.53          # to 159.30 (dry sting)
+fade_in = 0.6
+fade_out = 0.03
+gain = 0.0
+
+# ---- bus gain automation (dB relative to bed) ---------------------------------------
+[[auto]]
+t = 0.0
+db = -2.0
+curve = "hold"
+[[auto]]                 # B02.2 "spiky static, not hills": duller, lower
+t = 14.0
+db = -2.0
+curve = "linear"
+[[auto]]
+t = 14.3
+db = -5.0
+curve = "hold"
+[[auto]]
+t = 16.2
+db = 0.0
+curve = "linear"
+[[auto]]                 # B03.1 history aside: dip
+t = 20.2
+db = 0.0
+curve = "linear"
+[[auto]]
+t = 20.8
+db = -5.0
+curve = "hold"
+[[auto]]
+t = 25.5
+db = -5.0
+curve = "linear"
+[[auto]]
+t = 26.5
+db = -1.0
+curve = "hold"
+[[auto]]                 # B03.7 reveal lift
+t = 52.30
+db = 3.0
+curve = "hold"
+[[auto]]
+t = 55.8
+db = 3.0
+curve = "linear"
+[[auto]]                 # S04 starts thin, steps up one layer at a time
+t = 56.10
+db = -6.0
+curve = "hold"
+[[auto]]
+t = 60.32
+db = -4.0
+curve = "hold"
+[[auto]]
+t = 66.36
+db = -2.0
+curve = "hold"
+[[auto]]
+t = 71.69
+db = 0.0
+curve = "hold"
+[[auto]]                 # "Rocks." drop
+t = 73.67
+db = 3.0
+curve = "hold"
+[[auto]]
+t = 75.0
+db = 0.0
+curve = "linear"
+[[auto]]                 # B04.5 "like in music": one-bar swell
+t = 77.0
+db = 0.0
+curve = "linear"
+[[auto]]
+t = 77.36
+db = 3.0
+curve = "hold"
+[[auto]]
+t = 79.36
+db = 3.0
+curve = "linear"
+[[auto]]
+t = 80.0
+db = 0.0
+curve = "hold"
+[[auto]]                 # B04.7 asymptote: sink toward the line, then B05 reveal swell
+t = 88.6
+db = 0.0
+curve = "linear"
+[[auto]]
+t = 92.0
+db = -6.0
+curve = "linear"
+[[auto]]
+t = 96.7
+db = 2.0
+curve = "linear"
+[[auto]]
+t = 99.0
+db = 0.0
+curve = "hold"
+[[auto]]                 # B06.1 flaw: sink before the dry line
+t = 102.11
+db = 0.0
+curve = "linear"
+[[auto]]
+t = 103.5
+db = -8.0
+curve = "hold"
+[[auto]]                 # S06 from the breakdown
+t = 106.77
+db = -3.0
+curve = "linear"
+[[auto]]
+t = 124.36
+db = 0.0
+curve = "hold"
+[[auto]]                 # B06.9 build to the peak
+t = 145.07
+db = 0.0
+curve = "linear"
+[[auto]]
+t = 151.30
+db = 2.0
+curve = "hold"
+[[auto]]                 # "Y 256" payoff
+t = 151.64
+db = 4.0
+curve = "hold"
+[[auto]]
+t = 153.6
+db = 4.0
+curve = "linear"
+[[auto]]                 # B06.10 recap: settle, thinner
+t = 154.4
+db = -2.0
+curve = "linear"
+[[auto]]
+t = 159.0
+db = -6.0
+curve = "linear"
+
+# ---- low-pass (muffle) keyframes -----------------------------------------------------
+[[lp]]
+t = 0.0
+hz = 20000
+[[lp]]                   # static = muffled wrongness
+t = 14.0
+hz = 20000
+[[lp]]
+t = 14.3
+hz = 700
+[[lp]]
+t = 16.2
+hz = 20000
+[[lp]]                   # riser into "Perlin noise": filter opens with the riser
+t = 49.9
+hz = 20000
+[[lp]]
+t = 50.2
+hz = 1500
+[[lp]]
+t = 51.9
+hz = 20000
+[[lp]]                   # B04.7 "never even reaches twice": closing in, never fully
+t = 88.6
+hz = 20000
+[[lp]]
+t = 92.0
+hz = 900
+[[lp]]                   # B05.1 crane-up: filter sweep open, full on "height map"
+t = 96.7
+hz = 20000
+[[lp]]                   # B06.1 flaw: underwater
+t = 102.11
+hz = 20000
+[[lp]]
+t = 103.4
+hz = 450
+[[lp]]                   # S06 starts muffled, opens across density -> stone/air -> cliffs
+t = 106.77
+hz = 600
+[[lp]]
+t = 116.5
+hz = 2500
+[[lp]]
+t = 124.36
+hz = 20000
+[[lp]]                   # B06.9 riser filter
+t = 149.5
+hz = 20000
+[[lp]]
+t = 149.6
+hz = 2000
+[[lp]]
+t = 151.3
+hz = 20000
+[[lp]]                   # B06.10 / sting: recede
+t = 154.4
+hz = 20000
+[[lp]]
+t = 159.3
+hz = 1200
+
+# ---- stingers (music bus, not ducked) -----------------------------------------------
+[[stinger]]   # hook: soft sub tick under the 4th pulse (top of the peak)
+at = 3.77
+src = "sfx/gen/impact_soft.wav"
+gain = -6.0
+rate = 1.0
+[[stinger]]   # riser into "That's Perlin noise"
+at = 49.95
+src = "sfx/gen/riser_2s.wav"
+gain = -4.0
+rate = 1.0
+[[stinger]]
+at = 52.30
+src = "sfx/gen/impact_low.wav"
+gain = -3.0
+rate = 1.0
+[[stinger]]   # riser under "Layer four: tiny bumps"
+at = 71.69
+src = "sfx/gen/riser_1s5.wav"
+gain = -6.0
+rate = 1.0
+[[stinger]]   # "Rocks."
+at = 73.67
+src = "sfx/gen/impact_low.wav"
+gain = -2.0
+rate = 1.0
+[[stinger]]   # flaw: low thud lands with the crossed-out ghost
+at = 105.57
+src = "sfx/gen/impact_soft.wav"
+gain = -4.0
+rate = 0.85
+[[stinger]]   # riser "jagged mountains" -> "Y 256"
+at = 149.52
+src = "sfx/gen/riser_2s.wav"
+gain = -4.0
+rate = 1.0
+[[stinger]]
+at = 151.64
+src = "sfx/gen/impact_low.wav"
+gain = -2.0
+rate = 1.0
+[[stinger]]   # sting: "same mountain" closing hit (echoes the hook's 4th pulse)
+at = 160.90
+src = "sfx/gen/impact_soft.wav"
+gain = -4.0
+rate = 1.0
+
+# ---- silences: music + SFX muted, voice alone (30 ms fades) --------------------------
+[[silence]]   # "So what is it?" + swing to the side view
+t0 = 8.12
+t1 = 9.67
+[[silence]]   # breath before "That's Perlin noise"
+t0 = 51.92
+t1 = 52.30
+[[silence]]   # "tiny bumps." ... "Rocks."
+t0 = 73.20
+t1 = 73.67
+[[silence]]   # "It can't make an overhang." dry
+t0 = 104.20
+t1 = 105.52
+[[silence]]   # "... up to about" | "Y 256"
+t0 = 151.35
+t1 = 151.64
+[[silence]]   # "but it isn't." | "Same seed, same mountain" dry (hits only after)
+t0 = 159.30
+t1 = 159.62

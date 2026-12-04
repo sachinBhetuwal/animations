@@ -1,0 +1,73 @@
+[video]
+slug = "newton-moon"
+title = "If the apple falls, does the Moon fall too?"
+target_seconds = 105   # ~91 s voice + ~15 s silent holds (script NOTE: HOLD)
+max_seconds = 180
+format = "9:16"
+
+[voice]
+backend = "gemini"
+voice = "Sadaltager"              # picked by the user from 11 Gemini demos (decisions.md, Design)
+model = "gemini-3.8-flash-tts"    # free tier: 10 requests/day; `vid voice` = 1 request per section
+rate = "-8"                       # ignored by the gemini backend; kept for edge fallback
+
+[mix]
+# "The clock and the fall" (sound/sound_bible.md): beat stem + BOOMs + story SFX, all from sound/make_beat.py
+procedural_sfx = false   # scenes render voice only
+sfx_cues = "sound/sfx_cues.toml"                       # GENERATED = sfx_boom.toml + sfx_story.toml
+music_automation = "sound/music_automation_beat.toml"  # the beat stem (circular, video-length)
+music_start = 0.0
+bed_db = 13.0       # beat level in the gaps vs the voice
+duck_db = 4.0       # light, sidechain-like: the arrangement clears the voice, not the fader
+attack = 0.15
+release = 0.4
+fade_in = 0.0       # frame 0 = the downbeat at full level
+fade_out = 0.0      # the video loops: no finale fade
+loop = true         # duck envelope wraps across the seam
+
+[cover]
+poster = "board/poster.png"   # approved poster cover (short-deliver)
+
+[metadata]
+titles = [
+  "If the apple falls, does the Moon fall too?",
+  "The Moon is falling right now",
+  "Why the Moon never lands",
+]
+description = """If an apple falls, why doesn't the Moon? Newton's answer: it does. It's always falling toward us, but it also moves sideways at about a kilometre every second, so the round Earth curves away beneath it and it keeps missing.
+
+The check: an apple falls about 5 metres in its first second. The Moon, about 60 Earth radii away, feels a pull 3,600 times weaker, so it needs 60 times longer to fall the same 5 metres off its straight path: a whole minute instead of one second. Newton made this comparison in the Principia (1687). Same law, from the apple to the Moon. The mountain-top throw is his thought experiment (he wrote of a stone; the cannon is the usual modern picture). The story of the apple hitting him on the head was added much later.
+
+Our own orchard, Earth and Moon, built for this video. Portrait of Isaac Newton by Godfrey Kneller (1689), public domain, via Wikimedia Commons. Moon maps: NASA LRO/LOLA (NASA SVS CGI Moon Kit). Earth: NASA Blue Marble. Textures and night sky: Poly Haven (CC0). Map data: Natural Earth (public domain)."""
+instagram = """If the apple falls, does the Moon fall too? Yes, about 5 metres every minute. Here's why it never lands, and how Newton checked it was the same law."""
+hashtags = ["#physics", "#gravity", "#newton", "#moon", "#science", "#shorts"]
+music_credit = 'Original beat built from sampled drums: "Acoustic Kit Two Handed" (Renoise, CC0), Mixkit sound effects (Mixkit Free License) and "Cannon fire" by Thimras (OpenGameArt, CC0).'
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.review]
+size = [1080, 1920]
+fps = 30
+preset = "medium"
+crf = 20
+
+[profiles.final]
+size = [720, 1280]   # user's choice (2026-11-23): 1080 renders crashed the 2 GB iGPU; vid deliver upscales to 1080×1920
+fps = 30   # user's choice (2026-11-23): final at 30 fps (render time on the integrated GPU); deliver/QA follow it
+preset = "slow"
+crf = 16
+
+[gates]
+A_research = "approved 2026-11-22 (angle 1: one second, one minute; not too short)"
+B_script = "S04 reworded 2026-11-25 (draft 4, B04.2 + B04.5-B04.7, user chose option b; S04 re-voiced in one request, not yet rendered; needs the user to hear it). Earlier: approved 2026-11-23 (hook re-worded: 'Can you answer this?' + B02.1 'About 360 years ago, Newton asked exactly that...'; B01.1 + B02.1 re-voiced in one batch). Earlier: approved 2026-11-22 (words: draft 3, 21 beats, 10 holds; voice pending Sadaltager after quota reset, Edge for the rough demo)"
+C_storyboard = "approved 2026-11-23 (round 5: dotted paths, hero2_sheet.png; reopened after the user called the round-4 stills ugly in a side chat. Earlier: approved 2026-11-22 moonlit orchard look, 25 boards, cannon sequence; round 3 realistic props.py kit)"
+E_final = "approved 2026-11-25 (user: \"finalize it\"): draft 4 delivered (S04 + S05 re-rendered on Fedora, 118.7 s after closing the mid-sentence holds; black-frame QA fail = same false positive). Earlier: approved 2026-11-23 (720×1280@30 render, delivered upscaled to 1080×1920@30; 117.6 s; black-frame QA fail = dark space false positive)"
+D_animatic ="approved 2026-11-22 (Gemini Sadaltager, 25 beats, 99.5 s voice + 19.8 s holds = 119.2 s animatic)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"

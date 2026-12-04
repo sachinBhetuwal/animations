@@ -1,0 +1,678 @@
+# board/shots.yaml: THE shot plan for "Five more cars: the phantom traffic jam" (draft 1, 2026-11-30).
+# Build reads only this file; deviations go in `built:` + decisions.md.
+# t = [start, end] in the approved Puck take (board/beat_timings.json, 144.2 s, from sound/voice_cut.py).
+# @x.xx cues = seconds from the beat's start, taken from that file's word times; Build hangs each cue
+# on its word (moon-leaving scenes/common.Timeline), so a re-cut moves them together.
+# Units: 1 unit = 1 m in both worlds. Stadium: ring centre (0, 0, 0), z up, ring radius 50 m
+# (314 m round, true to the experiment), cars drive counter-clockwise seen from above.
+# Camera: eye -> target, lens (mm, full-frame equivalent on the 9:16 frame), screen pin.
+
+global:
+  quality_bar: >-
+    braess-paradox's car level or better, in a real indoor stadium: lit PBR, glossy sealed-concrete
+    floor that mirrors the brake lights, stands with seats, a lattice dome, floodlight banks. The
+    cars are the actors and they move in every beat. Motion-first: every bracketed word and every
+    verb is an action by an object (a car brakes, rolls in, creeps forward; a painter cart paints;
+    a gate opens; a signal changes); something changes every 1-1.5 s.
+  series: >-
+    Same town as braess-paradox: the generated cars (videos/braess-paradox/cars.py, Car(brake=...))
+    and the dot-matrix sign style (signs.py). A Braess viewer should know the channel in one frame.
+  environment:
+    stadium: >-
+      An indoor domed baseball stadium after a game, turf removed (true to F15: the Nagoya Dome's
+      concrete floor). Floor: a 200 m disc of sealed grey concrete (CC0 concrete scan, roughness
+      0.32, faint tyre scuffs and old base-path stains), so brake lights reflect as long red streaks.
+      The ring: one lane 3.6 m wide between two white painted lines on radius 48.2 / 51.8, with short
+      white metre ticks on the inner line (every 1 m; every 5th one 2x long) visible in every close
+      shot from frame 0, so gaps can always be counted. Stands: a full bowl, two tiers of blue-teal
+      seats (seat-row texture, aisles, railings, upper tier overhang), empty. Dome: a silver steel
+      lattice roof 60 m up with a ring of floodlight banks at its rim; the roof panels softly lit.
+      Video board: one large LED board above the outfield stands (16 x 9 m), carries all stadium
+      lettering. Vehicle gate: one wide tunnel in the stand wall at the floor, roll-up door, amber
+      rotating lamps either side, a short painted entry lane curving into the ring: every car that
+      joins or leaves uses it (thread).
+    highway: >-
+      (S07 only) A morning highway on a low embankment: three lanes each way, concrete barrier,
+      lane paint, an on-ramp merging on screen-left, a dot-matrix gantry sign over the lanes,
+      suburbs and fields beyond (braess-paradox Kenney houses, model trees, hazed hills), low sun.
+  lighting:
+    stadium: >-
+      High key from the floodlight ring: two strong cool-white keys (#EEF3FF) from opposite sides at
+      el 55 deg (so each car casts two soft shadows, like a stadium), a warm-white fill 0.35 from the
+      roof, env (stadium HDRI-like gradient: bright roof, darker stands) 0.25. Exposure 1.1, bloom
+      0.12 (brake lights, gate lamps, LED board), ssao 0.6.
+    highway: "low gold sun key from screen-left el 14 deg (long shadows), blue sky fill 0.3, exposure 1.0, bloom 0.08 (brake lights, sign LEDs)"
+    changes: >-
+      Brake lights are the only light that changes: unlit red lamps whose brightness follows each
+      car's braking (simulation deceleration, 0 -> 1); at full they bloom and throw a red pool on the
+      floor behind the car (a small unlit red decal, opacity = brake). S04 jam: the floodlights dim
+      10% so the red knot owns the frame; restored at B05.1.
+  materials:
+    cars: >-
+      the identical cars: braess 'hatch' body, pearl-white satin (#E9E8E2, roughness 0.35), dark
+      glossy glass, matte tyres, red unlit brake lamps, white head lamps. Your car: the same hatch in
+      orange satin (#FF7A1A), born B03.1, the only coloured car on the ring.
+    floor: "sealed concrete, roughness 0.32, reflectance 0.5 (mirrors lamps, not a mirror)"
+    paint: "white road paint, roughness 0.7, slightly raised (0.004 m) so it catches the key"
+    stands: "seats satin plastic teal #1E6A7A, concrete risers, steel rails"
+    lines: "unlit tubes + bloom, radius 0.06 m at ring scale (thin, never props, per standing rule)"
+  colour_meanings:
+    brake: "red #FF2A2A: brake lamps, their floor pools, the slowdown line, the jam knot. Nothing else is red."
+    you: "orange #FF7A1A: your car only"
+    space: "gold #FFC14D: the room between cars (the lost-space strip in B05.1, the gap glow in B05.2/B05.3)"
+    flow: "ice cyan #5CE1FF: direction of travel (the one arrow in B04.2)"
+    green: "signal green only on the ramp meter"
+  slowdown_line: >-
+    The one visual metaphor for a slowdown (whole video): a thin red glowing line painted on the
+    floor under the lane, running back from the braking car through every car that brakes in turn.
+    Its brightness = how hard they brake. It fades out after a car or two (room) or grows longer
+    and brighter until it pools under stopped cars (no room). It moves backward as the jam does.
+  lettering: >-
+    No floating words or numbers (user rule). In-world carriers only:
+    1) the stadium LED board: 'CARS' over a big count (25 / 30) in amber dot-matrix, a second row
+    for the run ('RUN 1' / 'RUN 2') and in B06.1 the split replay; 2) your dashboard: an analog
+    speedometer in km/h and a card clipped to the dash: '30 km/h · DRIVE SAFELY' (the experiment's
+    instruction, F2); 3) S07: the gantry dot-matrix sign shows the time (7:40 -> 7:50, braess
+    signs.py style) and the ramp meter carries the real-world plate '1 CAR PER GREEN'.
+    'About two metres' and 'half a car' are counted, not written (metre ticks, a ghost car).
+  motifs:
+    - "your orange car: B03.1 -> B08.2 (ring, the jam, the guess, the ramp meter)"
+    - "the vehicle gate: every car that joins or leaves rolls through it (B01.1, B02.2, B03.1, B05.4, B08.1, B08.2)"
+    - "the LED board count: 25 / 30, always matching the cars on the ring"
+    - "the red slowdown line and the knot"
+    - "metre ticks on the inner lane line"
+  simulation: >-
+    The cars are driven by a real car-following model, not keyframes: scenes/ring_sim.py, Intelligent
+    Driver Model with small random speed noise (or the Bando optimal-velocity model, whichever is
+    tuned first), 314 m ring, 3.885 m cars, desired speed 30 km/h. Tune it until, from the same
+    seeded tap, 25 cars damp it within one or two cars and 30 cars grow it into a stop-and-go wave
+    moving backward at ~20 km/h (F2, F4, F8). Runs are cached as positions per frame (npz) and
+    scenes play them, sometimes time-compressed (each beat says how much). A deliberate
+    perturbation ('the tap') is a scripted 0.6 s brake on one chosen car; everything after it is
+    the model's own response. The hook (B01.1) compresses minutes into seconds: dramatised, the
+    real ring took minutes to jam (logged in risks).
+  transitions: >-
+    No cuts inside the stadium; moves and match-dissolves only. Stadium -> highway (B07.1): the one
+    big fly: the camera rises from the LED board through an open panel in the dome into a morning
+    sky and descends onto the highway (fast fly-through #2). Highway -> stadium (B08.1): match-
+    dissolve on the red knot (highway knot -> ring knot at the same screen spot). Last frame =
+    frame 0 (B08.2 ends on the gate, five cars rolling out).
+  camera_language:
+    - "cameras per section differ in angle, not just zoom: floor-level low, chase behind a car, in-car POV, high oblique, one straight top-down (B04.2 only)"
+    - "calm camera: one move per idea, long eases 1.5-3 s (smooth in-out cubic), holds while cars act"
+    - "two fast fly-throughs only: B05.3 (back down the line, 81.9 + 6 s) and B07.1 (out of the dome, 116 s), 28 s apart"
+    - "lenses: 24 mm low/close (cars big, floor and ring curve visible), 35 mm chase, 50 mm the gap close-ups, 28 mm high views"
+    - "use the whole frame (user, 2026-11-30: don't be that extreme about the bottom): the hero centres in STAGE, but floor, cars and the ring may run down to the frame's bottom edge behind the captions; only the caption line itself (px ~1340-1490) must not cover the one thing the beat is about; keep the right button rail light"
+    - "never rescale the ring or cars to fit; move the camera (standing rule)"
+  render_cost: >-
+    Stadium static (floor, paint, stands, dome built once, cached). Cars: one merged mesh per
+    material (braess fleet()), points rewritten per frame; brake lamps a separate unlit mesh whose
+    per-car colour follows brake. Floor pools: one decal per car. LED board content: numpy image,
+    swapped per frame (ImageMobject paint swap). Highway world built only for S07. Final 720x1280@30.
+  open_questions_for_gate_C:
+    - "Stands: generated seat bowl (default) or a CC0 stadium model? (would need your OK to download)"
+    - "Your car colour: orange (default) vs another; red is reserved for braking"
+    - "In-car POV (B03.2, B06.1): no people shown, just wheel, dash, speedometer and the card: OK?"
+
+beats:
+  # ─────────────────────────── S01 · Hook ───────────────────────────
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.00, 5.08]
+    vo: "Scientists in Japan [added five cars to a circle], / and the traffic [stopped]."
+    intent: "A real event, said plainly, and on screen at once: five more cars in, and traffic stops. Wait, what?"
+    composition: {TOP: "the stands and dome rim, LED board corner", STAGE: [ring cars passing close, the gate with five cars], CAPTION: "kit captions"}
+    set: "stadium; 25 pearl cars flowing at speed round the ring; the gate door already up, its amber lamps turning, five pearl cars queued in the tunnel"
+    camera: >-
+      HOOK_LOW (frame 0 = last frame): eye (6.0, -55.2, 0.75) on the floor just outside the ring,
+      target (-14, -47.5, 1.2) along the lane; 24 mm. The near ring arc runs from lower right to
+      upper left across STAGE, the gate mouth at screen px (250, 760), the stands and dome above.
+      The nearest car halts at screen px ~(720, 1150) with its right edge left of x 880 (button rail).
+      Slow push-in + rise: eye -> (4.5, -54.0, 1.6) by @2.46 'circle' (smooth), so the ring's curve
+      reads; hold from @3.0.
+    motion:
+      - "frame 0: cars already passing the lens left to right-to-left (speed 30 km/h, one passes the lens every ~1.5 s), the first gate car's nose already in the light"
+      - "[span 1] 'added five cars' @1.11-1.95: the five gate cars roll out one after another (0.25 s apart) down the entry lane and merge into gaps in the ring flow (the ring cars shuffle up to let them in)"
+      - "cue 'circle' @2.46: the last of the five joins; the gate lamps stop turning"
+      - "cue 'and the' @3.15: a ring car up the lane taps its brakes (red lamps flick, slowdown line starts)"
+      - "[span 2] 'stopped' @4.11: the line runs back car to car toward the lens, brightening; the car nearest the lens brakes hard, nose dips, and halts 6 m from the camera; red pool under it"
+    light: "none"
+    media: "none"
+    overlays: "LED board corner (TOP, partly in frame) shows 'CARS 30' after the five join (counts 25 -> 30, one per car through the gate)"
+    enter: [stadium, ring, 25 cars, gate, five cars, LED board]
+    exit: []
+    transition_in: "video start, already moving"
+    transition_out: "a stopped car at the lens, cars behind it stopping"
+    sfx: "beat from frame 0; tyre hum passes; gate motor whirr; a hard brake squeal on 'stopped'"
+    hero_moment: true
+    risks: >-
+      Dramatised: minutes compressed into ~2 s (sim time x40 from @2.5; the real 30-car run jammed
+      after minutes). Closest asset distance 1.6 m (a car passing the lens): braess cars must hold up
+      at this distance, check first. Frame 0 must read as cars at speed: motion blur sub-frames.
+    why: "Frame-0 rule: a real place, the puzzle visible, moving in the first frame; the gate is the visual 'five more cars'."
+    built: ""
+
+  - beat: B01.2
+    scene: s01_hook
+    t: [5.08, 12.11]
+    vo: "That sounds wrong. / Five more cars should make traffic [a little slower], / not bring it to a stop. / So here's what they did."
+    intent: "State the belief out loud and let it look right; then rewind to the start."
+    composition: {TOP: "LED board 'CARS 30'", STAGE: [the whole ring as a tall oval], CAPTION: "kit captions"}
+    set: "stadium, 30 cars, stop-and-go knot near the lens"
+    camera: >-
+      @0.6 'wrong' -> @5.5: one slow crane up and back (smooth, 4.9 s): eye (4.5, -54, 1.6) ->
+      (0, -118, 62), target -> (0, 0, 0); 24 mm -> 28 mm. Ends on RING_HIGH: the whole ring as a tall
+      oval filling ~85% of STAGE_CORE width, the LED board top centre, the gate bottom left.
+    motion:
+      - "@0.3: the stopped car rolls on, the cars behind it follow (stop-and-go continues)"
+      - "cue 'Five more cars' @1.07-1.91: as the camera rises, the five newcomers are picked out in turn by a floodlight glint on their roofs; the gate door rolls down behind them"
+      - "[span 1] 'a little slower' @2.75-3.40: the belief, shown: the knot dissolves into an even flow that is only slightly slower (sim swap to an 'imagined' smooth run, cars drift evenly; a faint cool grade = imagined)"
+      - "cue 'not bring it to a stop' @3.53-4.55: the imagined grade drops; the real run returns: the knot is there, red pool under 5-6 cars"
+      - "cue 'So here's what they did' @5.87-6.60: rewind: the scoreboard clock runs backwards, every car reverses at x6 out through the gate (time reversed), the knot unwinds, the floor empties, the LED count runs 30 -> 0"
+    light: "none"
+    media: "none"
+    overlays: "LED board: 'CARS' count follows the cars (30 -> 0 during the rewind)"
+    enter: []
+    exit: ["all cars (rewound out through the gate) at the end"]
+    transition_in: "continuous from B01.1"
+    transition_out: "an empty ring floor seen from RING_HIGH; B02.1 starts here"
+    sfx: "a rising tape-rewind whoosh on 'here's what they did'"
+    hero_moment: false
+    risks: "the 'imagined' flow must not read as the real result: keep it short and graded; the rewind must be legible as a rewind (reverse motion, board clock backward)"
+    why: "Strategy §0: the belief said and shown, then 'here's what they did' literally goes back to the start."
+    built: ""
+
+  # ─────────────────────────── S02 · The circle ───────────────────────────
+  - beat: B02.1
+    scene: s02_circle
+    t: [12.11, 20.09]
+    vo: "Inside a baseball stadium, / they marked out [a big circle], / about three football fields round, / with [no lights, no corners], / and nothing in the way."
+    intent: "Build the toy: a huge, clean, empty circle with nothing that could cause a jam."
+    composition: {TOP: "dome lattice and LED board", STAGE: [the floor, the painter cart, the ring], CAPTION: "kit captions"}
+    set: "empty stadium; no ring paint yet (the B01 paint is wiped at the end of the rewind)"
+    camera: >-
+      @0.0-1.3 hold RING_HIGH; @1.3 'marked' -> @3.2: descend and swing to PAINTER_FOLLOW (smooth,
+      1.9 s): eye (-30, -78, 22), target (0, -40, 0), 28 mm, then track the cart's progress with a
+      slow 15 deg orbit to @4.9. @5.2 'with' -> @7.0: settle down to LANE_SKIM: eye 0.5 m above the
+      lane at (0, -50, 0.5) looking along it (24 mm), moving forward along the lane at 8 m/s.
+    motion:
+      - "cue 'baseball stadium' @0.55-1.31: the floodlights bank on in four groups (0.15 s apart, clunk), the roof lattice brightens"
+      - "[span 1] 'a big circle' @1.42-2.74: a line-marking cart rolls out of the gate and drives round, laying both white lane lines and the metre ticks (time-lapsed: one full lap in 2.6 s, paint appearing under its nozzle)"
+      - "cue 'three football fields' @3.33-4.96: three faint green arcs light on the floor along the ring one after another (0.4 s apart), each 91.4 m long with ten thin yard ticks: three of them cover most of the circle (F15: 3.4)"
+      - "[span 2] 'no lights, no corners' @5.50-6.46: low skim along the lane: the lane curves smoothly ahead, empty (the camera's travel is the action; the green arcs fade)"
+      - "cue 'nothing in the way' @7.21: the painter cart, ahead in the lane, turns off into the gate and the door rolls down behind it: the lane is clear to the horizon of the curve"
+    light: "floodlights on at 'stadium' (exposure ramps 0.7 -> 1.1)"
+    media: "none"
+    overlays: "none (the green arcs are floor light, no numbers)"
+    enter: [painter cart, ring paint, metre ticks, green field arcs]
+    exit: ["green arcs @6.0", "painter cart into the gate @7.6"]
+    transition_in: "from RING_HIGH over the empty floor"
+    transition_out: "low on the empty lane, gate door just closed"
+    sfx: "light-bank clunks; painter cart hiss; door rattle"
+    hero_moment: false
+    risks: "green arcs are explanatory lines: thin and faint, not turf props"
+    why: "Do the verb 'marked out'; show-then-measure for 'three football fields'."
+    built: ""
+
+  - beat: B02.2
+    scene: s02_circle
+    t: [20.09, 28.24]
+    vo: "Then they filled it with [25 identical cars], / and gave every driver the same rule: / drive [slow and steady], / and drive safely."
+    intent: "25 identical cars, one calm rule: nothing to blame later."
+    composition: {TOP: "LED board 'CARS 25'", STAGE: [cars on the ring], CAPTION: "kit captions"}
+    set: "empty clean ring, gate closed"
+    camera: >-
+      @0.3 -> @2.0: rise from LANE_SKIM to GATE_3Q (smooth 1.7 s): eye (-24, -72, 9), target
+      (-20, -48, 1), 28 mm: the gate, the ring arc and the LED board in one frame. @3.3 'gave' ->
+      @5.0: slow lateral track along the lane beside the cars at car height (eye 2.5 m outside the
+      ring, 1.4 m up, moving with the traffic), 35 mm, so identical cars pass in profile.
+    motion:
+      - "cue 'Then' @0.45: the gate door rolls up, amber lamps turn"
+      - "[span 1] '25 identical cars' @1.45-2.77: cars stream out of the gate (time-lapse x8, one every 0.05 s of screen time) and space out round the ring; the LED count ticks 1 -> 25, one per car crossing the gate line"
+      - "cue 'identical' @2.29: the last cars roll past close: the same pearl hatch, same height, same lamps"
+      - "cue 'the same rule' @4.24-4.79: on the LED board's second row 'DRIVE SAFELY · 30' lights (dot-matrix wipe)"
+      - "[span 2] 'slow and steady' @5.23-6.16: the uneven spacing evens out: cars ease into one steady speed, gaps equalise (sim settle, x1)"
+      - "cue 'drive safely' @7.06-7.24: the gate door rolls down; the ring flows evenly"
+    light: "none"
+    media: "none"
+    overlays: "LED board: 'CARS 25', row 2 'DRIVE SAFELY · 30'"
+    enter: [25 cars]
+    exit: []
+    transition_in: "continuous from the lane skim"
+    transition_out: "car-height track beside the flowing ring"
+    sfx: "gate motor; a soft tick per car through the gate (25 fast ticks); tyre hum bed"
+    hero_moment: false
+    risks: "LED board must be readable at 720p in GATE_3Q (letters >= 52 px at 1080 wide)"
+    why: "Show, then measure: the 25 is counted car by car; the rule is on the board, not narrated alone."
+    built: ""
+
+  - beat: B02.3
+    scene: s02_circle
+    t: [28.24, 37.89]
+    vo: "And [it worked]. / The cars just flowed. / Now and then someone eased off a little, / but the driver behind had room, / so the slowdown [faded out] / after a car or two."
+    intent: "With room, a small slowdown dies out: the first look at the slowdown line, short-lived."
+    composition: {STAGE: [chase view down the lane, then the line fading behind], CAPTION: "kit captions"}
+    set: "25 cars flowing evenly"
+    camera: >-
+      @0.0 -> @1.2: drift from the side track in behind one pearl car to CHASE: eye 7 m behind and
+      2.2 m above it, target 25 m ahead along the lane, 35 mm, moving with it (smooth). Hold the chase
+      to @6.7. @6.74 'so' -> @9.4: crane up and back (smooth 2.6 s) to eye 18 m up, 25 m behind,
+      28 mm, so the cars behind (and the line fading over them) are in frame.
+    motion:
+      - "[span 1] 'it worked' @0.26-1.0: the flow is even: speedo-steady cars, gaps equal, reflections sliding on the floor"
+      - "cue 'flowed' @1.73: a slow wide sweep of reflections (floodlight glints) runs along the car roofs"
+      - "cue 'Now and then' @2.83-3.47: across the ring, a distant car's lamps flick and its short red line dies at once"
+      - "cue 'eased off' @3.83-4.37: two cars ahead, a car's lamps glow soft red (brake 0.3, 0.6 s); a short red slowdown line starts under it"
+      - "cue 'driver behind had room' @4.98-6.02: the car ahead of us dips gently, its lamps dim red (0.15); our gap shrinks one tick and opens again"
+      - "[span 2] 'faded out' @7.55-8.20: the line reaches one more car behind, faint, then fades to nothing; no one else brakes"
+      - "cue 'a car or two' @8.66-9.41: from the crane-up view, the ring is flowing evenly again all round"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: [slowdown line (first time)]
+    exit: ["slowdown line fades @8.2"]
+    transition_in: "continuous"
+    transition_out: "medium-high view behind the flow"
+    sfx: "a soft low 'dip' whoosh on the brake; quiet after"
+    hero_moment: true
+    risks: "the sim must really damp this tap at 25 cars (tuning gate for ring_sim.py)"
+    why: "Sets up the contrast: the same line will grow later. The camera stays calm; the cars act."
+    built: ""
+
+  # ─────────────────────────── S03 · Five more ───────────────────────────
+  - beat: B03.1
+    scene: s03_more
+    t: [37.89, 45.84]
+    vo: "Then they ran it again, / [with five more cars]. / Picture yourself in one of them. / There's [still plenty of room], / just a little less space in front of everyone."
+    intent: "A new run with 30; the viewer becomes the orange car; room is still visible."
+    composition: {TOP: "LED board 'CARS 30 · RUN 2'", STAGE: [the gate, then the orange car on the ring], CAPTION: "kit captions"}
+    set: "25 cars flowing"
+    camera: >-
+      @0.4 -> @2.3: swing from the high chase view to GATE_3Q (smooth 1.9 s). @3.0 'Picture' ->
+      @4.4: push in to YOU_CHASE (smooth 1.4 s): eye 6 m behind the orange car, 1.9 m up, target 30 m
+      ahead, 35 mm, moving with it; hold.
+    motion:
+      - "cue 'ran it again' @0.63-0.93: all cars brake gently to an even stop round the ring (a run ends); the LED second row flips 'RUN 2'"
+      - "[span 1] 'five more cars' @1.37-2.16: the gate opens; five cars roll out into the stopped ring as every ring car creeps forward a little to make five spaces; the LED count 25 -> 30 (one per car); the fifth car out is orange"
+      - "cue 'Picture yourself' @3.01-3.99: the orange car's headlamps flash once as the camera settles behind it"
+      - "[span 2] 'still plenty of room' @4.62-5.22: all 30 set off together; in front of you a clear gap opens (6.6 m: about seven ticks visible on the inner line)"
+      - "cue 'less space in front of everyone' @6.21-7.23: the line of cars ahead settles with slightly shorter, even gaps all the way round the curve"
+    light: "none"
+    media: "none"
+    overlays: "LED board 'CARS 30', row 2 'RUN 2'"
+    enter: [five cars, your car (orange)]
+    exit: []
+    transition_in: "continuous"
+    transition_out: "YOU_CHASE, 30 cars flowing"
+    sfx: "gate motor; five ticks; engines pick up on 'plenty of room'"
+    hero_moment: true
+    risks: "F2 wording: a new run (cars stop, reset, restart), never cars joining mid-run; the board's 'RUN 2' says so in-world"
+    why: "Personal: 'you' are one of the five; the gaps are still visibly generous."
+    built: ""
+
+  - beat: B03.2
+    scene: s03_more
+    t: [45.84, 52.33]
+    vo: "So what do you think happens? / Does it get [a little slower], / [stay the same], / or does the whole circle [stop]? /0.8"
+    intent: "The guess, from your seat: three futures, then hold on the flowing present for 0.8 s."
+    composition: {STAGE: [windscreen view over the dashboard], CAPTION: "kit captions"}
+    set: "30 cars flowing; you in the orange car"
+    camera: >-
+      @0.3 -> @1.4: glide from YOU_CHASE over the roof and in through the windscreen into IN_CAR:
+      eye at the driver's head (0.35 m right of centre, 1.15 m up), target the car ahead, 24 mm:
+      lower third = dashboard (speedometer left of the wheel hub, the instruction card on the dash),
+      upper two thirds = windscreen with the cars ahead and the curve. Hold.
+    motion:
+      - "cue 'what do you think happens?' @0.48-1.40: steady flow; the speedometer needle sits at 30; the wheel turns a hair with the curve"
+      - "[span 1] 'a little slower' @1.89-2.40: imagined (cool grade + soft vignette): the needle eases 30 -> 24, the car ahead drifts a little slower; snap back"
+      - "[span 2] 'stay the same' @2.79-3.39: imagined: needle back at 30, nothing changes; snap back"
+      - "[span 3] 'stop' @4.98-5.60: imagined: brake lights fill the windscreen, needle drops to 0; snap back"
+      - "pause @5.6-6.49 (0.8 s): the present, ungraded: needle steady at 30, cars ahead flowing, the wheel still; a clock-like tick from the dash"
+    light: "none"
+    media: "none"
+    overlays: "speedometer dial (km/h, in-world); dash card '30 km/h · DRIVE SAFELY'"
+    enter: [car interior]
+    exit: []
+    transition_in: "camera glides into the car"
+    transition_out: "the same windscreen view, present"
+    sfx: "a soft 'tick' on each option; held silence with a dash tick under the 0.8 s guess"
+    hero_moment: false
+    risks: "car interior is a new asset (dash, wheel, gauge, seats): generated, satin plastics; keep it dim so the windscreen reads; no hands, no people"
+    why: "Strategy §0: three options, a real pause. Showing each future from your own seat makes the guess personal."
+    built: ""
+
+  # ─────────────────────────── S04 · It jams ───────────────────────────
+  - beat: B04.1
+    scene: s04_jam
+    t: [52.33, 59.30]
+    vo: "[It jams]. /0.3 Cars [bunch up and stop], / roll on, / then stop again, / with nothing on the road at all."
+    intent: "The break: the circle jams, with nothing in the way."
+    composition: {STAGE: [windscreen of red, then the knot from low outside], CAPTION: "kit captions"}
+    set: "30 cars; the model's own wave growing from a tap half a lap ahead (seeded in B03.2)"
+    camera: >-
+      IN_CAR hold to @1.9. @1.93 'Cars' -> @4.4: pull straight back out through the rear window and
+      down to KNOT_LOW (smooth 2.5 s): eye (outside the ring, 0.6 m up, 14 m from the knot's middle),
+      target the knot, 24 mm; the knot spans px x 120-860 in the middle of STAGE (clear of the
+      button rail), the empty lane beyond it curving
+      away clean. Hold.
+    motion:
+      - "[span 1] 'It jams' @0.36-0.94: through the windscreen, lamps ahead bloom red in a rush; your needle falls to 0; your car stops (nose dips); red pools spread on the floor ahead"
+      - "[span 2] 'bunch up and stop' @2.27-2.81: from outside: cars close up bumper to bumper and stand still, red pools merging into one long red reflection"
+      - "cue 'roll on' @3.28-3.56: the front cars of the knot pull away, lamps off"
+      - "cue 'stop again' @3.86-4.19: the cars arriving at the back of the knot stop"
+      - "cue 'nothing on the road' @4.85-6.17: rack focus to the empty lane beyond: clean floor, white lines, metre ticks, no obstacle; the knot sits in the foreground"
+    light: "floodlights dim 10% @0.4 (restored at B05.1)"
+    media: "none"
+    overlays: "none"
+    enter: [jam knot]
+    exit: [car interior (camera leaves)]
+    transition_in: "the present windscreen"
+    transition_out: "low view on the knot and the empty lane"
+    sfx: "beat drops out on 'It jams', one deep hit; brake squeals spread; quiet idle under 'nothing on the road'"
+    hero_moment: true
+    risks: "sim time x6 so the jam arrives in 0.5 s of screen time; depth of field: if the engine lacks DOF, use a focus pull by light (the empty lane brightens) instead"
+    why: "The best-looking frame of the video: red brake lights mirrored on a polished floor, and an empty road."
+    built: ""
+
+  - beat: B04.2
+    scene: s04_jam
+    t: [59.30, 65.56]
+    vo: "And every car keeps moving forward, / but the knot of stopped cars [crawls backward], / round and round the circle."
+    intent: "Seen from above: cars go forward, the jam goes backward."
+    composition: {STAGE: [the whole ring from straight above], CAPTION: "kit captions"}
+    set: "30 cars, one wide stop-and-go knot"
+    camera: >-
+      @0.0 -> @1.9: crane straight up from KNOT_LOW to TOP_DOWN (smooth 1.9 s): eye (0, 0, 150),
+      looking straight down, 28 mm, the ring filling 90% of STAGE_CORE width, centred at screen
+      px (470, 860). The only straight-down view in the video. Hold.
+    motion:
+      - "cue 'moving forward' @0.94-1.80: sim time x4 from here; the cars run counter-clockwise; a thin cyan arc arrow draws in the infield beside them, pointing the way they drive"
+      - "cue 'knot of stopped cars' @2.14-2.98: the knot shows as a dense red cluster (lamps + pools)"
+      - "[span 1] 'crawls backward' @3.40-4.30: the knot slides clockwise (against the cars), swallowing cars at its back and releasing them at its front; a thin red arc arrow outside the ring rides with it"
+      - "cue 'round and round' @4.53-6.26: the knot keeps sliding back a quarter of the ring; the cyan arrow stays still, the red arrow travels"
+    light: "none"
+    media: "none"
+    overlays: "none (arrows are thin abstract lines)"
+    enter: [cyan flow arrow, red jam arrow]
+    exit: ["both arrows at the end"]
+    transition_in: "continuous crane up"
+    transition_out: "top-down view"
+    sfx: "low pulsing stop-go rhythm, one pulse per car leaving the knot"
+    hero_moment: false
+    risks: "F4: ~20 km/h backward; at x4 that is ~22 m/s on screen: a quarter lap in ~3.5 s, as planned"
+    why: "One clear picture for the backward wave, without the 'cause long gone' line the competition uses."
+    built: ""
+
+  # ─────────────────────────── S05 · Why ───────────────────────────
+  - beat: B05.1
+    scene: s05_why
+    t: [65.56, 72.36]
+    vo: "So what changed? / Each driver lost [about two metres] of space. / That's [about half a car]."
+    intent: "Five more cars = about 2 m less room each, counted on the floor."
+    composition: {STAGE: [two cars in profile and the gap with metre ticks], CAPTION: "kit captions"}
+    set: "a pearl car ahead and your orange car behind, in profile, standing on the lane (a still moment pulled out of the flow: the rest of the ring keeps moving softly behind, blurred)"
+    camera: >-
+      @0.0 -> @2.2: descend from TOP_DOWN to GAP_SIDE (smooth 2.2 s, eases out in the pause after
+      'changed?'): eye 7 m outside the ring, 0.8 m up, square to the gap, 50 mm; the two cars fill
+      ~90% of STAGE_CORE width, the gap in the middle, the inner-line ticks along the floor.
+    motion:
+      - "cue 'So what changed?' @0.29-1.2: the two cars stand at the 25-car gap: 8.7 m, about nine ticks between bumpers (each tick glints as the camera settles)"
+      - "cue 'Each driver' @2.31-2.84: behind them, the soft-focus ring of 30 cars shuffles up together: every gap shrinks at once"
+      - "[span 1] 'about two metres' @3.11-4.10: your orange car creeps forward 2.1 m to the 30-car gap (6.6 m, about seven ticks); the floor strip it leaves behind between the old and new bumper glows gold: two tick-spaces wide"
+      - "[span 2] 'about half a car' @5.48-6.26: a glass ghost copy of the hatch slides in sideways and sits over the gold strip: the strip covers half of it"
+    light: "floodlights back to full @0.5"
+    media: "none"
+    overlays: "none: the 2 m and half a car are counted (ticks, ghost car), not written"
+    enter: [gold lost-space strip, ghost car]
+    exit: ["ghost car fades @6.5", "the gold strip stays as a thin gold underline of the gap into B05.2"]
+    transition_in: "crane down from the top"
+    transition_out: "the two cars in profile; the camera begins to swing behind the orange car"
+    sfx: "a short ruler click per tick (2 clicks) on 'two metres'; soft glass chime on the ghost car"
+    hero_moment: true
+    risks: "F3/F16: 2.09 m and 0.54 of a car (checks.py). Ticks every 1 m must read at 720p: 0.05 m wide paint, every 5th longer"
+    why: "Show, then measure: the shrink is counted in floor ticks and compared to a car."
+    built: ""
+
+  - beat: B05.2
+    scene: s05_why
+    t: [72.36, 81.88]
+    vo: "But here's why that matters. / When the car ahead slows down, / you notice it [a moment late]. / With room in front, / that's fine. / You ease off gently, / and the slowdown [fades out]."
+    intent: "The reaction delay; with room it is harmless."
+    composition: {STAGE: [over your car to the car ahead, the gap glowing gold], CAPTION: "kit captions"}
+    set: "you behind one pearl car at the roomy gap (8.7 m) again, rolling at speed; the rest of the ring flowing"
+    camera: >-
+      @0.0 -> @1.9: swing from GAP_SIDE round behind the orange car to REAR_LOW (smooth 1.9 s):
+      eye 5 m behind your bumper, 1.3 m up, target the car ahead, 35 mm, moving with you. @7.9 ->
+      @9.5: crane up 6 m (smooth) to show the car behind you too.
+    motion:
+      - "cue 'why that matters' @0.78-1.6: the gap rolls back to the roomy one (your car drops back 2 m, the gold underline lengthens)"
+      - "cue 'slows down' @2.67-3.00: the car ahead's lamps light red (0.5); it slows"
+      - "[span 1] 'a moment late' @4.20-4.68: only now your lamps light; between the two, the gold gap shrinks (two ticks swallowed)"
+      - "cue 'room in front' @5.33-6.27: the gold gap stays long enough: four-plus ticks left"
+      - "cue 'ease off gently' @7.07-7.47: your lamps soft red (0.3), your nose barely dips"
+      - "[span 2] 'fades out' @8.49-9.0: the red slowdown line, which ran from the car ahead to you, reaches the car behind faintly and fades; the gap re-opens"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "continuous camera swing"
+    transition_out: "raised rear view, flowing"
+    sfx: "a light 'tick' when the ahead lamps light, a second 'tick' when yours do (the delay you can hear)"
+    hero_moment: false
+    risks: "F9: about one second; keep the delay ~0.6 s on screen (sim-time x1), no number said"
+    why: "The delay is seen as the lag between two brake lights and heard as two ticks."
+    built: ""
+
+  - beat: B05.3
+    scene: s05_why
+    t: [81.88, 92.60]
+    vo: "But with less room, / that same moment late / means [the gap closes faster], / so you [brake a little harder]. / The driver behind you brakes harder still, / and a few cars back, / [someone has to stop]."
+    intent: "Less room: the same lag makes each driver brake harder than the one ahead, until someone stops."
+    composition: {STAGE: [REAR_LOW, then the run back down the line], CAPTION: "kit captions"}
+    set: "you at the tight gap (6.6 m) behind the same car; the cars behind you close too"
+    camera: >-
+      REAR_LOW hold to @5.4. @5.45 'The driver' -> @9.9: fast fly-through #1: the camera flies back
+      down the line at 1.5 m height beside the cars (outside the ring), passing four cars, each in
+      turn filling frame left (ease in 0.8 s, cruise, ease out into a landing). Lands on STOP_LOW:
+      eye 4 m to the side of the stopping car, 0.7 m up, 24 mm.
+    motion:
+      - "cue 'less room' @0.26-0.53: your car moves up to the tight gap; the gold underline shortens to its 30-car length"
+      - "cue 'same moment late' @1.19-2.33: the car ahead lights red; the same lag; your lamps still off"
+      - "[span 1] 'the gap closes faster' @2.63-3.50: the gold gap is swallowed quickly under your bonnet: five ticks gone in under a second"
+      - "[span 2] 'brake a little harder' @4.40-5.06: your lamps blaze (0.8), your nose dips hard; the red line under you is brighter than under the car ahead"
+      - "cue 'brakes harder still' @6.59-7.19: as the camera passes, the car behind you brakes brighter still; the line thickens and brightens car by car as the camera runs back"
+      - "[span 3] 'someone has to stop' @9.34-9.89: the camera lands on a car that halts dead, lamps full, red pool spreading; the line ends in a pool"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "continuous"
+    transition_out: "low beside a stopped car"
+    sfx: "rising brake squeals car by car (pitch climbing); a hard stop thud"
+    hero_moment: true
+    risks: "fast fly #1: 30 fps, needs 2-sub-frame motion blur; brake brightness must follow the sim's real decelerations (not faked growth)"
+    why: "The why in one move: the camera follows the growing slowdown back down the line."
+    built: ""
+
+  - beat: B05.4
+    scene: s05_why
+    t: [92.60, 101.86]
+    vo: "So traffic doesn't get slower [bit by bit]. /0.5 Below a certain number of cars, / a tap on the brakes [dies out]. /0.3 Past it, / [the same tap grows into a jam]."
+    intent: "The tipping point: under a number a tap dies; over it the same tap grows."
+    composition: {TOP: "LED board count", STAGE: [the ring from high oblique], CAPTION: "kit captions"}
+    set: "the ring, cars running; the gate"
+    camera: >-
+      @0.0 -> @2.6: crane up and back from STOP_LOW to RING_OBLIQUE (smooth 2.6 s): eye (-40, -110,
+      48), target (0, -5, 0), 28 mm; the ring a tall oval in STAGE, the LED board in TOP, the gate at
+      lower left. Hold; slow 5 deg orbit to the end.
+    motion:
+      - "cue 'doesn't get slower' @1.03-1.50: the jam clears (time-lapse x8) and the ring resets to 20 cars flowing (cars leave through the gate)"
+      - "[span 1] 'bit by bit' @1.81-2.40: cars join through the gate one at a time, 20 -> 25 on the LED count; the flow speed stays the same (no gradual slowing)"
+      - "cue 'Below a certain number' @2.95-4.0: count holds at 25; the board's digits pulse once"
+      - "[span 2] 'dies out' @4.36-5.70: one car taps (lamps flick); the red line runs one or two cars back and fades"
+      - "cue 'Past it' @6.21-6.55: five more through the gate, 25 -> 30 (one tick each)"
+      - "[span 3] 'the same tap grows into a jam' @6.82-8.70: the same car taps the same way; the line grows back car by car, brighter, into a red knot with pooled lamps"
+    light: "none"
+    media: "none"
+    overlays: "LED board 'CARS' 20 -> 25 -> 30"
+    enter: []
+    exit: []
+    transition_in: "continuous crane"
+    transition_out: "ring with a knot, high oblique"
+    sfx: "one tick per car; a soft blip for the faded tap; a swelling low tone for the growing one"
+    hero_moment: false
+    risks: "F2 wording: the board counts runs, not a live add; F8: the sim must show 25 damp and 30 grow from the identical tap (same seed, same car)"
+    why: "The video's claim in one frame: the count on the board, and what the same tap does on each side of it."
+    built: ""
+
+  # ─────────────────────────── S06 · Not the drivers ───────────────────────────
+  - beat: B06.1
+    scene: s06_drivers
+    t: [101.86, 116.11]
+    vo: "So were the drivers just careless? / No. / They were told to [drive safely] / and keep a steady speed, / and they did. / Someone always taps the brakes a little. / [With 25 cars], nobody noticed. / [With 30], the whole circle did."
+    intent: "Close the escape (bad drivers) without answering the ending: the tap is normal, the count decides."
+    composition: {STAGE: [in-car calm, then the LED board replay], CAPTION: "kit captions"}
+    set: "you in the orange car on the 30-car ring (stop-and-go); the LED board above the outfield"
+    camera: >-
+      @0.4 -> @1.6: drift from RING_OBLIQUE down into IN_CAR (smooth, through the roof glass, 1.2
+      s) and hold. @8.6 -> @9.2: pull out through the windscreen and rise toward the LED board in one
+      move (smooth 2.4 s, @8.6-11.0): BOARD: eye (0, 40, 22), target the board (0, 88, 26), 35 mm,
+      the board filling ~85% of STAGE_CORE width, the ring's far arc below it.
+    motion:
+      - "cue 'careless?' @1.04-2.0: in the car: wheel steady, mirrors show the car behind at an even distance"
+      - "cue 'No.' @2.47: the needle holds a steady 30"
+      - "[span 1] 'drive safely' @3.83-4.40: the dash card catches the light: '30 km/h · DRIVE SAFELY'"
+      - "cue 'steady speed' @4.76-5.60: needle steady; the car ahead keeps an even gap"
+      - "cue 'Someone always taps' @6.33-8.30: far ahead through the windscreen one car's lamps flick briefly (a tap)"
+      - "[span 2] 'With 25 cars' @9.14-10.70: the LED board shows a replay, top half 'RUN 1 · 25': a dot-matrix ring of 25 white dots flowing; one dot flicks red and the red fades ('nobody noticed' @10.37)"
+      - "[span 3] 'With 30' @11.59-13.46: bottom half 'RUN 2 · 30': the same tap; the red spreads into a red knot crawling backward ('the whole circle did' @12.44)"
+    light: "none"
+    media: "none"
+    overlays: "dash card; the LED board replay (in-world screen, numpy dot-matrix from the same sim runs)"
+    enter: [LED replay]
+    exit: [car interior]
+    transition_in: "drift into the car"
+    transition_out: "the board, both replays running"
+    sfx: "cabin hush; indicator-like ticks; board LED hum; the low growing tone again under 'whole circle did'"
+    hero_moment: true
+    risks: "the board is an ImageMobject on a 3D quad: check perspective works in the engine; fallback: dissolve to the board face-on, full frame"
+    why: "The drivers did nothing wrong (dash card, steady needle). The tap is the spark and the count is the fuel; both stay open for the ending."
+    built: ""
+
+  # ─────────────────────────── S07 · Your road ───────────────────────────
+  - beat: B07.1
+    scene: s07_road
+    t: [116.11, 126.02]
+    vo: "And your highway has [a tipping point] too. / That's why the same road can [flow at 7:40], / and be [stop and go by 7:50]. / Just a few more cars pushed it [over the edge]."
+    intent: "Carry the tipping point to the viewer's own commute."
+    composition: {TOP: "gantry sign with the time", STAGE: [highway lanes from the embankment], CAPTION: "kit captions"}
+    set: "stadium -> highway world (morning); your orange car among varied traffic"
+    camera: >-
+      @0.4 -> @2.7: fast fly-through #2: from BOARD the camera rises past the board, through an
+      opening panel in the dome lattice into a bright morning sky, and dives down onto the highway
+      (cross-dissolve of worlds during the 0.5 s of pure sky). Lands at HIGHWAY_3Q: eye 30 m beside
+      the road, 9 m up, target the lanes 60 m ahead, 28 mm, gantry sign in TOP. Hold; slow push 5%.
+    motion:
+      - "[span 1] 'a tipping point' @1.37-2.10: (during the fly) the dome panel swings open and the sky floods in"
+      - "[span 2] 'flow at 7:40' @3.98-4.90: landing: three lanes flowing evenly at speed; the gantry sign reads 7:40"
+      - "cue 'and' @5.32: cars stream in from the on-ramp (screen left); the gantry clock runs 7:41, 7:42 ... (minutes ticking each 0.12 s)"
+      - "[span 3] 'stop and go by 7:50' @5.45-6.70: the clock lands on 7:50; brake lamps ripple back along the lanes into a red knot"
+      - "[span 4] 'over the edge' @8.39-9.50: a last few cars merge from the ramp, and the knot widens backward across the lanes"
+    light: "stadium rig -> highway sun during the sky moment"
+    media: "none"
+    overlays: "gantry dot-matrix sign: '7:40' -> '7:50' (braess signs.py style)"
+    enter: [highway world, gantry sign, traffic]
+    exit: [stadium]
+    transition_in: "fly out of the dome"
+    transition_out: "highway with a growing knot"
+    sfx: "whoosh through the roof; morning traffic bed; brake squeals ripple"
+    hero_moment: true
+    risks: "F7 is optional and not said; 7:40/7:50 is illustrative (no study claims those times). Highway traffic: braess cars, eight body styles, varied colours, multi-lane sim (or lane copies of the ring model)"
+    why: "Personal: the viewer's own morning road, the same red knot."
+    built: ""
+
+  - beat: B07.2
+    scene: s07_road
+    t: [126.02, 133.53]
+    vo: "It's also why some on-ramps have [a traffic light] / that holds you back. / It lets cars on [a few at a time], / to keep the road [just under its tipping point]."
+    intent: "Give the ramp meter its meaning: it holds the road under the tipping point."
+    composition: {STAGE: [your car at the ramp signal, highway beyond], CAPTION: "kit captions"}
+    set: "the on-ramp; the ramp meter (signal head on a short pole, stop line, plate '1 CAR PER GREEN'); a short queue with your orange car first"
+    camera: >-
+      @0.0 -> @1.8: drift down from HIGHWAY_3Q to RAMP_LOW (smooth 1.8 s): eye 6 m behind your car, 1.4
+      m up, target the signal and the highway beyond, 28 mm; the signal head in the upper STAGE
+      (px ~600, 620), the highway flowing across the back. Hold.
+    motion:
+      - "cue 'It's also why' @0.26-0.97: your orange car rolls down the ramp toward the signal behind two other cars that go through"
+      - "[span 1] 'a traffic light' @1.60-2.30: the signal lights red; your car rolls up and stops at the stop line"
+      - "cue 'holds you back' @2.29-2.95: you wait; your lamps red; highway cars stream past behind the signal"
+      - "[span 2] 'a few at a time' @4.24-5.20: green for 0.5 s: you go; red; the next car stops; green: it goes (two cycles)"
+      - "[span 3] 'just under its tipping point' @5.86-7.30: you merge into a gap; the highway beyond keeps flowing, no brake lamps; the gantry in the distance still shows 7:50"
+    light: "none"
+    media: "none"
+    overlays: "ramp-meter plate '1 CAR PER GREEN' (real-world sign text)"
+    enter: [ramp meter]
+    exit: []
+    transition_in: "continuous drift"
+    transition_out: "your car merging into the flowing highway"
+    sfx: "a relay click per signal change; engine pulling away on green"
+    hero_moment: false
+    risks: "F10: the purpose said is FHWA's (keep entering traffic near capacity). No benefit numbers"
+    why: "A thing the viewer sees every week, with a new meaning."
+    built: ""
+
+  # ─────────────────────────── S08 · Five less ───────────────────────────
+  - beat: B08.1
+    scene: s08_end
+    t: [133.53, 139.49]
+    vo: "So take [five cars away], / and the circle [flows again]. /0.5 A road doesn't fill up slowly. / [It tips]."
+    intent: "The undo: five out, it flows. The rule said once."
+    composition: {TOP: "LED board count", STAGE: [the ring and the gate], CAPTION: "kit captions"}
+    set: "back in the stadium: 30 cars with a knot (the first frame matches the highway knot's screen spot)"
+    camera: >-
+      @0.0-0.4: match-dissolve from the highway knot to the ring knot (same screen spot). Then
+      GATE_3Q hold; @3.3 -> @5.0: slow push down toward HOOK_LOW (smooth 1.7 s, ends half-way).
+    motion:
+      - "[span 1] 'five cars away' @0.87-1.70: five cars peel off the ring into the gate (one each 0.15 s); the LED count 30 -> 25"
+      - "[span 2] 'flows again' @1.98-3.0: the knot loosens: lamps go dark front to back, pools fade, gaps even out, the flow returns"
+      - "cue 'fill up slowly' @3.72-4.70: even flow, the camera easing down toward the gate"
+      - "[span 3] 'It tips' @5.03-5.50: the gate lamps start turning again and five cars appear in the tunnel mouth, waiting"
+    light: "none"
+    media: "none"
+    overlays: "LED board 'CARS 30' -> 'CARS 25'"
+    enter: []
+    exit: ["five cars (into the gate), then back at the mouth"]
+    transition_in: "match-dissolve on the knot"
+    transition_out: "low toward the gate, five cars waiting"
+    sfx: "gate motor; release of tension (pad opens) on 'flows again'; one low hit on 'It tips'"
+    hero_moment: true
+    risks: "the match-dissolve needs both knots at the same screen position and scale"
+    why: "The undo makes the rule feel true; 'It tips' sets up the loop."
+    built: ""
+
+  - beat: B08.2
+    scene: s08_end
+    t: [139.49, 144.18]
+    vo: "So who caused the jam? /0.4 The driver who [braked], / or [the five who joined]?"
+    intent: "The open question; the last frame is frame 0."
+    composition: {STAGE: [ring cars passing close, the gate with five cars], CAPTION: "kit captions"}
+    set: "25 cars flowing; five cars waiting in the gate"
+    camera: "finish the push to HOOK_LOW exactly (eye (6.0, -55.2, 0.75), target (-14, -47.5, 1.2), 24 mm) by @3.2; hold"
+    motion:
+      - "cue 'who caused the jam?' @0.53-1.40: cars pass the lens; the pause holds"
+      - "[span 1] 'braked' @1.87-2.50: a ring car passing up the lane flicks its lamps (a tap), a short red line starts"
+      - "[span 2] 'the five who joined' @3.13-4.40: the five start to roll out of the gate, the first nose into the light: the exact state of frame 0 at the last frame (loop)"
+    light: "none"
+    media: "none"
+    overlays: "none"
+    enter: []
+    exit: []
+    transition_in: "continuous push"
+    transition_out: "loop to frame 0"
+    sfx: "the beat from frame 0 restarts under the last word so the loop is seamless"
+    hero_moment: false
+    risks: "loop: last frame's car positions must equal frame 0's (run the hook sim from B08.2's end state)"
+    why: "The question stays open, and the loop answers neither side."
+    built: ""

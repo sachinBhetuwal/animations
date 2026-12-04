@@ -1,0 +1,56 @@
+# Copy to videos/<slug>/project.toml and fill [video]. Gate state and settings for one video.
+
+[video]
+slug = "phantom-jam"
+title = "Five more cars: the phantom traffic jam (working title)"
+length_seconds = [60, 120]   # soft range, not a target: length follows the approved ideas
+max_seconds = 180            # hard limit (QA fails here)
+format = "9:16"
+
+[voice]
+backend = "gemini"    # wording approved 2026-11-30; Puck = user default (standard pace)
+voice = "Puck"
+model = "gemini-3.8-flash-tts"
+rate = "-8"           # percent, edge only (empty voice = en-US-AndrewMultilingualNeural)
+
+[captions]
+style = "glass"       # "F glass pop"
+keywords = ["five", "stopped", "faded", "fades", "stop", "jams", "backward", "harder", "bit", "careless", "tipping", "edge", "tips", "braked", "joined", "25", "30"]  # drawn in gold
+
+[profiles.draft]
+size = [540, 960]
+fps = 30
+preset = "ultrafast"
+crf = 28
+
+[profiles.final]
+size = [720, 1280]    # vid deliver upscales to 1080×1920
+fps = 30
+preset = "slow"
+crf = 16
+
+[gates]               # A_research, B_script, C_storyboard, E_final
+A_research = "approved 2026-11-30 (angle A: five more cars; ending question 1)"
+B_script = "approved 2026-11-30 (draft 1b; Gemini Puck take as read, 144.2 s, sound/audition/Puck/take.wav)"
+C_storyboard = "approved 2026-11-30: stadium look, our sedan, hook preview (board/toy/motion.py)"
+E_final = "approved 2026-11-30 (user: 'Yes, approved'; deliver/youtube.mp4, neon cover)"
+
+[pins]
+manimgx = "0.1.1"
+edge_tts = "7.3.1"
+
+# Filled in stages 5-7: [mix] (short-sound), [metadata] (short-deliver).
+
+[cover]
+poster = "board/poster.png"   # a poster made for the cover, approved by the user (short-deliver)
+
+# Sound is built by sound/soundtrack.py (it writes build/<profile>/mixed.mp4). Do NOT run `vid mix`.
+
+[metadata]
+titles = ["Five more cars. How much slower is traffic?", "Why do traffic jams appear out of nowhere?",
+          "Five more cars did this to traffic"]
+description = """Scientists in Japan sent cars round a circle inside a baseball stadium, then ran it again with five more. What would you expect to change?
+The cars and numbers follow a 2009 experiment (published 2013). Each car count was a separate run, and the moving cars here come from a simple traffic model."""
+instagram = """Same circle, same rule, five more cars. So who caused the jam: the driver who braked, or the five who joined?"""
+hashtags = ["#traffic", "#science", "#shorts"]
+

@@ -1,0 +1,534 @@
+# THE shot plan (Gate C). Times and word cues from build/readthrough.json (final voice, gap 0.1 s).
+# Units: scene units (frame 8 x 14.22). Hero bomber wingspan 6.4, nose +y, z up. Camera: phi from
+# +z, theta azimuth (-90 = nose up on screen), z = zoom, fd = focal distance, pin = world point ->
+# screen point (reference px of 1080x1920). Models: world.py. Look: look.py. Stills: board/lookdev.py.
+# "@0.31" = seconds after the beat starts. Easing: smooth, in3 (ease-in cubic), out4 (ease-out quart),
+# back (small overshoot), linear.
+
+global:
+  quality_bar: >-
+    Lit, painted 3D aircraft over a real environment (sunset cloud sea, concrete airfield, wooden
+    desk, night sky). Never a flat background. Every number is countable objects. Something new
+    happens at least every 1.2 s; camera moves land on bracketed words.
+  environment: >-
+    Flight shots: a volumetric cloud sea rendered by sky/clouds.c (sun self-shadowing, hazed horizon)
+    on a camera-facing card behind the aircraft (world.backdrop). One sky per section (world.SKIES):
+    S01 home (late sun, broken heaps), S02 high (deeper blue, sun from the left), S05 storm (heavy,
+    dark), S06 clear (bright and warm, low horizon). In motion the sky camera's heading follows theta
+    and its position advances 1.2 u/s along the flight (the clouds scroll under the plane); a change of
+    sky crossfades over 0.6 s during a camera move. Airfield (airfield.py): old concrete to a hazed
+    horizon with corrugated huts, a control tower and a cumulus sky (SKIES field), seen from 13 u up,
+    12 deg down; 400 places in rows of 3, 4, 5 ... (6.8 x 12 apart), noses toward us. Hangar
+    (hangar.py): stained concrete, corrugated doors with one slid open onto daylight, trusses, two
+    pendant lamps with lit cones, drums, bench, ladder. Wooden desk for Wald. Night studio
+    (studio.py, figures.py): dim foam wedges, long wood table, ON AIR box, three dim rows of standing
+    listeners.
+  lighting: >-
+    Flight (world.flight_lights): a Radiance panorama made from the section's sky, warm key from the
+    sun's side with shadows (i1.7, S06 2.4), a warm edge nearer the sun, cool bounce from the clouds
+    below. Airfield: the field sky's panorama (0.55) and its sun (1.9). Hangar: env 0.16, a warm key
+    spot from front left (shadows), a daylight spot through the door, a warm spot under each lamp.
+    Desk key (-4,1,5), env 0.55. Studio: env 0.16, warm spot front left, weak blue spot right, dim
+    blue points on the wall; people carry baked rim light (figures.shaded: cool from the right, warm
+    from the left). Camera: agx, exposure 1.2, bloom 0.06, SSAO 0.5.
+  materials: >-
+    Airframe textured olive (rough 0.55, panel lines, rivets, soot); cowls dark metal; glazing glossy
+    dark blue; armour dull scuffed steel with flush rivets; brass rounds; torn-metal hole lips. Unlit (glow): socket lips,
+    empty stencils, sparks, fire, smoke.
+  motifs:
+    - "gold ring with black puncture = a hit we can see (survivors)"
+    - "cyan = expected but missing: empty rack sockets, painted empty parking places, ghost planes"
+    - "coral = WRONG, the impact, a plane going down"
+    - "a bullet hole = punched dark centre with torn metal; a counted hit = a standing brass round"
+    - "the curved riveted steel sleeve: appears in the hook, thrown off in S02, seats on the engines in S06"
+    - "one hero bomber persists from frame 0 to the loop"
+  transitions: >-
+    No cuts. S01>S02 same shot. S02>S03 plane descends onto the airfield as the cloud sea dims, camera
+    pulls out. S03 desk: dive onto one parked plane which becomes the desk model; pull back off the
+    desk to the fleet. S03>S04 push into the centre plane. S04>S05 pull out to the fleet, then ghosts
+    lift into the sky. S05>S06 camera follows one survivor. S06>S07 an alarm clock sweeps in and the sky
+    becomes a night studio with a speaker on air. S07 loop: the lit clock face blooms back into frame 0.
+  camera_language:
+    - "fd 20-22 for flight (drama), 28-30 for counting shots"
+    - "orbit under 6 deg/s while captions are read"
+    - "hero inside STAGE_CORE, left of the button rail; titles in TOP; nothing below y 1330"
+    - "geometry is never rescaled: the fleet is built at hero size (spacing 6.6 x 6.1) and framed by zoom"
+  hold: 0.1   # self.beat(..., hold=0.1) to match the read-through gap
+  render_cost: >-
+    Hero bomber built once and moved. Fleet = two merged meshes (returned, empty) rebuilt only when
+    membership changes, in batches of rows. Cloud backdrop: 1.3-2.1 s per frame at 720x1280 (2 samples,
+    12 cores, needs gcc), about 20 min extra on the final render. Hits grouped per part. Heroes use SCALE 1 geometry except the S05 formation (smaller planes
+    farther off) and the desk model (a model). A still is about 4 s at 1080x1920; finals 720x1280@30, one render at a time.
+
+beats:
+  - beat: B01.1
+    scene: s01_hook
+    t: [0.0, 2.44]
+    vo: "This warplane made it home with holes in its body."
+    intent: "a battered plane that survived"
+    composition: {STAGE: "bomber, wingspan 85% of width", CAPTION: kit}
+    set: "S01 sky and cloud sea, bomber already banking in; no holes yet"
+    camera: "frame 0 phi 58, theta -70, z 1.0 > phi 55, theta -61, z 1.09 (the hero still), fd 20, pin (0,0,0)>(440,875); push-in out4"
+    motion:
+      - "frame 0: bomber enters from lower-left at 2 u/s, 8 deg bank levelling by @1.2; props spin 9 rev/s"
+      - "cue @0.0: two flak puffs burst beside the left wing and drift back"
+      - "[with holes in its body] @1.29: 80 holes punch in, nose to tail wave @1.29-2.2, each with a 0.12 s spark; plane shudders 2 times"
+    light: "each wave adds a 0.1 s warm flash (key +20%)"
+    media: none
+    overlays: none
+    enter: [bomber, holes, flak]
+    exit: ["flak: drifts out"]
+    transition_in: "frame 0 (loop target)"
+    transition_out: "continuous"
+    sfx: "engine drone, rapid metal pings with the holes"
+    hero_moment: true
+    risks: "hit meshes must follow the plane (group them with it)"
+    why: "motion at frame 0; the holes arrive on the word"
+    built: "motion.py: phi 58>55, theta -70>-61, z 1.0>1.09 by @2.3 (the still); bank 18>9 deg (the still is banked 9, so it levels in B01.2); props 3.7 rev/s (9 reads backwards at 30 fps); 85 hits (1.29-2.12); each flak burst throws the plane; cloud drift 0.6 u/s (all beats; 1.2 bared the sea by B01.3); sky pitch half-follows phi; Build (s01_hook.py): same motion, from scenes/common.Stage; cloud sea at the profile's pixel size, 2 samples, drafts too; user 2026-11-25: holes gathered on the body (lookdev.hook_holes: 62 = 50 fuselage, 11 wings and tail, 1 engine), replacing the all-over set of the approved stills and preview"
+  - beat: B01.2
+    scene: s01_hook
+    t: [2.54, 1.39]
+    vo: "Where would you add armour?"
+    intent: "the viewer takes the decision"
+    composition: {TOP: "none", STAGE: "plane + plate", CAPTION: kit}
+    set: "holed bomber level"
+    camera: "orbit theta -62>-72, phi 40>36, z 1.17>1.08; smooth, settles @1.2"
+    motion:
+      - "[Where would you add armour?] @0.04: one curved riveted steel sleeve drops in from the top-right, tumbling, stops 1.5 u above the plane @0.67 (back easing)"
+      - "cue @0.67 'armour': its shadow slides over the skin nose > wing > tail @0.67-1.35, the sleeve following"
+    light: none
+    media: none
+    overlays: none
+    enter: [steel sleeve]
+    exit: []
+    transition_in: continuous
+    transition_out: "plate keeps hunting"
+    sfx: "metal ring as the plate stops"
+    hero_moment: false
+    risks: "sleeve must clear the props"
+    why: "a physical object asks the question"
+    built: "motion.py: phi 55>49, theta -61>-66.5, z 1.09>1.0 (planned phi 40>36 broke continuity with the stills); plate at the S02 still's size (1.28) from here on; its shadow on the skin is a painted decal (the key sun throws the real one off the plane); Build: unchanged from motion.py (review build s01_1: the sleeve's shadow hardly reads, it looks seated on the left engine; left as approved)"
+  - beat: B01.3
+    scene: s01_hook
+    t: [4.03, 1.78]
+    vo: "It's heavy, so you can't put it everywhere."
+    intent: "armour is limited: you must choose"
+    composition: {STAGE: "plane buried in steel sleeves", CAPTION: kit}
+    set: "plane + one sleeve"
+    camera: "z 1.08>1.0, tracks the plane's sag (pin follows z); smooth"
+    motion:
+      - "cue @0.15 'heavy': sleeves clamp onto nose, fuselage, both wings, both engines and tail @0.15-0.7, 0.08 s apart; plane sinks 0.8 u and pitches 7 deg"
+      - "[can't put it everywhere] @0.93: all but one shake loose and tumble into the clouds @0.93-1.6 (in3); plane springs back; one sleeve hovers"
+    light: none
+    media: none
+    overlays: none
+    enter: [6 more sleeves]
+    exit: ["6 sleeves: fall (too heavy)"]
+    transition_in: continuous
+    transition_out: "one plate hovering"
+    sfx: "heavy clanks, engine strain, whoosh"
+    hero_moment: false
+    risks: "9 plate meshes max"
+    why: "do the verb: weight is shown"
+    built: "motion.py: 7 plates (6 + the hero plate), clamps land @0.34-0.82 with painted contact shade under each; camera follows 40 % of the sag, z 0.95>0.97; Build: unchanged from motion.py; S01 ends at 5.91 s, its clip holds 179 frames (to 5.933 s) and saves t_end 5.91 + carry 0.057 for s02"
+  - beat: B02.1
+    scene: s02_catch
+    t: [5.91, 2.41]
+    vo: "Where the holes are, right? Wrong."
+    intent: "the obvious answer, then slapped down"
+    composition: {TOP: "WRONG (coral, 150)", STAGE: "plane, sleeve, spark burst", CAPTION: kit}
+    set: "plane, one hovering sleeve"
+    camera: >-
+      z 1.17>1.08 push toward the fuselage cluster, phi 55>50, theta -61>-72, fd 20; sky home>high over @0.0-0.6; on 'Wrong'
+      @1.66 a 0.15 s shake
+    motion:
+      - "[Where the holes are] @0.04: fuselage holes flare one after another @0.04-0.8; the curved plate lines up over them and dives @0.5-1.6"
+      - "[Wrong] @1.66: the plate strikes edge-first and kicks off up-right, spinning (the still is 0.1 s after contact); a warm flash and a spray of sparks from the struck edge; WRONG stamps into TOP (scale 1.4>1, 0.15 s)"
+    light: "key dips 30% for 0.3 s on 'Wrong'"
+    media: none
+    overlays: "WRONG, pinned, TOP"
+    enter: [sparks, WRONG]
+    exit: []
+    transition_in: "the hovering plate commits"
+    transition_out: "frozen 0.2 s, then the camera starts to leave"
+    sfx: "music stops before 'Wrong'; hard hit on it"
+    hero_moment: true
+    risks: "plate must clear the TOP word"
+    why: "the user's own punchline; silence then impact"
+    built: "motion.py: push in to z 1.37 on the fuselage hits @0.5-0.8, back to the S02 still (z 1.06, phi 50, theta -72) by @1.54; plate first swings clear of the fuselage so the gold rings show, then lines up @1.04 and dives @1.34-1.66; key dips before contact (not on 'Wrong', which is the still frame) and through the sky crossfade; held 0.2 s creep from @2.02; user 2026-11-25: new body-hole layout, about nine gold flare rings (was about twenty). 2026-11-26, user (longer pause before 'Wrong'; 1.2 s was too long): voice pause 0.45>0.8 s, so 'Wrong' and the strike are at 7.86 (planned 7.57, beat 2.41 s); the plate still lines up @1.04, draws back by @1.39, hangs poised and rising, shivers, and falls @1.63-1.95; the camera takes the whole pause to draw back; WRONG, sparks and light follow the word. Not re-reviewed; pause approved by the user 2026-11-26."
+  - beat: B02.2
+    scene: s02_catch
+    t: [8.42, 1.92]
+    vo: "You're only seeing the planes that came back."
+    intent: "the sample is filtered"
+    composition: {STAGE: "one plane becomes a field of returned planes with gaps", CAPTION: kit}
+    set: "plane over clouds"
+    camera: "pull back and drop to the airfield view (airfield.py: eye 13 u up, phi 78, theta -80>-90, f 1890 px, fd 40); in3-out4, lands @1.49 'back'"
+    motion:
+      - "cue @0.0: debris, plate and WRONG whip away; plane descends, the cloud sea gives way to the concrete and horizon @0.1-0.7"
+      - "[that came back] @1.13: parked planes roll in row by row around it @0.4-1.5 (from +y, 0.04 s per row); some places stay empty (no marking yet)"
+    light: "key to airfield (3,-4,6)"
+    media: none
+    overlays: none
+    enter: [apron, hangars, fleet]
+    exit: ["sparks, sleeve, word: dismissed", "cloud sea: now on the ground"]
+    transition_in: "pull-back from the rejected answer"
+    transition_out: "fleet holds with gaps"
+    sfx: "propeller taxi wash"
+    hero_moment: false
+    risks: "render cost of 400 aircraft: three front rows full model, the rest merged light meshes"
+    why: "show the survivors as a group before naming numbers"
+    built: "Build (s02_catch.py, class Catch on common.Stage from stage 8.13), rework after review round 2: plate, sparks, WRONG gone @0.0-0.34; level nose-first sink @0.0-0.45 into banks of cloud cut from sky/clouds.c renders while the sea camera descends 1.6 u; about 0.13 s of full cloud @0.41-0.51 hides the swap to the airfield (not a plain sea>concrete fade); then a low camera (phi 71) tracks the landing: nose toward us, touch-down @0.84, two bounces, tyre dust, cast shadow, roll into the front-row left place with a 22 deg swing; one pull-back @0.92-1.49 onto the S03 still camera (airfield.py F.PHI 78, F.THETA -90; planned continuous pull-back from the held frame); rows taxi in from 36 u behind, front first, start @0.80+0.03r, end @1.66+0.015r (last @1.92; planned @0.4-1.5); empty places: oil and chocks as in the still, no cyan paint; field light set as in the S03 still, not (3,-4,6). video-review build s02_3: FAIL (cloud lying on the apron as we come out, hero darker on the ground, fleet look); after it, at the user's request, the cloud lifts off upward behind one ragged grey base @0.49-0.55 with no loose puffs left over the apron (not re-reviewed). User accepted S02 on 2026-11-25, waiving the open review notes. 2026-11-26: starts at 8.42 (0.29 s later, the longer pause); motion unchanged."
+  - beat: B03.1
+    scene: s03_example
+    t: [10.44, 3.83]
+    vo: "In 1943, the mathematician Abraham Wald worked on this puzzle."
+    intent: "meet Wald through the work"
+    composition: {TOP: "Abraham Wald / mathematician · 1943", STAGE: "desk: memo page, model plane, pencil", CAPTION: kit}
+    set: "fleet"
+    camera: "dive onto one front-row plane @0.0-1.0 (airfield view > z 1.0, phi 78>30); desk fades up under it; then slow slide theta -90>-84 with z 1.0>1.08"
+    motion:
+      - "cue @0.19 '1943': the parked plane becomes the desk model (same top view) as wood replaces concrete @0.6-1.2"
+      - "[Abraham Wald] @2.05: memo page slides in and lands @2.5; its title lines print one by one @2.05-2.7; name writes in TOP"
+      - "cue @2.89 'worked': the example table fills row by row @2.9-3.5 while the pencil ticks each row; model turns 20 deg @3.2-3.8"
+    light: "desk key (-4,1,5), env 0.55; a warm lamp pool brightens on 'Wald'"
+    media: >-
+      Our own typeset page carrying the memo's real title and its Part V table (400 planes: 240, 68,
+      29, 12, 10 by hits; CNA CRC 432 p. 62), marked hypothetical; not a facsimile. No photo: the
+      Commons photo's licence conflicts with Oberwolfach's terms (settled at Gate C: memo page only).
+    overlays: "name + 'mathematician · 1943' in TOP"
+    enter: [desk, memo, pencil, name]
+    exit: ["fleet: below the dive"]
+    transition_in: "dive onto one survivor"
+    transition_out: "model lifts off the desk"
+    sfx: "paper slide, pencil scratch"
+    hero_moment: false
+    risks: "memo text must stay legible at 720 wide (title only)"
+    why: "a person introduced by a real artefact title, no name-only card"
+    built: "Build (s03_example.py, class Example; times s from the scene start): hero lifts straight up @0.05, half turn @0.35-1.12 while the camera dives; the desk (the still's, built 1/0.55 larger round the true-size hero) comes in as a thick slab, near edge crossing the frame from the top @0.60-1.24 (planned: fade up under it), hero set down @1.15; close on the model until @1.75, drawn back to the memo composition by @2.55; theta -90>-87 and zoom x1.03 (planned -84, x1.08: table rows stay level, props stay in frame); model a little higher and memo lower than the still; slide rule and ink bottle added (not in the still); '1943' large @0.19, moves into the subtitle @1.30-1.62; 'mathematician' @1.42; pencil put down @1.42, rounds slide in @1.50; memo slides in @1.35-2.45 (planned @2.05-2.5), title lines @2.05-2.55, name letter by letter @2.05; rows @2.89-3.28, ticks @3.00-3.53; model turns -20 deg @3.2-3.8. video-review s03_1, s03_2: FAIL (desk edge reads as a wipe/hovering slab; hero overlaps its neighbour on the way up)"
+  - beat: B03.2
+    scene: s03_example
+    t: [14.37, 2.72]
+    vo: "In one of his examples, 400 planes fly a mission."
+    intent: "400 countable planes"
+    composition: {TOP: "counter 0>400 + 'example numbers'", STAGE: "rows widening to the horizon, all 400 in frame", CAPTION: kit}
+    set: "desk model"
+    camera: "rise off the desk to the airfield view: phi 30>78, theta -84>-90, to f 1890 px, fd 40; lands on '400' @1.12"
+    motion:
+      - "cue @0.19: the model lifts, desk drops away into the apron @0.0-0.9"
+      - "[400 planes] @1.12: grid completes to all 400 places column wave @0.6-1.5; counter ticks to 400; at @2.05 'fly' every plane lifts 8 u together and its shadow stays, hangs @2.7"
+    light: "airfield"
+    media: none
+    overlays: "counter (gold, 120) + 'example numbers' (highlight, 44) in TOP; label stays through S05"
+    enter: [full grid, counter, label]
+    exit: ["desk, memo, name: left behind"]
+    transition_in: "from the desk model"
+    transition_out: "fleet airborne"
+    sfx: "mass take-off rumble"
+    hero_moment: false
+    risks: "two merged meshes only"
+    why: "show, then measure"
+    built: "desk leaves back up the frame with its things @3.98-4.50; 'example numbers' @4.42; count 0>400 @4.55-5.43 as a left-to-right sweep in which columns hop and the 41 empty places fill from above; one push forward, 2 u, @5.0-9.29; reworked 2026-11-26 (user): the fleet takes off front first from @5.66 in a loose formation (own start and station per aircraft), front row 14-17 u up and drawn toward us, far rows about 5 u (planned: all 8 u together); the camera tips up 7 deg @5.66-7.89; shadows stay under them and fade. video-review s03_3: FAIL (airfield light flat, fleet in a thin band over bare concrete)"
+  - beat: B03.3
+    scene: s03_example
+    t: [17.19, 2.44]
+    vo: "359 come back. 41 don't."
+    intent: "41 are gone"
+    composition: {TOP: "359 came back | 41 didn't", STAGE: "flight line to the horizon, 41 painted empty places, 7 of them near", CAPTION: kit}
+    set: "airborne fleet"
+    camera: "slow push forward 2 u at the airfield view; small 0.1 s thump on '41'"
+    motion:
+      - "[359 come back] @0.04: 359 land in a row-by-row wave @0.04-1.15; '359 came back' counts up"
+      - "[41 don't] @1.71: after the pause the 41 airborne ones drift up and out, blink coral, vanish @1.71-2.1; each empty place gets its painted cyan box and wash and its oil stains, then two pairs of chocks drop in @1.8-2.4; '41 didn't' (cyan)"
+    light: "field sun; olive planes on pale concrete"
+    media: none
+    overlays: "two counts in TOP, 'example numbers' under them"
+    enter: [empty places, counts]
+    exit: ["400 counter: split into the two counts", "41 planes: lost"]
+    transition_in: continuous
+    transition_out: "empty places stay"
+    sfx: "touchdown flutter, silence, 41 low ticks"
+    hero_moment: true
+    risks: "caption must not cover the last rows (checked on the still)"
+    why: "the central image: what is missing, made visible"
+    built: "reworked 2026-11-26 (user): rows land front first, touching @7.39-8.09, counted as they touch, '359 came back' centred, sliding left when '41 didn't' arrives; the lost front-centre aircraft stays up, comes down in front of its place and at '41' @8.46 turns coral and banks out to the left, large; the other 40 sink a little, turn coral, head off the same way and blink out by @9.0; boxes paint in @8.58-9.0, its box first, chocks drop after them; thump @8.46. video-review s03_3: FAIL (departure now reads; open: flat light, front-right plane and box under the button rail, hero drawn over neighbours in the desk transitions)"
+  - beat: B04.1
+    scene: s04_gap
+    t: [19.73, 2.09]
+    vo: "The survivors carry 202 hits."
+    intent: "all the evidence in one place"
+    composition: {TOP: "counter > 202", STAGE: "one bomber on the apron, top view", CAPTION: kit}
+    set: "flight line with empty bays"
+    camera: "push down onto a front-row plane as the hangar walls rise round it, to phi 69, theta -90, z 1.02, fd 24; lands @1.66"
+    motion:
+      - "cue @0.2: gold sparks rise from every returned plane and stream to the centre one @0.2-1.5"
+      - "[202 hits] @0.94: 202 holes stamp onto it in four part waves (fuselage 78, fuel 31, other 54, engines 39), counter ticks to 202 @1.66"
+    light: none
+    media: none
+    overlays: "counter gold in TOP; 'example numbers' small"
+    enter: [202 holes, counter]
+    exit: ["fleet: leaves frame with the push"]
+    transition_in: "evidence collects"
+    transition_out: "plane holds, top view"
+    sfx: "rising granular ticks"
+    hero_moment: false
+    risks: "exactly world.PART_HITS counts"
+    why: "202 is countable on screen"
+    built: "Build (s04_gap.py, class Gap; s = s from the scene start, 19.73 s). User chose the planned move over a top-view dive (\"B: walls rise\", 2026-11-26). Camera: out of S03's creep down onto the hero (phi 42, z 1.25) @0-0.82, low behind it (phi 75) @0.76-1.16, up to phi 64, z 1.02 @1.62-2.02 (planned phi 69). Hero pivots 152 deg to face away @0.2-1.35, props run down. 140 brass rounds lift off the front 7 rows @0.18-0.46 (planned: sparks from every returned plane) and stamp onto it; the 62 hook holes flash in; 202 in Wald's spread, fuselage, fuel, other, engines @0.94-1.66; counter fades in @1.22 (reads about 100 by then). Apron > hangar floor @0.62-0.84 with rows 0-1 and their boxes gone while out of view; sun > lamps @0.72-1.45; back wall rises @1.08-1.66 through a dark seam with dust and a camera thump, hiding the fleet; bench, ladder, drums rise @1.12-1.72; truss and lamps come down @1.50-2.01. No side walls (they would change the approved view). video-review s04_1, s04_2: FAIL"
+  - beat: B04.2
+    scene: s04_gap
+    t: [21.92, 2.99]
+    vo: "If hits land at random, bigger parts should catch more of them."
+    intent: "area predicts hits"
+    composition: {STAGE: "plane under a rain of random hits", CAPTION: kit}
+    set: "holed plane"
+    camera: "z 1.03>0.98, theta -90>-86; smooth"
+    motion:
+      - "cue @0.22: the 202 holes lift to a hovering layer 1.5 u up (clean plane underneath) @0.0-0.5"
+      - "[bigger parts] @1.30: they fall again as an evenly random shower: grey-white test rounds, uniform over the silhouette, @0.5-2.6; wing, fuselage panels flash cyan in order of size @1.3-2.7 as counts pile up on them"
+    light: none
+    media: none
+    overlays: none
+    enter: [test rounds]
+    exit: ["202 real holes: parked above, return next beat", "test rounds fade @2.7"]
+    transition_in: continuous
+    transition_out: "engines start to glow"
+    sfx: "rain of ticks"
+    hero_moment: false
+    risks: "rebuild the shower in 12 batches, not per frame"
+    why: "the assumption shown, not told"
+    built: "camera phi 64>55 and theta -90>-86, z 1.02>0.98 (planned phi 69 held, z 1.03>0.98). The holes turn into gold marks, rise 1 u and fade by @0.55 (planned: park 1.5 u up). 202 grey slugs fall in 24 batches landing @0.62-2.55 and leave grey dents: 54 on the engines (35/130), 148 evenly over wings, body and tail. Instead of cyan panel flashes: cyan outline on the wings @1.30 and the tail @1.95, each with a growing stack of discs, one per hit, labelled \"wings\" and \"tail\" (no numbers). All leave @2.74-3.02. \"202 hits\" stays, dimmed. video-review s04_1, s04_2: FAIL (test hits read as white ring stickers)"
+  - beat: B04.3
+    scene: s04_gap
+    t: [25.01, 4.87]
+    vo: "The engines are over a quarter of the target. So expect about 54 hits there."
+    intent: "a prediction for the engines"
+    composition: {TOP: "expected 54", STAGE: "plane in the hangar, 54-place rack in front", CAPTION: kit}
+    set: "clean plane"
+    camera: "z 0.98>1.2 toward the engines by @1.5, back to 1.03 as the rack rises @2.0-2.8"
+    motion:
+      - "[over a quarter] @0.70: both nacelles glow cyan; a bar of the whole target (130 blocks) lays out below the plane and 35 of them light @0.7-1.5 (35/130 = 27%)"
+      - "cue @2.02 'So': the bar folds into the steel tally rack @2.0-2.8"
+      - "[about 54] @3.16: 54 drilled sockets open one after another along the rack @3.16-4.2; 'expected 54' counts in TOP"
+    light: none
+    media: none
+    overlays: "'expected' + 54 (cyan) in TOP left"
+    enter: [area bar, tally rack, 54 sockets]
+    exit: ["bar: becomes the rack"]
+    transition_in: continuous
+    transition_out: "54 empty sockets wait"
+    sfx: "54 soft plucks rising"
+    hero_moment: false
+    risks: "rack bottom above y 1330"
+    why: "54 is built from 27% of 202 on screen"
+    built: "engines glow cyan with a ring round each cowl from @0.22 (planned @0.70); camera z 1.13, phi 60 by @1.5, to the still @2.0-2.85. Bar: 26 x 5 blocks, 7 columns (35) light @1.05-1.35, \"engines: 27% of the target\" @1.05-2.96; it folds into the tray @2.02-2.8; 54 sockets @3.16-4.16 with \"expected 54\" and a \"27% of 202\" line from @3.0; \"202 hits\" fades @2.76-2.96"
+  - beat: B04.4
+    scene: s04_gap
+    t: [29.98, 1.94]
+    vo: "The survivors show only 39."
+    intent: "the gap"
+    composition: {TOP: "expected 54 | seen 39", STAGE: "39 rounds stand in the rack, 15 sockets stay empty; clean engine cowls", CAPTION: kit}
+    set: "54 sockets"
+    camera: "still, phi 69, z 1.02, fd 24, pin (0,-0.9,0.2); 0.12 s push on '39' to 1.08"
+    motion:
+      - "cue @0.15 'survivors': the holes return on the plane; the engine cowls get visibly few"
+      - "[only 39] @1.09: after the pause 39 rounds fly off the engines and drop point-up into the rack @1.09-1.6; 15 sockets stay empty and pulse @1.6-1.94; 'seen 39' stamps @1.30"
+    light: "everything but the engines dims to 0.6"
+    media: none
+    overlays: "two big numbers in TOP"
+    enter: [seen 39]
+    exit: []
+    transition_in: continuous
+    transition_out: "hold on the 15 hollow rings"
+    sfx: "silence, then 39 clicks and a low boom on 39"
+    hero_moment: true
+    risks: "rack count must read 39 filled + 15 empty"
+    why: "the reveal is countable"
+    built: "holes drop back as gold marks @0.15-0.51; lights to 0.6 @0.45-0.95 with a lamp over each engine; 39 rounds pop out of the two cowls' holes @1.07-1.34 and arc down into the rack, landed by @1.63, cowls left clean; \"seen 39\" @1.30; zoom push to 1.08 @1.30-1.42; 15 empties ring @1.62 and keep a lit ring. End pose = board/hero_s04.png camera at z 1.08. video-review s04_2: B04.4 itself passes on explanation; plane small at the end (approved still)"
+  - beat: B05.1
+    scene: s05_lost
+    t: [32.02, 3.59]
+    vo: "Why so few? Many planes hit in the engine never made it back."
+    intent: "the missing hits are on missing planes"
+    composition: {STAGE: "fleet again, empty places fill with ghosts", CAPTION: kit}
+    set: "plane in the hangar, rack with 15 empty sockets"
+    camera: "pull out of the hangar to the airfield view @0.0-1.2; then push toward the near empty places @1.9-3.5"
+    motion:
+      - "cue @0.25: the 15 empty sockets pulse as a question"
+      - "[never made it back] @2.68: back on the flight line, translucent cyan ghost planes rise from the empty bays @1.3-2.9; many show a coral engine flare @2.1-3.3 (no count shown); they lift off toward the sky"
+    light: "apron dims 40%"
+    media: none
+    overlays: "'example numbers' small"
+    enter: [ghost planes]
+    exit: ["rack: stays in the hangar"]
+    transition_in: "pull-back from the gap"
+    transition_out: "ghosts climb into the cloud sky"
+    sfx: "hollow wind, distant engine"
+    hero_moment: false
+    risks: "do not move exactly 15 marks onto planes (facts F7)"
+    why: "answers why without claiming a count"
+    built: "Build (s05_lost.py, class Lost; s = s from the scene start, 32.02 s). User chose \"Fly out the door\" over the planned pull-out (2026-11-26). Empty sockets pulse @0.25-0.89; S04's counts and \"example numbers\" leave @0.35-0.75 (planned: the label stays). Camera over the bomber and out through the open doorway @0.42-1.68, to a view along the flight line @2.25, then tips up after the nearest ghost @2.72-3.36 into the cloud of B05.2 (planned: push toward the near empty places @1.9-3.5). Lamps > sun @0.78-1.38. Ghosts rise from 39 of the 41 empty places (two are under the hangar), the first @0.85; flame and smoke on one engine of about 7 in 10 from @2.0, no count shown. Apron dim @1.75-2.35 (planned 40%; video-review s05_2: does not read). video-review s05_3: this beat passes"
+  - beat: B05.2
+    scene: s05_lost
+    t: [35.71, 4.19]
+    vo: "By Wald's estimate here, one engine hit downs a plane about 2 times in 5."
+    intent: "an engine hit is deadly"
+    composition: {TOP: "2 in 5 / one engine hit · example estimate", STAGE: "five planes, two falling", CAPTION: kit}
+    set: "ghosts climbing"
+    camera: "follow up: phi 47>58, theta -90>-74, z >1.03, fd 22; apron gives way to the storm sky @0.0-0.9; settle @0.9; slow orbit 3 deg/s"
+    motion:
+      - "cue @0.0: five ghosts turn solid into formation @0.0-0.9 (two small far back, one big low in front, two in the middle) as the apron becomes storm cloud"
+      - "cue @1.24 'one': a coral tracer streaks into one engine of each plane @1.24-2.0, a ringed hole left"
+      - "[about 2 times in 5] @2.74: the two middle planes burst into flame, turn nose-in and dive toward each other's side with smoke trailing up and out @2.74-4.1; '2 in 5' stamps @3.04"
+    light: "each fire adds a small warm point light (2)"
+    media: none
+    overlays: "TOP number + label"
+    enter: [five planes, tracers, smoke]
+    exit: ["other ghosts: faded"]
+    transition_in: "ghosts become a formation"
+    transition_out: "formation grows to twenty"
+    sfx: "five hits, two engine sputters and dives"
+    hero_moment: true
+    risks: "smoke and fire = soft billboards, <= 320"
+    why: "ratio as five objects"
+    built: "User chose \"Climb through cloud\" over the apron turning into sky (2026-11-26): reworked 2026-11-26 on the user's request: puffs cut from S02's cloud sheets at several depths, grey undersides coming down from overhead @2.9-3.5 (under the horizon none), nearer ones sweeping past, a grey haze that hides the change of sets @3.62 with the followed ghost a dim shape in it @3.5-3.9, tops dropping away @3.9-4.75; the followed ghost stays on one moving track, its engine burning, and above the cloud banks away to the lower right and sinks into the deck @3.75-4.7 while a clean ghost comes up from the lower left to lead the five @3.9-4.75; field sky graded to a hazier blue as the camera tips up; ghosts turn solid @4.05-4.75; camera settles @4.75 (planned @0.9 into the beat), orbit 2.6 deg/s. One scale (0.52) for every aircraft, depth makes the far ones small. One engine hit each @4.98-5.62: tracer, debris puff, torn hole with no ring (planned ringed hole). Two middle ones burn @6.43, reach the approved still's pose @7.45, sink back into the deck @7.62-8.35, shrinking. \"2 in 5\" @6.73 with \"one engine hit · example estimate\". video-review s05_4 PASS (narrow); noted: ghost doubles and changes attitude @3.53-3.6, the new lead comes up in pieces under the caption @3.97-4.23, the burning ghost's fire dies while still visible @4.27-4.53, the two burning aircraft hang in place @6.8-7.9, small lettering"
+  - beat: B05.3
+    scene: s05_lost
+    t: [40.0, 2.39]
+    vo: "A hit to the fuselage? About 1 in 20."
+    intent: "fuselage hits rarely matter"
+    composition: {TOP: "1 in 20 / one fuselage hit", STAGE: "4 x 5 formation, one falls", CAPTION: kit}
+    set: "five planes"
+    camera: "pull out z 0.91>0.28 @0.0-0.9; smooth"
+    motion:
+      - "cue @0.13 'hit': fifteen more planes slide in to make twenty; the two fallen ones are replaced"
+      - "cue @0.43 'fuselage': twenty tracers hit twenty fuselages @0.43-1.2"
+      - "[About 1 in 20] @1.33: exactly one smokes and drops @1.5-2.39; the other 19 bob and fly on; '1 in 20' stamps @1.6"
+    light: none
+    media: none
+    overlays: "TOP number (text colour) + label"
+    enter: [15 planes]
+    exit: ["2 in 5: replaced"]
+    transition_in: "formation widens"
+    transition_out: "camera chooses one survivor"
+    sfx: "twenty light pings, one dive"
+    hero_moment: false
+    risks: "use the mini mesh for the 20 (same silhouette)"
+    why: "the contrast with 2 in 5 is visible"
+    built: "Camera pulls out to zoom 0.46 @7.98-8.90 (planned 0.28, so that the aircraft stay readable); 17 come down from above the frame out of the haze in three waves @8.03-8.8 (near rows first) while the three that flew on move to their places; all 20 full models at scale 0.52 (planned mini meshes). One fuselage hit each in four waves of five, front rows first, @8.9-9.37 (planned @0.43-1.2 into the beat): thick tracer, fire burst, roll kick, torn hole, no ring. One from the second row drops toward us @9.45, growing, while the other 19 draw up and closer together; it ends below the formation, clear of the caption; \"1 in 20\" @9.58 with \"one fuselage hit · example estimate\". video-review s05_4 PASS (narrow); noted: the faller's flame crosses a neighbour in the last frame, the 'example estimate' line is small and touches the top row"
+  - beat: B06.1
+    scene: s06_armour
+    t: [42.49, 3.86]
+    vo: "So armour the engines, right where the survivors show too few holes."
+    intent: "the decision, reversed"
+    composition: {STAGE: "bomber, two steel sleeves seating on the engines", CAPTION: kit}
+    set: "one survivor approaching"
+    camera: "whip round to the front of one survivor: phi 58>67, theta -74>62, z >1.07, fd 20 @0.0-0.8 (out4) as the storm breaks into the clear sky; on 'engines' push to 1.14; pin (0,0.4,0.1)>(505,900)"
+    motion:
+      - "cue @0.0: the hook's steel plate flies in; @0.31 'armour' splits into a cowl ring and a top plate for each engine"
+      - "[the engines] @0.73: after the pause all four clamp flush onto the nacelles @0.82-1.1 with a bright flash"
+      - "[too few holes] @2.74: the clean cowls glint once as the plates tighten @2.74-3.6"
+    light: "metal glint sweep across the plates @1.1-1.6"
+    media: none
+    overlays: none
+    enter: [two sleeves, sparks]
+    exit: ["twenty planes: left behind"]
+    transition_in: "follow one survivor"
+    transition_out: "flies on, armoured"
+    sfx: "two heavy seats on 'engines', music drop"
+    hero_moment: true
+    risks: "sleeve follows nacelle_profile, no clipping into the wing"
+    why: "pays off the hook's plate"
+    built: "Build (s06_armour.py, class Armour on S05 Lost; s = s from the scene start, 42.49 s). User chose \"Smooth swing\" over the planned 0.8 s whip (2026-11-26). Camera closes fast on the front-right aircraft of the twenty @0.0-0.6 and swings round to its front @0.0-1.45; the other nineteen slide away behind @0.02-0.70; one cloud sea runs from the storm sky to the clear sky @0.1-1.35; every aircraft keeps S05 scale 0.52. The hook plate, now worn and open-ended, flies in @0.0-0.31 and splits into a top plate and cowl ring per engine on \"armour\"; the four are flung wide, fly free round the aircraft @0.31-0.9, then dive straight onto the engines (0.18 s each) and clamp @0.92-1.10 with steel flashes and sparks; light runs over the steel @1.16-1.58. Added second half (planned: one glint on the cowls @2.74): camera goes in over the holed back @1.45-2.1, the torn edges glow hot gold @1.92-2.62 and stay lit, moves to the near engine @2.45-2.96, its plates swing open on their hinges @2.74-3.03 to show the bare engine beside the glowing body, slam shut @3.44 (the glow goes out), camera backs off @3.5-3.96 to end near the approved still. Holes: the hook layout, thinned where marks run together. End: push zoom differs from the planned 1.14 (see build/state/S06Armour.json). video-review s06_4 PASS (narrow). Noted, not changed: pieces start stacked on the nacelles for 2 frames at the split; the far ring stands over its nacelle @1.0-1.1 and the far top plate shrinks fast @0.84-0.9; the camera's close-in starts with a small kick at the S05 cut Changed after s06_4 for the cut into S07 (user go-ahead, 2026-11-26): the last back-off, from @3.52, now eases on through the cut and settles at S07 f25 (s06_armour OFF/REST), so S06 ends a little closer; the sun is 4 deg lower from @3.0-3.6 so the windscreen does not flash."
+  - beat: B07.1
+    scene: s07_feed
+    t: [46.45, 3.4]
+    vo: "It's called survivorship bias, and it's all over your feed."
+    intent: "name it, move to today"
+    composition: {TOP: "survivorship bias", STAGE: "armoured plane > night studio", CAPTION: kit}
+    set: "armoured bomber"
+    camera: "the plane flies past the lens @1.57-2.8 into the studio: phi 67>82, theta 62>-90, z 1.14>1.2, fd 20"
+    motion:
+      - "[survivorship bias] @0.43: the term writes in TOP gold; three cyan empty-plane silhouettes drift behind the plane @0.43-1.5"
+      - "cue @1.57: a bedside alarm clock swings in from camera-left to its place on the table; the sky darkens into the studio; ON AIR box lights @2.4-3.2"
+    light: "day > night studio"
+    media: none
+    overlays: "term in TOP"
+    enter: [term, studio, clock, ON AIR]
+    exit: ["plane: passes out of frame"]
+    transition_in: continuous
+    transition_out: "studio settles"
+    sfx: "swipe ticks"
+    hero_moment: false
+    risks: "clock must not cover the speaker's face"
+    why: "bridges war to today without a cut"
+    built: "2026-11-26, scenes/s07_feed.py, draft; review PASS (narrow, s07_5) after two FAILs; accepted by the user 2026-11-26. Transition is the user's 'Bomber wipes' (replaces the fly-past into a darkening sky): S06's back-off eases on and settles @0.8 (S6.LOOK_AT), S07's own turn starting from rest; the term writes 0.43-1.0; three cyan empty planes fly in and peel out of frame 1.4-2.0; the bomber pulls up @1.5, its riveted underside covers the lens and the sets swap at frame 68; the clock swings in 2.36-3.02, ON AIR lights @2.95. Its own two lamps match across the swap."
+  - beat: B07.2
+    scene: s07_feed
+    t: [49.95, 2.55]
+    vo: "A millionaire swears by waking up at 4 AM."
+    intent: "one loud success story"
+    composition: {STAGE: "speaker in silhouette with headphones at the mic, 4:00 clock", CAPTION: kit}
+    set: "studio, empty chair"
+    camera: "slow push z 1.2>1.36 toward the speaker @0.0-2.5, phi 82, pin (0,0,1.85)"
+    motion:
+      - "cue @0.06 'millionaire': the speaker's silhouette rises into the warm back light, headphones on; mic boom swings to the mouth @0.1-0.9"
+      - "[waking up at 4 AM] @1.08: the clock hands spin and stop at 4:00 @1.08-1.9; the speaker's head tips toward the mic twice; bells shake @1.9-2.4"
+    light: "warm halo behind the speaker"
+    media: "none; our own silhouette, no real or recognisable person"
+    overlays: none
+    enter: [speaker, mic]
+    exit: ["term: fades"]
+    transition_in: "light finds one person"
+    transition_out: "camera pulls away"
+    sfx: "alarm bell on '4 AM'"
+    hero_moment: false
+    risks: "head must be its own mesh to tip (split figures._speaker at the neck)"
+    why: "concrete modern example, clearly hypothetical"
+    built: "2026-11-26. Modelled padded chair; speaker rises @3.52, headphones drop on @3.86, one nod @4.16; camera goes in on the clock @4.36-4.98 (planned: slow push on the speaker), hands run to 4:00 @4.58-5.38, clock hops and its hammer beats @5.36-6.05; out again @5.8-6.46."
+  - beat: B07.3
+    scene: s07_feed
+    t: [52.6, 2.2]
+    vo: "But how many people did the same and went broke?"
+    intent: "look at who is missing"
+    composition: {STAGE: "dim crowd appears behind the speaker", CAPTION: kit}
+    set: "speaker on air"
+    camera: "pull out z 1.36>1.28, phi 82; out4, lands @1.65 (the hero still)"
+    motion:
+      - "cue @0.39 'many': rows of standing silhouettes rise out of the dark behind, front to back @0.2-1.2"
+      - "[went broke] @1.65: their rim light drains row by row to flat black @1.2-2.1; a few lower their heads"
+    light: "crowd fades; speaker stays warm"
+    media: none
+    overlays: none
+    enter: [crowd]
+    exit: []
+    transition_in: continuous
+    transition_out: "one lit speaker, a dark crowd"
+    sfx: "lights clicking off"
+    hero_moment: false
+    risks: "crowd is one merged mesh per row"
+    why: "the same missing-planes picture"
+    built: "2026-11-26. Rows rise warmly lit with gold edges @6.36/6.62/6.88 against a lit wall while the mic's upper boom turns away to them; their light goes out in three hard steps, back row first, @7.82/8.07/8.32. Camera pulls back to z 1.215 @7.8 (planned 1.28). Open: lit crowd looks flat, head drops not visible."
+  - beat: B07.4
+    scene: s07_feed
+    t: [54.9, 1.82]
+    vo: "Nobody invites them on a podcast."
+    intent: "the punchline, then loop"
+    composition: {STAGE: "one speaker on air; the others unheard; ON AIR", CAPTION: kit}
+    set: "speaker and dark crowd"
+    camera: "@0.0-0.9 still; @1.1-1.82 push into the lit clock face until it fills frame, resolving into frame 0 (phi 58, theta -70, z 1.0)"
+    motion:
+      - "[Nobody] @0.04: the boom mic turns pointedly back to the speaker, away from the crowd @0.04-0.6 (back); the crowd sinks into shadow"
+      - "cue @1.18 'podcast': ON AIR blinks; the cream clock face blooms into the blue sky and the unarmoured bomber enters lower-left as at frame 0"
+    light: "night > day on the loop"
+    media: none
+    overlays: none
+    enter: [loop sky]
+    exit: ["studio, crowd: passed through"]
+    transition_in: continuous
+    transition_out: "last frame = frame 0"
+    sfx: "mic thump; engine drone returns for the loop"
+    hero_moment: true
+    risks: "match frame 0 exactly (same builder, same trackers)"
+    why: "loop: 'This warplane made it home' answers the wall"
+    built: "2026-11-26. Mic whips back gold-edged @8.50-8.95; rows drop behind the table 8.56-9.36; ON AIR blinks; camera pushes in to z 1.50 (planned: still, then into the clock face). Loop is the user's 'Bomber wipes back' (replaces the clock bloom): the bomber comes in from below @9.62, swap at frame 300, flies on into the hook's first frame; last frame is one frame before video time 0. The first frame's camera runs back over the last 0.6 s so the loop speed matches. Open: flat blades and a washed-out engine front for 2-3 frames."

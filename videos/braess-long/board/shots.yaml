@@ -1,0 +1,1693 @@
+# board/shots.yaml: THE shot plan for braess-long (16:9, 1280x720 final, 10:05). Gate C draft 1, 2026-11-29.
+# Build reads only this file. Deviations during Build go in `built:` on the beat + a line in decisions.md.
+#
+# Times: `t` = [start, duration] = `seg` in build/beat_times.json (the approved paced Puck take,
+# build/readthrough_gemini_paced.wav). Every cue inside a beat is in SECONDS FROM THE BEAT START,
+# written `@4.3`. Cues are ESTIMATED from each word's position inside the beat's speech span (no word
+# timings exist yet); Build snaps each cue to the Vosk word time of the same word before animating.
+# The VO is locked: `vo` quotes script/script.md (draft 3) verbatim, brackets and all.
+#
+# World: the stylized TOY CITY in world/toy.py (v2, after the textured look was rejected). Names and
+# coordinates below are toy.py's: H, A, B, W, ROADS narrow_top / narrow_bot / express_top / express_bot /
+# shortcut, toy.place(road, s, lane), toy.barriers(open_), toy.role_lines(name, frac). World units, z up,
+# +x east (work), +y north. Frame = 14.22 x 8 scene units; title-safe (5 %): |x| <= 6.76, |y| <= 3.80.
+# Camera notation = board/toydev.py shot(): eye=(x,y,z), target=(x,y,z), fov (degrees across the frame
+# HEIGHT), at=(px, py) where the target is pinned (default the frame centre 640, 360). Moves interpolate
+# eye, target and fov with `smooth` easing unless named.
+
+global:
+  quality_bar: >-
+    Veritasium-style mixed media, every mode at full quality from the first version. 3D = the lit
+    stylized toy city ('kids 3D cartoon' detail: pastel low-poly buildings with framed windows and
+    sills, striped shop awnings, rooftop water tanks and AC units, glass towers with podiums, crowns and
+    antennas, red-roofed houses, lollipop and cone trees), one connected street network with real
+    rounded junctions, sun shadows, SSAO, a real sky. 2D = the 'A Paper' printed street map and
+    printed diagrams (warm paper with grain, crisp ink, the three road colours). IMAGE = real freely
+    licensed photos and documents as prints on that same paper, slow push-ins, thin ink lines drawn
+    over them. Cars are the actors and move in every 3D beat; in 2D the dots, numbers and lines move;
+    something changes every 1-1.5 s and every bracketed word is an action. One hero moment per
+    section. No burned-in captions (YouTube .srt), nothing floating: words and numbers live on signs,
+    asphalt, boards, paper.
+
+  motion_rules:
+    - "DO THE VERB. Every bracketed word and every VO verb (drive, split, switch, queue, squeeze, cut, rise, close, tear down) is an on-screen action by an object, never a label on a still."
+    - "DENSITY. Subject changes every 1-1.5 s; no hold over 2 s where only the camera drifts (the guess pauses in B01.1 and B06.4 keep ambient motion: idling cars, swaying weight, blinking LEDs)."
+    - "SHOW, THEN MEASURE. Minutes are built from countable things: car places on the narrow-street signs (1 place lit = 1 crowd car = 2 min), minutes ticking one at a time on the trip board, dots on the paper map, ticks on the B08.3 bar."
+    - "FILL THE FRAME. The subject the VO names fills >= 60 % of the title-safe width; the camera travels to it. Never rescale geometry to fit: move the camera, or print a separate inset copy on the paper (B06.7, B08.1)."
+    - "THICK ENOUGH. Ink and paint lines >= 5 px at 1280 wide (>= 0.055 scene units at their framing); printed numbers >= 0.5 units tall (45 px at 720 high); small printed words >= 0.28 units."
+    - "THREADS (decision 9): your white car, the shortcut booms, the trip board (65 / 80 / 85 / 65), the amber/blue/green code, the paper map, the brass weight and chalk line."
+    - "ONE FOCUS AT A TIME: non-focus things dim to 0.35 but keep moving."
+
+  drivers_model: >-
+    The town's drivers are drawn as 20 CROWD cars (3D) / 20 ink dots (2D); each stands for one
+    twentieth of the town. Narrow-street time = 2 min x crowd cars using it (10 = 20 min, 20 = 40 min),
+    matching F2/F3/F7 (T/100 with 4,000 drivers). On screen this matches toydev.py's spacing: 10 cars
+    fill narrow_top (12 long) at the 'before' gap 1.1, 20 cars at the jammed gap 0.62. YOUR car (white,
+    toydev X['you'], kind sedan) / your dot (white with an ink ring) is ONE driver, not a crowd, so on its
+    own it changes nothing (F13: the first switcher gets 20 + 0 + 20 = 40). Crowd cars use the look's
+    X['cars'] paints (never white, never the role colours). Cars are toy cars 0.5 long (cars.Car,
+    girth 1.15). No other moving traffic on the five story roads in S01-S05 and S09; side streets have
+    parked cars and the odd slow delivery van for life.
+
+  world:
+    module: "world/toy.py (scenery(shortcut), barriers(open_), role_lines(name, frac, color, glow), place(road, s, lane), ROADS[...].length); toydev.py city(state, shortcut, barrier, strips, you) assembles it."
+    points: "H (-14, 2) home junction | A (-2, 2) | B (2, -2) | W (14, -2) work junction. All four are round junctions (JUNCTION_R 1.2) with a painted mini-roundabout and zebra crossings at each mouth."
+    roads: >-
+      Street grid pitch P = 2 (minor streets on even grid lines, half width 0.24, lots centred on odd
+      coordinates). narrow_top: straight east-west from H to A along y = 2, length 12, ONE lane (half
+      width 0.32), amber role lines on both kerbs. narrow_bot: B to W along y = -2, length 12, amber.
+      express_top: A north to (-2, 8), east to (14, 8), south to W, corners rounded r 2.2, length about 30,
+      4 lanes (half width 0.95, lanes at offsets -0.7, -0.25, 0.25, 0.7), yellow median line, blue role
+      lines, trees along both sides. express_bot: H south to (-14, -8), east to (2, -8), north to B, same
+      build, blue. shortcut: the straight DIAGONAL A -> B across the 4 x 4 central plaza (PLAZA x -2..2,
+      y -2..2), length 5.66, half width 0.62 (2 lanes), fresh dark asphalt (#3A3E46) with green role
+      lines; it crosses nothing (no water, no bridge, ever). The ground picture is toy.ground_texture(
+      shortcut): with shortcut=False the plaza is whole (paving + four lawns + trees).
+    districts: "HOME: red-roof houses (Kenney suburban models, repainted) on every lot with x < -8, lawn-green blocks. WORK: the glass-tower cluster on lots 8 < x < 21, |y| < 10. MID-CITY elsewhere: pastel shops and flats with striped awnings, parapets, roof tanks."
+    plaza: "Warm paving #EBCFB2, four lawns centred (+-1, +-1), 0.28 trees on them; before the shortcut it is whole, the diagonal cuts it into two triangles."
+    signs: >-
+      Built with world/signs.py (5x7 dot-matrix FONT, signs.board(center, width, texture, phi, posts),
+      signs.paint(...), sum_face, trip_row, bridge_face). TRIP BOARD: a 2.6 x 1.3 amber dot-matrix
+      board on two posts at (-9.0, 3.0, 0) (the lot north of narrow_top), bottom edge at z 0.9, facing
+      south-west (normal toward (-0.6, -0.8)) so it reads from frame 0's chase view and from the south
+      aerials. Rows: header ('WORK' / 'TRIP MINUTES'), then up to three sum rows (sum_face). Sum parts
+      take the role colours (amber narrow, blue expressway, green shortcut), totals warm white, a worse
+      total red #e0473a. NARROW-STREET SIGNS (bridge_face, renamed per street): one per narrow street,
+      1.4 x 0.9 on a pole: narrow_top sign at (-6.0, 2.75) on the north pavement, narrow_bot sign at
+      (6.0, -2.75) on the south pavement, both facing south (normal (0, -1), leaning back 15 deg): the
+      minutes in amber LEDs, 'MIN', and 20 car places (two rows of 10 CAR_ICONs), one lit per crowd car
+      using the street. PAINT: '45 MIN' in blue on express_top's top run near (6, 8) and on express_bot's
+      bottom run near (-6, -8); '0 MIN' in white with a green outline on the shortcut at the plaza centre
+      (0, 0). NAME SIGNS (green street-sign style, the Short's grammar): 'HOME' at (-15.4, 3.4), 'WORK'
+      at (15.4, -3.4). DASHBOARD (your car's interior insert): a dark toy dash, a chunky steering
+      wheel, a dot-matrix nav panel 'WORK 65 MIN' and an amber 7-segment clock (7:30, arrival 8:35 /
+      8:50), the windscreen showing the live 3D street.
+    barriers: "toy.barriers(open_): one striped red/white boom per mouth on a dark post, at s = 1.65 from A (about (-0.83, 0.83)) and 1.65 from B (about (0.83, -0.83)); open_ = 1 is up (80 deg), 0 is down. Swing 0.45 s ease-out-back (6 deg overshoot). Add a small amber flashing lamp on each post top. Born in B01.1 (opening), down in B01.3 (preview), up again with the rebuilt shortcut in B03.1, down for good in B05.1, down and calm in S09."
+    workshop: >-
+      S06 set, its own stage far from the city (origin (200, 0, 0)), in the same toy style: a warm
+      workbench room 'at the edge of the city': chunky oak bench 3.2 x 1.0 at z 0.9, a pegboard with
+      bright toy tools, a cream plaster wall behind (#efe6d6) for the chalk line, a window on the left
+      showing the toy city's skyline in morning haze (a render of the city set, softly blurred), a
+      ceiling beam with a steel hook. The rig hangs in front of the wall.
+    rig: >-
+      Hook at rig-local (0, 0, 4.0). Springs (steel, coil radius 0.16, wire 0.025, 14 turns), natural
+      length 0.40, stretch 1.00 under the full load (1.40 long in series, 0.90 at half load). Short
+      string 0.15 (green cord). Safety strings 1.65 each (blue cords): hook -> top of the lower spring
+      (sags out to the left), bottom of the upper spring -> weight (sags out to the right). Brass weight:
+      cylinder r 0.22, h 0.45 with an eye. BEFORE: weight top z 1.05, bottom 0.60. AFTER the cut: each
+      path = spring 0.90 + string 1.65 = 2.55, weight top z 1.45, bottom 1.00: a rise of 0.40 (ideal
+      massless springs; same geometry idea as Cohen & Horowitz, F10). Chalk line on the wall at z 0.60.
+
+  environment: >-
+    toydev sky dome (G.sky_dome r 60) with the toy env_hdr gradient: warm ground bounce, pale gold
+    horizon, soft blue zenith; add 3-4 chunky low-poly clouds drifting slowly (0.05 u/s) so the sky is
+    never frozen. Light haze (distance fog #f1e6d2) so the city edge (EXT x +-36, y +-24) softens into
+    the sky; beyond it the ground fades to the horizon colour. Ground = toy.ground_texture: pavements
+    #F7F1E6, minor streets #A39F9A, narrow streets #8C8883 (older, lighter), expressways #5C5F66 with a
+    yellow median, shortcut #3A3E46 (darkest, newest), lawns #A9D27A in the home district and the plaza.
+    Life: trees sway, traffic lights at minor junctions cycle, a few birds lift off the plaza in B03.1,
+    rooftop AC fans turn, awnings stir.
+
+  lighting: >-
+    RIG (morning, default) = look.py extra.light.city as in toydev.lights(): environment light from the
+    toy HDR, key SunLight (the only shadow caster, warm morning, low from the east-south-east), cool
+    rim SunLight from the west-north-west; tone mapping agx, exposure 1.05 (1.35 for the straight-down
+    TOPDOWN_MAP), bloom 0.02, SSAO per look.py. PER SECTION: S01-S02 default. B03.7 GOLDEN: key drops
+    to about 9 deg elevation, colour #ffb066, +15 % intensity, shadows long (the best-looking frame of
+    the city), ramp 1.2 s. S04 trap: key -15 % and slightly cooler while the jam is on (B04.1-B04.3);
+    S05 restores the default on 'split up again'. S06 workshop: warm tungsten practical over the bench
+    (#ffcf96, spot 35 deg) + window light from the left (#e6efff) as rim; the rig's shadow on the wall.
+    S07 city: default. S09 LATE LIGHT: key from the west-south-west (behind frame 0's camera), about
+    11 deg, #ffbf80; street lamps along narrow_top switch on in B09.2.
+
+  paper: >-
+    2D layer 'A Paper' (decision 3), drawn by board/paper_map.py from the SAME toy road geometry.
+    Scale K = 0.333 scene units per world unit (paper_map.K, matching TOPDOWN_MAP), centred at the
+    origin: H (-4.67, 0.67), A (-0.67, 0.67), B (0.67, -0.67), W (4.67, -0.67); express corners at
+    (-0.67, 2.67), (4.67, 2.67) and (-4.67, -2.67), (0.67, -2.67). Paper #f4efe4 (a slightly larger sheet
+    so pans never show an edge), grain noise 2 %, 3 % vignette. Ink #2b2b2b, muted #7a7468, faint printed
+    blocks #ebe3d3 / outline #d6ccb8 on the same 2-unit grid. Roads: expressways blue #3f6e9e, narrow
+    streets amber #d9822b (>= 0.06 wide), shortcut green #2e9c6a (absent until B03.1; closed = grey
+    #b9b2a5 dashed with two printed striped bar marks); H/W dots r 0.17, A/B dots r 0.08. Printed numbers
+    (Noto Sans Bold, 0.5-0.55 tall, road colour) beside their road like a printed street map:
+    narrow_top '20' at (-2.67, 1.09), narrow_bot '20' at (2.67, -1.09), express_top '45' inside its loop
+    at (2.0, 2.2), express_bot '45' at (-2.0, -2.2), shortcut '0' at (0.42, 0.12). 'home' / 'work'
+    printed (SemiBold 0.30) beside H and W. SUMS are printed on the paper (ink stamp-in: 0.12 s, scale
+    1.08 -> 1 + ink spread, on a paper-coloured knock-out): the TOP way's sum rows in the upper-left block
+    (x -6.4..-1.6, rows at y 2.9, 2.2, 1.5), the BOTTOM way's in the lower-right block (x 1.6..6.4, rows
+    at y -1.5, -2.2, -2.9). LEGEND: one printed row along the top strip (x 0.2..6.6, y 3.45): amber
+    '- gets slower when busy (20 -> 40)', blue '- always 45', green '- shortcut, 0', each item printed
+    when taught. Dots: crowd dots ink r 0.075; your dot white r 0.085 with an ink ring 0.02. Explanatory
+    marks (arrows, brackets, circles, guide lines) are thin ink lines 0.055 wide. Red #c0392b (paper) /
+    #e0473a (LED) only for 'worse' (85, failed tries, out of step).
+
+  materials: >-
+    The toy look (world/toy.py, models.py): flat pastel vertex colours, low roughness variety (ground
+    0.95, buildings 0.7, houses 1.0, trees 0.9), no photo textures. Role lines (toy.role_lines) are unlit
+    kerb lines in ROLE colours (amber #FFB13D, blue #4FA3FF, green #3FD68A): normally on at glow 1.0;
+    they flare (glow 1.8, width 0.10) when taught or called (B02.2, B03.1, B06.7 echo) and dim to 0.35
+    when not in focus. Car paint per cars.MATS (metallic 0.18, roughness 0.28), brake lights unlit red
+    that bloom when braking. Your car: white, kind 'sedan'; a thin white ring painted on the road under
+    it only when it must be found in an aerial (abstract line, 0.04). Signs: dot-matrix textures
+    (signs.py), unlit LEDs with bloom. Workshop: oak (roughness 0.55), brass weight (metallic 1,
+    roughness 0.28), steel springs (metallic 1, roughness 0.35), cords (fabric 0.9), plaster wall
+    (0.95), chalk (white, roughness 1, dusty edge). Glass chip (B06.8): opacity 0.15 with a fresnel rim,
+    dye unlit indigo #4b3f8f.
+
+  motifs:
+    - "your white car: frame 0, B03.2, B04.1-B04.3, S09; on paper the white dot with an ink ring; a toy of it sits on the workbench map in B06.1"
+    - "the shortcut's booms: up B01.1 -> down B01.3 (preview) -> up with the rebuilt shortcut B03.1 -> down B05.1 -> down and calm S09; on paper and over photos a flat striped bar mark"
+    - "the trip board: 65 (B01.1) -> 80 (B01.2, B03.7) -> 85 red for the defector (B04.2) -> 65 (B05.2, S09); on paper the printed sums"
+    - "amber = gets slower when busy, blue = always 45, green = the shortcut 0: role lines, paint, LEDs, ink, spring diagram (springs amber, short string green, safety strings blue), photo overlays"
+    - "the paper map: born B02.5, the 2D home of every sum; the same paper becomes the sheet on the workbench (B06.1) and the ground for every photo print"
+    - "the brass weight and the chalk line: B01.3 tease, B06.1-B06.5, drawn twin in B06.2-B06.7"
+
+  transitions: >-
+    3D -> 2D handover (the usual grammar): the camera rises to TOPDOWN_MAP (1.2-1.6 s, smooth) while
+    the role lines flare in their colours; then a 0.6 s cross-dissolve: 3D fades out as the paper map,
+    aligned to the same pixels (paper = world x 0.333), fades in; buildings give way to the faint
+    printed blocks, role lines to ink lines, cars to dots at the same positions. 2D -> 3D is the exact
+    reverse, then the camera descends to the next view. IMAGE in: a photo PRINT (white 0.18 border, soft
+    drop shadow) slides onto the paper from the right with a 3 deg rotation that settles to 0 (0.6 s),
+    then the camera pushes in until the photo fills 90-100 % of the frame (slow push-in 1.00 -> 1.08
+    over the rest of the beat). IMAGE out: push back out to show the print on the paper, the print
+    slides off left (or the next print slides over it). Section joins: every section's last frame is
+    the next one's first. Inside 3D sections, cuts are allowed between views of the same moment
+    (camera variety) but objects never jump. Loop: B09.2's last frame = frame 0's pose.
+
+  camera_language:
+    - "CHASE (frame 0, toydev street()): for your car at place(road, s) with heading u: eye = car - 1.5 u + 0.3 left + z 0.75, target = a point 2.6-3.5 ahead at z 0.1, fov 46, at (700, 420). Follows with a 0.25 s lag spring."
+    - "LOW_STREET: eye z 0.35, 2.5-4 behind the subject along the road, target on the road 3 ahead at z 0.1, fov 50. Cars pass close to the lens."
+    - "QUEUE_CLOSE: side-on to a narrow street: eye = queue middle + 2.4 to the south (or north) at z 0.8, target = queue middle at z 0.15, fov 38; slow lateral track 0.4 u/s."
+    - "MOUTH_A: at the shortcut's A mouth looking down the diagonal: eye (-3.1, 3.1, 0.7), target (0.4, -0.4, 0.1), fov 44; the boom large in frame left."
+    - "JUNCTION_A (toydev junction()): eye (-1.0, -5.5, 9.0), target (-0.6, 1.2, 0), fov 40."
+    - "PLAZA_34: eye (6, -9, 8), target (0, 0, 0), fov 40."
+    - "CITY_WIDE (toydev aerial()): eye (-4, -27, 14), target (0, 0.5, 0), fov 44, at (640, 400): H and W at the frame's left/right, both expressway loops inside title-safe."
+    - "AERIAL_HIGH: eye (0, -16, 34), target (0, 0, 0), fov 40."
+    - "TOPDOWN_MAP (toydev topdown()): eye (0, -0.01, 50), target (0, 0, 0), fov 27, exposure 1.35. This is the paper-map alignment (K = 0.333) and the only straight-down view."
+    - "INTERIOR: the dashboard insert, eye inside the cabin behind the driver's right shoulder, looking forward, fov 60; the windscreen shows the live street."
+    - "BENCH_LOW / BENCH_MACRO (workshop, rig-local): BENCH_LOW eye (0, -3.0, 2.2), target (0, 0, 2.3), fov 40; BENCH_MACRO eye 1.2 from the subject, fov 28."
+    - "Moves: smooth in-out 0.8-1.6 s landing ON the bracketed word; orbit cap 10 deg/s; no move runs through a word cue without an object action on it; never more than two consecutive beats share a view type; top-down appears only as the handover pose."
+
+  render_cost: >-
+    Static toy city built once per state (toy.scenery(shortcut): ground texture 4608 x 3072 at PPU 64,
+    houses, buildings, trees as merged vertex-coloured meshes; lru-cached), so a beat that changes the
+    shortcut state cross-fades two cached grounds instead of rebuilding. Moving: 20 crowd cars + your car
+    (cars.fleet, points rewritten per frame, fixed topology), barriers (toy.barriers(open_) rebuilt per
+    frame only while swinging: 13 boxes), role lines (rebuilt only while drawing on, frac 0 -> 1), LED
+    textures (dot-matrix boards as ImageMobject paint swaps). Paper layer: ManimGX 2D VMobjects over a
+    paper ImageMobject. Photos: ImageMobjects (max 2560 px wide). Workshop: separate stage (~150 k
+    tris), springs rebuilt per frame only in B06.5. B07.1 adds the outer-city expansion (extra lots past
+    EXT, instanced, risen with per-instance z offsets). Draft 960x540@30, final 1280x720@30 (720p30
+    final rule). Cap memory with systemd-run (VID_MEM=7G with other apps open).
+
+  modes:
+    counts: "41 beats: 3D only 20, 2D only 12, IMAGE only 4, mixed 5 (B03.1 3D->2D, B03.5 2D->3D, B03.7 2D->3D, B05.2 3D->2D, B06.8 2D->IMAGE->3D). Beats containing 3D: 25; containing 2D: 17; containing IMAGE: 5."
+    screen_time: "about 3D 296 s (49 %), 2D 247 s (41 %), IMAGE 62 s (10 %) of 605 s."
+    3D: [B01.1, B01.2, B01.3, B02.1, B02.2, B02.3, B02.4, B03.2, B03.4, B03.6, B04.1, B04.3, B05.1, B06.1, B06.4, B06.5, B07.1, B08.2, B09.1, B09.2]
+    2D: [B02.5, B02.6, B03.3, B04.2, B04.4, B06.2, B06.3, B06.6, B06.7, B07.5, B08.1, B08.3]
+    IMAGE: [B05.3, B07.2, B07.3, B07.4]
+    mixed: [B03.1, B03.5, B03.7, B05.2, B06.8]
+    PLANNER: >-
+      4th medium (user, 2026-11-29: "we can also use the image you made for planning in the video ...
+      more medium is better"): the city planner's flat drawing (board/planner.py, same geometry and
+      scale as the paper map and the 3D top-down). Used in B03.1 (the shortcut proposed on the plan,
+      then built) and B08.1 (two options side by side). Stills: board/planner_b031.png, planner_b081.png.
+
+  traffic_rule: >-
+    Gate C note (user, 2026-11-29: "i see a red cars disappearing on junctions ... fix that in next
+    render"): no car ever pops in or out. Cars follow whole routes through the round junctions
+    (top way: home street -> narrow_top -> A -> express_top -> W; bottom way: H -> express_bot -> B
+    -> narrow_bot -> W; with the shortcut: narrow_top -> A -> shortcut -> B -> narrow_bot), turning
+    along arcs inside the junction circles; they enter and leave the frame only off-screen or inside
+    the home and work districts. The preview's modulo wrap (board/motion.py traffic_at) must not be
+    reused.
+
+  string_colours: >-
+    OVERRIDES any other colour named for the strings below (Claude, 2026-11-29): the physical rig and
+    the 2D spring diagrams use the SCRIPT's colours (B06.3 says "the red and the green safety
+    strings"): short string blue #3E7BD8, safety strings red #E0473A and green #2E9C6A; springs steel /
+    ink. B06.7 is where they take the road code: the short string recolours green (shortcut), the
+    springs amber (narrow streets), both safety strings blue (expressways), as the mapping is spoken.
+
+  media_pending: >-
+    PHOTOS ONLY WHERE THE SCRIPT NAMES THEM (user, 2026-11-29; no generic stock or B-roll): Braess
+    portrait + the 1968 paper's first page (B05.3), Cohen and Horowitz (B06.8, if a free photo exists;
+    else their names printed on the paper), central Stuttgart (B07.2), 42nd Street (B07.3), Seoul
+    overpass before + Cheonggyecheon after (B07.4). Ken Burns push-ins on the paper. The power-lines
+    photo is DROPPED: B06.8's power grid and water channels are our own 3D/paper drawings. None is
+    downloaded yet; each download needs the user's OK, one by one (free licences; credits in
+    assets/media/CREDITS.md).
+
+  characters: >-
+    DROPPED (user, 2026-11-29: picked "Drop the characters" after the first procedural cast was
+    rejected). No people or faces anywhere; cars, signs, the trip board and the planner sheets act.
+
+beats:
+  # ───────────────────────────── S01 · Cold open {scene: s01_hook} ─────────────────────────────
+  - beat: B01.1
+    scene: s01_hook
+    mode: 3D
+    t: [0.00, 21.08]
+    vo: "Every morning, your drive to work takes [65 minutes]. / Then one day, / the city opens [a brand-new shortcut]. / And that sounds like great news. / More road means more room, / so the traffic [spreads out], / and you get there sooner. / Right? /0.4 So tomorrow, is your drive [faster], / [the same], / [or slower]? /0.9"
+    intent: "Your ordinary 65-minute commute, then a gift: a new shortcut. Let the belief look right (more road, traffic spreads, sooner), then make the viewer commit to a guess."
+    composition: >-
+      Frame 0: your white car centre-low (fills 18 % of width, bottom edge at y -2.6), the queue
+      ahead receding to a vanishing point slightly right of centre, the TRIP BOARD on its posts upper
+      left (x -5.2..-1.8, y 1.0..2.8) reading 'WORK 65 MIN'. Later: the plaza and shortcut fill the
+      middle 70 %; finally the trip board fills 62 % of the width, centred.
+    set: >-
+      Toy city (toydev city('before', shortcut=0)), morning rig. 20 crowd cars: 10 on narrow_top rolling
+      slowly (0.8 u/s, gaps 1.1), 10 spread over express_bot's lanes. Your car on narrow_top at
+      place('narrow_top', 3.5) = (-10.5, 2.0) heading east, 4th from H. Plaza whole, no shortcut, no
+      booms. Narrow-street signs at 20 (10 places lit). Trip board at (-9, 3) reads 'WORK / 65 MIN'.
+    camera: >-
+      0.0: CHASE behind your car: eye (-12.0, 2.3, 0.75), target (-6.0, 2.0, 0.1), fov 46, at (700, 420),
+      both moving east with the car at 0.8 u/s; the trip board at (-9, 3) stands ahead-left, the
+      narrow_top queue recedes toward A. @2.4 '65 minutes': hard cut to INTERIOR (1.1 s) on the nav 'WORK
+      65 MIN' and the clock 7:30. @3.5 'Then one day': cut back out and crane up and right over 2.1 s to
+      PLAZA_34 (eye (6, -9, 8), target (0, 0, 0), fov 40), landing on 'shortcut' @5.7. @9.3-12.1 slow
+      orbit round the plaza: eye (6, -9, 8) -> (-3, -11, 10), fov 40 -> 46 (about 7 deg/s), landing on
+      'spreads' @12.1. @15.8 'So tomorrow': push to the trip board: eye (-11.4, -0.4, 1.9), target (-9.0,
+      3.0, 1.55), fov 30, over 1.5 s, landing @17.3 before 'faster'; hold with a 1 % drift.
+    motion:
+      - "0.0 (frame 0 already moving): queue creeps, brake lights flicker in a ripple front to back every 1.2 s, your car's indicator off, side-street traffic light turns green at 0.8."
+      - "[65 minutes] @2.4: the board's '65' refreshes with an LED scan (top-to-bottom, 0.25 s); in the INTERIOR insert the nav panel shows 'WORK 65 MIN' and the clock ticks 7:30 -> 7:31 at 2.9."
+      - "cue 'Then one day' @3.5: one-day time jump: sky flicks dusk-night-dawn in 0.8 s (sun sweeps, lamps blink on/off), cars blur to new positions."
+      - "[a brand-new shortcut] @5.7: the plaza paving along the A-B diagonal turns into fresh dark asphalt as a wipe runs from A to B (cross-fade ground_texture(False) -> ground_texture(True) through a moving mask, 0.5 s) with a dust puff and two plaza trees on the cut sinking away; the green role lines draw A -> B (role_lines('shortcut', frac 0 -> 1), 0.5 s); @6.5 both booms swing UP (toy.booms open_ 0 -> 1, 0.45 s, bounce, post lamps blink twice); @7.0 the '0' paint wipes on at the plaza centre."
+      - "cue 'great news' @8.5: two crowd cars at A blink indicators toward the shortcut; pigeons lift off the plaza."
+      - "cue 'More road means more room' @9.3: the green kerb role lines run along the new shortcut A->B (0.6 s) and fade to 30 %."
+      - "[spreads out] @12.1: THE BELIEF, played straight: traffic on narrow_top and express_bot eases, gaps between cars open from 0.7 to 1.4 over 1.0 s, a few cars glide across the shortcut, everything flows smoothly."
+      - "cue 'sooner' @14.6: your car (ringed white) slides through A onto the shortcut in the distance, quick and easy."
+      - "cue 'Right?' @15.1: every car decelerates to a stop in 0.25 s (freeze), brake lights on; trees keep swaying."
+      - "[faster] @17.5: trip board clears (LED wipe) and prints 'FASTER?' (warm white) on row 1."
+      - "[the same] @18.3: 'SAME?' prints on row 2."
+      - "[or slower] @19.4: 'SLOWER?' prints on row 3; @20.1-21.08 (the guess pause) a block cursor blinks after all three rows at 2 Hz; the three rows breathe brightness 80-100 % in turn (0.3 s each)."
+    light: "Default morning rig; one-day jump @3.5 sweeps the sun through night and back (0.8 s)."
+    media: "none"
+    overlays: "'65', 'MIN', 'FASTER? / SAME? / SLOWER?' on the TRIP BOARD LEDs; '65 MIN' and 7:30 on the dashboard nav/clock; '0' painted on the shortcut. Nothing else."
+    enter: [city, crowd_cars, your_car, trip_board, narrow_signs, dashboard_insert, shortcut, booms_open, paint_0]
+    exit: ["dashboard_insert @3.5 (it was a cut-in)"]
+    transition_in: "Video start: frame 0 already in motion (queue creeping)."
+    transition_out: "Frozen city, trip board with three options; B01.2 unfreezes from this exact framing."
+    sfx: "Engine idle and soft traffic bed from frame 0 with a low pulse on the beat; LED click on '65'; whoosh on the day-jump; an asphalt 'hiss' + dust puff on the wipe; boom motor whirr ×2; flowing-traffic swell on 'spreads out'; a record-stop on 'Right?'; three LED ticks on the options; silence-ish (room tone) in the 0.9 s pause."
+    hero_moment: false
+    risks: "INTERIOR set is extra modelling (dash, wheel, nav): keep it minimal and dark so the windscreen view carries it. The belief shot ('spreads out') must look plausible, not obviously fake. The trip board must be readable at 1280 wide: letters >= 0.45 units at that framing."
+    why: "Frame 0 is the viewer's own commute (65 first, decision from the draft-2 listen); the shortcut is a physical gift that appears; the guess is lettered on an in-world board."
+    built: ""
+
+  - beat: B01.2
+    scene: s01_hook
+    mode: 3D
+    t: [21.08, 17.79]
+    vo: "[It's slower]. /0.4 That 65 minute drive / now takes [80]. / Fifteen minutes slower, / for you, / and for [every single driver in town]. / And nothing went wrong. / No crash, / no roadworks, / and [not one extra car]. / The city just added a road."
+    intent: "The break: slower, by 15 minutes, for everyone, with nothing gone wrong and no extra cars."
+    composition: "Trip board centred (62 % width) -> AERIAL with the shortcut in the middle third and both narrow streets visibly packed -> board again -> dashboard -> aerial."
+    set: "Frozen city from B01.1; board rows 'FASTER? / SAME? / SLOWER?'."
+    camera: >-
+      Start = B01.1's board framing. @1.3 pull back and crane to AERIAL_HIGH (eye (0, -16, 34), target (0,
+      0, 0), fov 40) over 2.0 s, landing @3.3. @4.3 '80': cut to the board (B01.1's end framing) for 1.9
+      s. @6.2 'for you': cut to INTERIOR, 1.2 s. @7.4 cut to AERIAL_HIGH, then a slow orbit eye (0, -16,
+      34) -> (-7, -14, 34) by 11.0. @11.5-14.9: two 0.7 s LOW_STREET inserts (narrow_top near (-8, 2): eye
+      (-10.5, 1.8, 0.35), target (-6.5, 2.0, 0.1), fov 50; narrow_bot near (8, -2): eye (5.5, -2.2, 0.35),
+      target (9.5, -2.0, 0.1)) then back to the board @13.5. @15.3 'The city just added a road': cut to
+      MOUTH_A (eye (-3.1, 3.1, 0.7), target (0.4, -0.4, 0.1), fov 44), slow push-in 0.3 u/s along the
+      diagonal to the end.
+    motion:
+      - "[It's slower] @0.6: 'SLOWER?' flashes three times (0.12 s on/off), the '?' drops off, the other two rows wipe away; the city unfreezes into fast motion (x8)."
+      - "@1.3-4.0 in fast motion: crowd cars on narrow_top reaching A turn onto the shortcut one by one (4 per second), then down narrow_bot; the express_bot cars leave express_bot for narrow_top at H; both narrow streets fill nose to tail; both expressways empty out. Narrow-street signs light place by place 10 -> 20 (amber minutes tick 20 -> 40, 2 per car)."
+      - "[80] @4.3: board shows 'WORK 65 MIN'; the 65 rolls up one minute at a time, 66, 67 ... 80 (0.06 s per minute, 0.9 s), each minute an LED click; final '80' in warm white."
+      - "cue 'Fifteen minutes slower' @5.1: under it '+15' prints in red LEDs, one character at a time."
+      - "cue 'for you' @6.2: INTERIOR: the arrival clock rolls 8:35 -> 8:50 minute by minute (0.05 s each); the queue ahead through the windscreen does not move."
+      - "[every single driver in town] @7.8: AERIAL: brake lights come on car by car through all 20 crowd cars in queue order (0.07 s stagger, 1.4 s), plus your ringed car."
+      - "cue 'nothing went wrong' @10.0: traffic lights at side streets cycle normally; no smoke, no cones anywhere (the aerial reads clean)."
+      - "cue 'No crash' @11.5 / 'no roadworks' @12.3: the two LOW_STREET inserts: an empty clean junction, cars crawling through it; a clean stretch of asphalt, no cones, a lamp post passing."
+      - "[not one extra car] @13.5: board header prints 'CARS', then counts 1..20 (0.06 s each, LED click; the count runs on the board only); @14.9 it shows 'CARS 20 = 20' with the second 20 under the first."
+      - "cue 'added a road' @15.3: MOUTH_A: the raised booms and the dark new shortcut; the green kerb role lines pulse once (0.4 s) and the cars on it inch forward."
+    light: "none (default morning)."
+    media: "none"
+    overlays: "Board LEDs: 'SLOWER', '65 -> 80', '+15' (red), 'CARS 20 = 20'; dashboard clock 8:35 -> 8:50; narrow-street signs 20 -> 40."
+    enter: [fast_motion, plus15_led, cars_count_led]
+    exit: ["+15 and CARS rows cleared at 15.3 (board returns to 'WORK 80 MIN')"]
+    transition_in: "Unfreezes from B01.1's frozen board framing."
+    transition_out: "MOUTH_A at A with the raised booms; B01.3 closes them from the same view."
+    sfx: "Three LED blips on SLOWER; fast-motion traffic whoosh rising; rapid LED ticks 66-80 ending on a low hit at 80; brake-light 'tick' cascade; horns far off; ambient bed drops under 'No crash'; soft hit on 'added a road'."
+    hero_moment: true
+    risks: "Many cuts in one beat: keep each object's state continuous across cuts (the fast-motion clock must agree in every view). The LED count must be legible: 0.06 s per number is only 2 frames at 30 fps; acceptable as a roll, the final 80 holds >= 1 s."
+    why: "The section's standout: the viewer's own number visibly rolls from 65 to 80, minute by minute; 'nothing went wrong' is shown by a clean city and a car count on the board, not a label."
+    built: ""
+
+  - beat: B01.3
+    scene: s01_hook
+    mode: 3D
+    t: [38.87, 16.79]
+    vo: "So by the end of this video, / you'll see why the smartest thing this city could do / is [close that shortcut again]. / And then I'll show you the same trick / in [a weight hanging from two springs], / where cutting the string that holds it up / makes it [float higher]."
+    intent: "The promise: closing the road is the fix, and a spring version of the same trick is coming."
+    composition: "Booms big in frame at MOUTH_A; then the workshop rig fills 60 % of frame height; then the city at dawn, wide."
+    set: "City in fast-normal motion, shortcut full; booms up. Workshop stage pre-built (rig in the BEFORE state, scissors on the bench)."
+    camera: >-
+      Start MOUTH_A (B01.2's end). @3.5 slow rise and track along the diagonal toward B: eye -> (-1.6,
+      1.0, 2.6), target (1.2, -1.6, 0), fov 44, landing @5.9 on 'close'. @10.2 'a weight': cut to the
+      workshop, BENCH_LOW (eye (0, -3.0, 2.2), target (0, 0, 2.3), fov 40, rig-local) with a slow crane up
+      the rig 0.3 u/s. @12.6 'cutting': cut to BENCH_MACRO on the short string (eye (0.3, -1.2, 2.75),
+      target (0, 0, 2.6), fov 28). @15.6 cut to CITY_WIDE at dawn (eye (-4, -27, 14), target (0, 0.5, 0),
+      fov 44, at (640, 400)), slowly pushing in (fov 44 -> 40) to the end.
+    motion:
+      - "cue 'end of this video' @1.3: cars on the shortcut keep crawling; the board in the distance flickers '80'."
+      - "cue 'smartest thing this city could do' @3.5: the camera's rise reveals the B mouth's booms too."
+      - "[close that shortcut again] @5.9: both booms swing DOWN (A boom, then B boom 0.25 s later; 0.45 s each, bounce), amber lamps flash 1 Hz; cars already on the shortcut roll on and out; the next car at A stops at the arm."
+      - "cue 'same trick' @9.2: quick white flash-frame (2 frames) as a 'flash-forward' grammar."
+      - "[a weight hanging from two springs] @10.2: BENCH_LOW: the brass weight swings gently (+-3 deg pendulum at 0.7 Hz), springs bob 0.03 in sync; dust motes drift in the window light."
+      - "cue 'cutting the string' @12.6: BENCH_MACRO: scissors slide in from the right, blades open 30 deg around the green short string (0.5 s); a tiny cord tremor."
+      - "[float higher] @15.4: snip begins (blades close 0.15 s) and the weight starts to lift, and we CUT AWAY at 15.6 before it settles (the answer is saved for B06.5)."
+      - "@15.6 dawn city: booms shut, cars split between both ways, sun just above the horizon."
+    light: "Workshop insert uses the S06 workshop rig; city returns at dawn (sun elevation 6 deg, #ffc890) ramping to the default by B02.1's end."
+    media: "none"
+    overlays: "none (barrier lamps, board '80' in the distance only)."
+    enter: [workshop_tease]
+    exit: ["workshop_tease @15.6 (flash-forward)"]
+    transition_in: "Same MOUTH_A view as B01.2's end."
+    transition_out: "CITY_WIDE at dawn, booms shut: B02.1 rewinds from this frame."
+    sfx: "Barrier motor and clunk ×2 with lamp ticks; a short tape-whoosh into the workshop (room tone, a clock tick); scissors 'shhk' open; snip transient cut short; back to dawn birds + far traffic."
+    hero_moment: false
+    risks: "Showing the weight starting to rise half-answers B06.4's guess; it is the script's own promise ('float higher'), so keep it to 0.2 s of lift and cut. The workshop must already be fully lit and dressed for this 5 s tease (no placeholder)."
+    why: "The promise is staged as the two events it names: booms close, scissors at a string."
+    built: ""
+
+  # ───────────────────────────── S02 · The town {scene: s02_town} ─────────────────────────────
+  - beat: B02.1
+    scene: s02_town
+    mode: 3D
+    t: [55.66, 9.45]
+    vo: "But to see why, / we need the town [before the shortcut]. / So let's rewind. / Every morning, [everyone drives] from home, / over here, / to work, / over there."
+    intent: "Rewind to the city without the shortcut; everyone drives from H (left) to W (right)."
+    composition: >-
+      CITY_WIDE: the red-roof home district round H in the left third, the glass-tower cluster round W in
+      the right third, the plaza centred, both expressway loops (y +-8) inside title-safe.
+    set: "Dawn city, booms shut, cars split, from B01.3."
+    camera: >-
+      Start CITY_WIDE at fov 40 (B01.3's end). @2.9 rewind: widen back to fov 44 over 1.9 s. @7.1 'over
+      here': pan the target to H (-14, 2, 0) keeping the eye (0.6 s). @8.5 'over there': whip-pan the
+      target to W (14, -2, 0) (0.5 s, smooth).
+    motion:
+      - "cue 'to see why' @1.0: sky starts winding backward (cirrus drift reverses)."
+      - "[before the shortcut] @2.9: REWIND x6: cars reverse along their paths, the booms fold up and sink into their posts, the '0' paint wipes off, the diagonal's asphalt wipes back to paving from B to A (ground cross-fade, 0.5 s), the green role lines un-draw, the plaza is whole again with its four lawns (done by 4.8); sun runs back below the horizon and returns to morning."
+      - "cue 'rewind' @4.8: all 20 crowd cars are parked in home-district driveways; your car among them; the trip board goes dark."
+      - "[everyone drives] @5.8: 20 crowd cars + your car pull out of driveways one after another (0.08 s stagger), headlights on, onto narrow_top and express_bot."
+      - "cue 'over here' @7.1: the green 'HOME' name sign at (-15.4, 3.4) pops up on its post (squash-and-stretch, 0.3 s); red roofs catch a sun glint sweep."
+      - "cue 'over there' @8.5: the green 'WORK' name sign at (15.4, -3.4) pops up (0.3 s)."
+    light: "Dawn -> morning ramp completes @4.8; then the default rig."
+    media: "none"
+    overlays: "'HOME' and 'WORK' green name signs."
+    enter: [home_sign, work_sign]
+    exit: ["shortcut, booms, paint_0 (rewound out of existence @2.9-4.8)"]
+    transition_in: "Continuous from B01.3's CITY_WIDE at dawn."
+    transition_out: "Cars rolling out of H on both ways; camera at the work side."
+    sfx: "Tape-rewind warble with reversed traffic; a soft 'click' when the plaza closes; door slams and engines starting in a ripple; LED hum on H and W."
+    hero_moment: false
+    risks: "Reverse motion of many objects at once must stay readable: keep the shortcut's exit as the last, clearest event."
+    why: "A literal rewind keeps the world continuous and tells the viewer we are going back in time."
+    built: ""
+
+  - beat: B02.2
+    scene: s02_town
+    mode: 3D
+    t: [65.11, 16.94]
+    vo: "And there are [two ways] to get there. / Each way is made of [one narrow road] / and [one big highway], / just in a different order. / The top way starts on its narrow road, / then joins its highway. / The bottom way starts on its highway, / then finishes on its narrow road."
+    intent: "Two ways, each = one narrow street + one expressway, in opposite orders. The colour code is taught (amber narrow, blue expressway)."
+    composition: "Wide for the two ways and the role-line flares; then low glides fill the frame with each road."
+    set: "Default morning, cars flowing from H (10 on each way, crowd + yours on narrow_top)."
+    camera: >-
+      Start CITY_WIDE looking at W; @0.4 pan back to target (0, 0.5, 0) (0.8 s). Hold wide to 8.4. @8.6
+      'The top way': fly down to LOW_STREET on narrow_top at H (eye (-13.5, 2.15, 0.45), looking east) and
+      glide along narrow_top at 6 u/s to A by 10.6, through the A junction and north onto express_top (eye
+      rising to z 1.6, fov 50) gliding round the (-2, 8) corner to (5, 8) by 12.2. @12.4 'The bottom way':
+      cut to LOW_STREET at express_bot's start just south of H (eye (-14.3, 0.5, 0.6), looking south) and
+      glide along express_bot round the (-14, -8) corner to (1, -8) by 14.5, then round the (2, -8) corner
+      north to B and east onto narrow_bot at kerb height to (8, -2) by 16.5.
+    motion:
+      - "[two ways] @1.3: a white light pulse runs along the TOP way (narrow_top then express_top, 0.9 s, H to W); @1.9 a second pulse along the BOTTOM way (express_bot then narrow_bot)."
+      - "[one narrow road] @4.4: amber role lines draw along both kerbs of narrow_top and narrow_bot (0.6 s, from H / from B), both narrow streets lift 0.05 and settle (a hop)."
+      - "[one big highway] @5.7: blue role lines sweep along both expressways (0.9 s); lane paint dashes flash once."
+      - "cue 'different order' @7.9: on the top way the amber segment pulses then the blue one (0.3 s apart); on the bottom way blue then amber."
+      - "cue 'starts on its narrow road' @9.5: glide past crowd cars on narrow_top (they pass the lens at 0.6 u from it); @11.4 'joins its highway': the camera crests onto express_top as a crowd car merges ahead."
+      - "cue 'starts on its highway' @13.3: glide over express_bot with 3 spaced cars; @14.9 'finishes on its narrow road': drop to kerb height on narrow_bot, a car brakes into the single lane ahead."
+    light: "none"
+    media: "none"
+    overlays: "none; the colour code is the role lines."
+    enter: [role_line_flares]
+    exit: ["the flares settle back to the normal glow 1.0 at 16.5 (role lines stay on, quietly)"]
+    transition_in: "Continuous from B02.1."
+    transition_out: "LOW_STREET on narrow_bot near (16, 0); B02.3 cuts to the expressway."
+    sfx: "Two rising tones for the two ways; a light metal tick for amber, a low hum swell for blue; engine pass-bys during the glides (doppler)."
+    hero_moment: false
+    risks: "Glides at 8 u/s through the city must not clip buildings at bends (path the camera along the road spline, 0.5 above the road). Strip glow must not bloom over cars."
+    why: "Colour is taught once, on the roads themselves, then the camera physically drives each way."
+    built: ""
+
+  - beat: B02.3
+    scene: s02_town
+    mode: 3D
+    t: [82.05, 9.20]
+    vo: "Now, the highways are [huge]. / Lots of lanes, / so they never fill up. / They're just long. / However many cars use one, / it always takes [45 minutes]."
+    intent: "Expressways: wide, never fill, long: always 45, however many cars."
+    composition: >-
+      Lane level on express_top's top run, then a high side view filling the frame with its four lanes and
+      the painted 45.
+    set: >-
+      express_top with 3 crowd cars spaced 3 apart on the top run (y 8), all at 3.0 u/s.
+    camera: >-
+      Start LOW_STREET on express_top's top run: eye (1.5, 8.25, 0.3), target (5.0, 8.0, 0.1), fov 50.
+      @1.6 'huge': crane up over 1.4 s to eye (3.0, 4.6, 4.2), target (5.0, 8.0, 0), fov 44, revealing all
+      4 lanes, the median line and the trees. @5.6 track east along y 8 at 3 u/s (same speed as the cars).
+      @7.7 settle over the '45 MIN' paint at (6, 8), landing @8.0.
+    motion:
+      - "[huge] @1.6: the crane reveals the width: lane dashes flick on lane by lane (4 lanes, 0.1 s each), the yellow median line and the roadside trees."
+      - "cue 'never fill up' @3.7: the 3 cars cruise, big gaps."
+      - "cue 'just long' @5.0: a fast camera-free indication: the road's blue role line runs ahead along the whole long arc (0.8 s) to W."
+      - "cue 'However many cars' @5.6: cars join the top run from the (-2, 8) corner: 3 -> 5 -> 9 -> 12 (0.5 s steps), every car still at exactly 3.0 u/s, gaps shrink but nobody brakes."
+      - "[45 minutes] @8.0: blue '45 MIN' paint wipes onto the asphalt at (6, 8) in the cars' direction (0.5 s), the cars drive over it at the same speed."
+    light: "none"
+    media: "none"
+    overlays: "'45' blue road paint on express_top."
+    enter: [paint_45_h1, paint_45_h2]
+    exit: []
+    transition_in: "Cut from B02.2's narrow_bot glide (a road-to-road cut, same moment)."
+    transition_out: "High over the 45, cars steady; B02.4 cuts to a narrow street."
+    sfx: "Smooth wide-road whoosh, steady pitch that does NOT change as cars add; paint 'swish' on 45."
+    hero_moment: false
+    risks: "12 cars on express_top is more than the 10-per-way model; these are 'however many' extras borrowed for the demonstration: they peel off at the next frame cut (note in built if visible)."
+    why: "The number never changes because the speed never changes: shown by equal speeds while the count rises."
+    built: ""
+
+  - beat: B02.4
+    scene: s02_town
+    mode: 3D
+    t: [91.25, 17.71]
+    vo: "The narrow roads are the opposite. / They're short, / but they only have [one lane], / so every car has to wait for [the car in front of it]. / On an empty road, / you're across in no time. / But the more cars squeeze on, / the longer [the line], / and the longer it takes [everyone]."
+    intent: "WHY a narrow street slows as it fills: one lane, everyone waits behind the car in front; minutes grow with the number of cars."
+    composition: >-
+      Close on narrow_top with its sign (at (-6, 2.75)) in the upper right (x 3.0..5.6, y 0.6..2.4), the
+      lane filling the lower 60 %; pull back to show the whole queue from H to A.
+    set: >-
+      narrow_top emptied for the demonstration (cars held at H's mini-roundabout); narrow_top sign at 0
+      places / 0 MIN.
+    camera: >-
+      Start QUEUE_CLOSE on narrow_top: eye (-9.0, -0.4, 0.8), target (-9.0, 2.0, 0.15), fov 38. @2.3
+      'short': lateral track east 1.5 u/s for 1.2 s. @4.1 'one lane': tilt down to the lane between the
+      kerbs (target z 0.0, fov 34). @7.1 hold side-on. @9.2 'empty road': pan to follow one car from H to
+      A (2.0 s). @12.3 settle with the sign in frame (eye (-7.5, -0.6, 0.9), target (-7.0, 2.2, 0.5)).
+      @14.4 'the line': pull back and up to eye (-8, -6.5, 5.0), target (-8, 2, 0), fov 44 over 1.2 s,
+      showing the full queue from H to A.
+    motion:
+      - "cue 'opposite' @1.9: the amber kerb role lines of narrow_top flick on (0.3 s) then dim to 40 %."
+      - "cue 'short' @2.6: a quick length gesture: the amber role line pulses from H to A in 0.5 s (short compared with the blue one seen just before)."
+      - "[one lane] @4.1: the two kerbs' white edge lines glow; a car tries to drift out and is held by the kerb (tyre scuff)."
+      - "[the car in front of it] @7.1: three cars arrive in a chain; the front one brakes for the corner, its brake lights flare, the second brakes 0.3 s later, the third 0.3 s after that (wave)."
+      - "cue 'On an empty road' @9.2: the street clears; ONE car zips across from H to A in 2.0 s; the sign lights 1 place, '2 MIN'."
+      - "cue 'more cars squeeze on' @12.3: cars enter from H one at a time (every 0.12 s), each lights one more car place on the sign; minutes tick 2, 4, 6 ... 40 in step with the places (20 cars, 2.4 s)."
+      - "[the line] @14.4: the pull-back shows the queue nose to tail (centre spacing 0.6, toydev's jammed gap) from H to A, crawling at 0.4 u/s, stop-go waves passing back."
+      - "[everyone] @16.7: all brake lights glow together in one sweep from front to back (0.3 s); the sign's 40 holds, places all lit."
+    light: "none"
+    media: "none"
+    overlays: "narrow_top sign: places 0 -> 20, minutes 0 -> 40 (amber LEDs)."
+    enter: [narrow_sign_n1_demo]
+    exit: []
+    transition_in: "Cut from B02.3's expressway to the narrow street (opposite)."
+    transition_out: "High view of the full queue; B02.5 rises from here to TOPDOWN_MAP."
+    sfx: "Single car zip (fast doppler); brake squeals in a cascade; idle drones layering; one LED tick per car place; a low groan swell on 'everyone'."
+    hero_moment: true
+    risks: "The 1-car = 2 min rule over a 20-car range is the model's linear T/100: keep the minutes exactly 2 x places. The street demo uses all 20 crowd cars on narrow_top (an illustration, not the 10/10 morning): B02.5 resets via the dissolve."
+    why: "The section's standout: the viewer sees WHY narrow means slow (queue behind the car in front) and counts the minutes rising with the cars, answering the Short's comment about bridges."
+    built: ""
+
+  - beat: B02.5
+    scene: s02_town
+    mode: 2D
+    t: [108.96, 14.78]
+    vo: "And it doesn't have to be a narrow road. / It could be a bridge, / a tunnel, / or a busy junction. / What matters is just this: / some roads [get slower the busier they are], / and some [take the same time no matter what]."
+    intent: "Abstract the rule: amber = any road that slows as it fills; blue = same time no matter what. The paper map is born."
+    composition: >-
+      The paper map fills the frame (H dot at (-4.67, 0.67), W at (4.67, -0.67)); icons appear at
+      narrow_top's middle (-2.67, 0.67); the legend prints along the top strip.
+    set: "3D from B02.4 at the start; paper map pre-aligned under it."
+    camera: >-
+      3D: rise from B02.4's view to TOPDOWN_MAP (eye (0, -0.01, 50), target (0, 0, 0), fov 27) over 1.4 s
+      (0.0-1.4) while the amber and blue role lines flare; dissolve 1.4-2.0. 2D camera: hold the full map;
+      @3.8 push in 1.25x toward narrow_top's middle (-2.67, 0.67) over 0.8 s; @8.5 ease back to the full
+      map (0.9 s).
+    motion:
+      - "@0.0-2.0 handover: buildings flatten to printed blocks, role lines become ink lines; 10 ink dots on each way (the morning split) appear as the cars' paper twins."
+      - "cue 'narrow road' @2.5: the amber line narrow_top thickens 0.06 -> 0.09 and back (0.4 s)."
+      - "cue 'a bridge' @4.4: at narrow_top's middle a small printed ink bridge (an arch with deck, 0.9 wide) morphs out of the line (0.3 s)."
+      - "cue 'a tunnel' @5.1: the bridge morphs into a tunnel mouth (portal arch over the line) (0.3 s)."
+      - "cue 'a busy junction' @6.2: the tunnel morphs into a small traffic-light glyph at a crossing (0.3 s); its lamp flicks red."
+      - "cue 'just this' @7.8: the glyph melts back into the plain amber line (0.4 s)."
+      - "[get slower the busier they are] @9.1: dots pile onto narrow_top from H (5 -> 20, 0.1 s each) and its printed number counts 10, 12, ... 40 (2 per dot); dots drain back to 10 and it returns to 20; the legend's amber row prints '- gets slower when busy (20 -> 40)'."
+      - "[take the same time no matter what] @12.0: dots pile onto express_top (5 -> 20) and its printed '45' stays 45 (a thin ink circle draws round it, 0.4 s); the legend's blue row prints '- always 45'."
+    light: "2D: none (paper)."
+    media: "none"
+    overlays: "Printed on the paper: '20'/'40' beside amber lines, '45' beside blue lines, legend rows, 'home'/'work'. Icons are printed ink glyphs on the line."
+    enter: [paper_map, ink_dots, legend]
+    exit: ["3D city (dissolved) @2.0", "icons @7.8"]
+    transition_in: "3D -> 2D handover from B02.4's queue view."
+    transition_out: "Full paper map, 10 dots per way flowing; B02.6 continues on the same sheet."
+    sfx: "Paper rustle + ink scratch on the dissolve; three soft morph 'blips' for the icons; a rising pizzicato as dots pile on amber; a steady single tone under blue's 45."
+    hero_moment: false
+    risks: "The locked VO says 'a bridge': the icon must sit ON the amber line as a type of narrow link, never as a crossing of anything (Short viewers were confused by bridges). Keep icons small and gone by 7.8."
+    why: "The paper map is born from the 3D city in one continuous move, so the viewer trusts the map is the same city."
+    built: ""
+
+  - beat: B02.6
+    scene: s02_town
+    mode: 2D
+    t: [123.74, 21.73]
+    vo: "So drivers [split up], / about half each way, / because if one way got busier, / people would just switch to the other. / With half the cars on it, / a narrow road takes [20 minutes]. / So every trip is 20 on a narrow road, / plus 45 on a highway. / [65 minutes]. / Not fast, / but it's the same for everyone, / and [nobody can beat it]."
+    intent: "The equilibrium before the shortcut: half each way, 20 + 45 = 65 for everyone, and no one can do better."
+    composition: >-
+      Full map; the top way's sum prints in the upper-left block (row y 2.9), the bottom way's in the
+      lower-right block (row y -1.5).
+    set: "Paper map, legend (two rows), 20 dots."
+    camera: >-
+      Hold the full map with a 1.5 % slow push. @10.2 drift 0.4 toward the upper-left sum block (0.8 s).
+      @15.5 back to centre (0.6 s).
+    motion:
+      - "[split up] @0.9: new dots stream out of H and alternate top/bottom at the H dot (a little ink fork mark flickers), ending 10 and 10."
+      - "cue 'one way got busier' @4.3: two dots swerve onto the top way: narrow_top has 12, its number ticks to 24; top way visibly crowded."
+      - "cue 'switch to the other' @5.9: two dots on narrow_top's start hop back and take the bottom way: 10/10, narrow_top back to 20."
+      - "cue 'half the cars' @7.5: the 10 dots on narrow_top pulse in a counting ripple (0.05 s each)."
+      - "[20 minutes] @10.2: both amber numbers stamp '20' (narrow_top then narrow_bot, 0.2 s apart)."
+      - "cue '20 on a narrow road' @12.3: each way's sum prints in its own driving order: top '20' (amber) @12.3 then '+ 45' (blue) @14.2; bottom '45' (blue) @12.3 then '+ 20' (amber) @14.2."
+      - "[65 minutes] @15.5: both sums stamp '= 65' in ink (bigger, 0.7 tall), a thin ink underline draws under each."
+      - "cue 'same for everyone' @18.0: every dot does a tiny synchronised bob as it passes the 65s."
+      - "[nobody can beat it] @19.3: one test dot leaves H, hesitates at the fork (0.3 s wiggle), goes top; its sum ghost reads 20 + 45 = 65 (same), a thin ink '=' links the two 65s."
+    light: "none"
+    media: "none"
+    overlays: "Printed: amber 20s, blue 45s, sums '20 + 45 = 65' (top) and '45 + 20 = 65' (bottom), '=' link."
+    enter: [sum_top, sum_bottom]
+    exit: []
+    transition_in: "Same sheet as B02.5."
+    transition_out: "Full map with both 65 sums; B03.1 hands back to 3D (reverse handover)."
+    sfx: "Soft marimba ticks as dots fork; a short tension note when the top crowds; ink stamps (paper thud) on each number; a warm chord on 65."
+    hero_moment: false
+    risks: "Busy margins: the sums must not cover the expressway arcs (check against express_top/express_bot printed widths at y 2.6 / -2.6)."
+    why: "Show then measure: the split is built by dots, the 65 by printed parts in the order you drive them."
+    built: ""
+
+  # ───────────────────────── S03 · One driver at a time {scene: s03_shortcut} ─────────────────────────
+  - beat: B03.1
+    scene: s03_shortcut
+    mode: "PLANNER -> 3D -> 2D"
+    planner: >-
+      Opens on the planner's drawing (board/planner_b031.png): from the B02.6 paper map, the plan
+      slides in over it (0.4 s). On "builds" a gold dashed outline draws A -> B across the plaza
+      (0.8 s), 'NEW LINK' writes on, an APPROVED stamp thumps on the title block; then the sheet
+      dissolves into the 3D top-down at the same scale and the camera dives to the plaza while the
+      new road lays itself (the 3D part below follows from there).
+    t: [145.47, 19.30]
+    vo: "And then the city builds [the shortcut]. / It joins [the end of the top narrow road] / to [the start of the bottom one]. / It's short, / and it's wide, / so it takes [almost no time at all]. / And hold on to that, / because the shortcut itself [never jams]. / That's what makes this so strange."
+    intent: "The shortcut joins A (end of top narrow street) to B (start of bottom narrow street); short, wide, 0 minutes, and it never jams."
+    composition: >-
+      3D: low over the plaza, the new diagonal landing in the middle third; the A and B junctions each
+      fill the frame in turn. 2D: full map, the green line at the centre.
+    set: >-
+      Paper map from B02.6 at the start; 3D toy city with 10/10 flow, plaza whole
+      (ground_texture(shortcut=False)).
+    camera: >-
+      0.0-1.3: reverse handover (paper -> TOPDOWN_MAP 3D), then descend over 1.3 s to PLAZA_34 lowered:
+      eye (4.5, -6.5, 3.2), target (0, 0, 0.2), fov 42, landing @2.6 on 'shortcut'. @4.2 'end of the top
+      narrow road': swing to the A junction looking west down narrow_top: eye (0.2, 1.4, 1.2), target (-5,
+      2, 0.1), fov 44 (0.9 s). @6.7 'start of the bottom one': swing across to B looking east along
+      narrow_bot: eye (-0.2, -1.4, 1.2), target (5, -2, 0.1) (1.0 s). @8.8 MOUTH_A, looking down the
+      diagonal. @12.9-14.2 rise to TOPDOWN_MAP; dissolve 14.2-14.8. 2D: @16.1 push 1.4x toward the green
+      line (0.8 s).
+    motion:
+      - "[the shortcut] @2.6: construction, faster than B01.1: the dark asphalt wipes across the plaza from A to B (ground cross-fade through a moving mask, 0.4 s, dust ring, birds scatter), the green role lines draw; both booms rise out of their posts already UP."
+      - "[the end of the top narrow road] @4.2: narrow_top's last 3 units' amber role lines pulse twice; a crowd car arriving at A brakes and its nose points at the new shortcut."
+      - "[the start of the bottom one] @6.7: narrow_bot's first 3 units pulse amber twice; the green role lines of the shortcut light, running from A to B and meeting narrow_bot."
+      - "cue 'short' @9.1: the green role lines race A->B in 0.25 s (short); cue 'wide' @9.8: the centre dash flicks on segment by segment (0.1 s each) and the camera sees both lanes."
+      - "[almost no time at all] @11.4: the white '0' paint with green outline wipes on at the plaza centre (0.5 s)."
+      - "cue 'hold on to that' @13.6: on the handover rise, the shortcut's green role lines flare full."
+      - "@14.2-14.8 dissolve: the paper map gains a short green line A -> B and its printed '0'."
+      - "[never jams] @16.1: 6 ghost dots (muted outline) slide across the green line one after another (0.15 s apart); the printed '0' stays 0; a thin ink circle draws round the '0' (0.5 s); the legend's green row prints '- shortcut, 0'."
+      - "cue 'so strange' @17.6: the circle's ink thickens once (0.2 s)."
+    light: "Default morning."
+    media: "none"
+    overlays: "3D: '0' road paint. 2D: printed green '0', legend row 3, ink circle."
+    enter: [shortcut_3d, booms_up, paint_0, shortcut_line_2d, legend_row_green]
+    exit: ["3D city (dissolved) @14.8"]
+    transition_in: "2D -> 3D reverse handover from B02.6's map."
+    transition_out: "Paper map with the green line circled; B03.2 hands back to 3D chase."
+    sfx: "Construction thud + gravel hiss; pigeons; two amber 'pings' (A, B); green 'zip'; paint swish; paper whoosh; a held suspense note on 'never jams'."
+    hero_moment: false
+    risks: "Two handovers in a row (B03.1 in and out, B03.2 back): keep each <= 2 s. toy.py builds the shortcut as 2 lanes (half width 0.62); the coordinator's brief and the script's '2 lanes each way' differ: keep toy.py's 2 lanes."
+    why: "'Never jams' is shown by the number staying 0 while traffic slides across it, the fact the paradox hinges on."
+    built: ""
+
+  - beat: B03.2
+    scene: s03_shortcut
+    mode: 3D
+    t: [164.77, 11.36]
+    vo: "So now there's [a third way]. / Take the top narrow road, / [hop across the shortcut], / take the bottom narrow road, / and you [skip both highways]. / So, / would you try it?"
+    intent: "The third way: narrow_top -> shortcut -> narrow_bot, skipping both expressways. Felt from behind the wheel."
+    composition: "CHASE: your car centre-low, the road ahead; at the turn the booms flash past left and right."
+    set: >-
+      3D toy city, 10/10 flow, booms up; your car on narrow_top at place('narrow_top', 6) = (-8, 2).
+    camera: >-
+      0.0-1.3: reverse handover from the map; the camera drops from TOPDOWN_MAP to CHASE behind your
+      ringed car over 1.3 s (a spiral descent ending behind the car, looking east), landing @1.3 on 'a
+      third way'. @3.1 CHASE along narrow_top (car 4 u/s). @4.1 'hop': the camera banks 8 deg into the
+      right turn through the A junction onto the diagonal and follows down it. @5.6 through the B
+      junction, banking left onto narrow_bot. @7.7 'skip': the camera lifts to eye height 3.0 and 3.5
+      behind (fov 52) so express_top (north) and express_bot (south) appear as long blue loops on either
+      side. @9.3 settles back to CHASE on narrow_bot near (6, -2).
+    motion:
+      - "[a third way] @1.3: a white light pulse runs narrow_top -> shortcut -> narrow_bot from H to W (0.9 s), the zig-zag."
+      - "cue 'Take the top narrow road' @2.6: your car drives narrow_top behind two crowd cars; lamp posts tick past every 0.8 s."
+      - "[hop across the shortcut] @4.1: your car turns right at A onto the shortcut between the raised booms (they flash past lens, lamps blinking), crosses the plaza in 1.0 s over the '0' paint."
+      - "cue 'take the bottom narrow road' @5.6: at B it turns left onto narrow_bot."
+      - "[skip both highways] @7.7: both expressways' blue role lines glow then dim to 35 % as the camera lifts: two long arcs left unused on either side."
+      - "cue 'would you try it?' @9.3: a crowd car behind you at A blinks its indicator toward the shortcut (0.4 s cadence); your car's ring pulses."
+    light: "none"
+    media: "none"
+    overlays: "none ('0' paint passes under the car)."
+    enter: []
+    exit: []
+    transition_in: "2D -> 3D reverse handover, then a spiral descent to the chase."
+    transition_out: "Behind your car on narrow_bot with the indicator-blinking car behind; B03.3 rises into the map again."
+    sfx: "Your engine up front, tyre roll; barrier lamps ticking past; a small 'whoop' on the turn; indicator clicks."
+    hero_moment: false
+    risks: "The car must physically turn right at A and left at B: check narrow_top's end direction vs the shortcut (A is at an acute junction; route the car through a curved slip 0.8 radius)."
+    why: "The third way is felt as a drive (chase cam) before it becomes a sum."
+    built: ""
+
+  - beat: B03.3
+    scene: s03_shortcut
+    mode: 2D
+    t: [176.13, 18.12]
+    vo: "Say you're [the first one] who does. / Both narrow roads still have their usual crowd, / so that's about 20 minutes, / then 20 more. / [40 minutes] instead of 65. / You just [saved 25 minutes]. /0.5 So that's it, / the shortcut works. / Right? /0.4 Well, / [not for long]."
+    intent: "The first switcher saves 25 (20 + 0 + 20 = 40 vs 65), the fake ending; then a second dot follows."
+    composition: >-
+      Full map; your sum prints in the upper-left block's second row (y 2.2) under the old top sum (y
+      2.9).
+    set: "Paper map with green line, 10/10 crowd dots, sums 65."
+    camera: "Handover 0.0-1.0 (3D rise from B03.2 + dissolve). Hold full map; @8.8 drift toward the sums (0.6 s, 1.15x); @16.5 pull back to full map (0.8 s) so the second dot reads."
+    motion:
+      - "[the first one] @1.5: your white dot (ink ring) leaves H along narrow_top, a thin ink dashed trail behind it; crowd dots keep flowing 10/10 (one driver changes nothing)."
+      - "cue 'usual crowd' @5.2: the 10 dots on narrow_top and the 10 on narrow_bot pulse in a ripple; their amber '20's stay 20."
+      - "cue 'about 20 minutes' @7.0: as your dot reaches A, '20' (amber) stamps in your sum row."
+      - "cue '+ 0' @7.6: your dot crosses the green line; '+ 0' (green) stamps."
+      - "cue 'then 20 more' @8.1: your dot runs narrow_bot; '+ 20' (amber) stamps."
+      - "[40 minutes] @8.8: '= 40' stamps (0.7 tall); the old '20 + 45 = 65' above greys to muted."
+      - "[saved 25 minutes] @11.3: a thin ink bracket joins 65 and 40, '-25' prints beside it; your dot reaches W and bounces once."
+      - "cue 'shortcut works. Right?' @14.2-15.3: your dot loops back to H and runs the zig-zag again (it keeps winning)."
+      - "[not for long] @16.5: a second (crowd) dot peels off narrow_top at A behind yours onto the green line; narrow_top and narrow_bot numbers twitch (they are about to change)."
+    light: "none"
+    media: "none"
+    overlays: "Printed: your sum '20 + 0 + 20 = 40', '-25', bracket."
+    enter: [your_dot, sum_you]
+    exit: ["3D (dissolved) @1.0"]
+    transition_in: "3D -> 2D handover from B03.2's chase (rise to TOPDOWN_MAP)."
+    transition_out: "Map with a crowd dot on the green line; B03.4 hands back to 3D."
+    sfx: "Your dot's little 'pip'; ink stamps on each part; a bright 'win' chime on 40 and 'cash' tick on -25; a doubtful low note on 'not for long'."
+    hero_moment: false
+    risks: "Honesty: one driver changes nothing (drivers_model), so the 20s stay 20 for your dot; the second dot is a crowd (1/20 of town) and WILL change the numbers in B03.4."
+    why: "The fake ending is built step by step as the dot passes each road part."
+    built: ""
+
+  - beat: B03.4
+    scene: s03_shortcut
+    mode: 3D
+    t: [194.25, 12.84]
+    vo: "Because your neighbour sees you [getting home early], / and tomorrow, / they try it too. / And every driver who switches / adds one more car [to both narrow roads], / so they both get [a little slower], / for everyone."
+    intent: "Copycats: each switch adds a car to BOTH narrow streets, so both get slower, for everyone."
+    composition: >-
+      Home street close; then an aerial with both narrow-street signs readable (narrow_top sign left of
+      centre, narrow_bot sign right of centre); then low at A beside express_top's start.
+    set: >-
+      3D; your car on narrow_bot near W; the neighbour's brick-red crowd car parked at the house next to
+      yours in the home district (lot (-17, 3)).
+    camera: >-
+      0.0-1.0 reverse handover; descend to LOW_STREET in the home district's side street: eye (-18.5, 0.6,
+      0.5), target (-17.0, 2.9, 0.2), fov 46, landing @1.8 on 'getting home'. @3.4 'tomorrow': cut to
+      JUNCTION_A (eye (-1.0, -5.5, 9.0), target (-0.6, 1.2, 0), fov 40). @5.3 crane to eye (0, -14, 13),
+      target (0, 0, 0), fov 44, framing both signs (they face south), landing @7.8. @10.2 'a little
+      slower': cut to LOW_STREET at express_top's start just north of A: eye (-1.5, 5.0, 0.5), target
+      (-4.0, 2.0, 0.2), fov 48, looking past an expressway car down onto the narrow_top queue.
+    motion:
+      - "[getting home early] @1.8: in early evening light (warm flick, 0.5 s) your white car turns into its driveway; next door the neighbour's curtain twitches, a porch light flicks on."
+      - "cue 'tomorrow' @3.4: morning flick (sky jump 0.4 s); the neighbour's brick-red car follows your route and turns onto the shortcut at A."
+      - "cue 'every driver who switches' @5.3: time-lapse mornings (each 1.2 s, the sun flicking): every morning 2 more crowd cars leave express_bot for narrow_top at H and turn at A onto the shortcut."
+      - "[to both narrow roads] @7.8: each switch lights one more car place on BOTH signs at once (narrow_top and narrow_bot), minutes tick 20 -> 22 -> 24 -> 26 -> 28 (2 per switch, one tick per morning)."
+      - "[a little slower] @10.2: LOW: an expressway car rolls onto express_top alone while beside it the narrow_top queue crawls and grows (cars added at the tail); the narrow_top sign in the background ticks to 30."
+      - "cue 'for everyone' @11.8: brake lights ripple down the whole narrow_top queue."
+    light: "Evening flick @1.8 (sun 8 deg, #ffb57a), back to morning @3.4 (0.4 s)."
+    media: "none"
+    overlays: "Both narrow-street signs: places 10 -> 15, minutes 20 -> 30."
+    enter: [neighbour_car_marked]
+    exit: []
+    transition_in: "2D -> 3D reverse handover from B03.3."
+    transition_out: "Low at A, queue growing; B03.5 rises to the map."
+    sfx: "Evening crickets + car door; morning birds; a soft tick per sign step, pitched up each morning; idle drone thickening."
+    hero_moment: false
+    risks: "Showing 'adds one car to both roads' needs both signs readable in one frame: signs face the aerial camera (both already face south, toward this camera)."
+    why: "The double cost of each switch is counted on two signs at once."
+    built: ""
+
+  - beat: B03.5
+    scene: s03_shortcut
+    mode: "2D -> 3D"
+    t: [207.09, 18.23]
+    vo: "So why does anyone keep switching, / if it's getting worse? / Because even when a narrow road is [completely packed], / with every car in town on it, / it only takes [40 minutes]. / And 40 [still beats] the 45 minute highway. / So for each driver, every single morning, / the shortcut is [the smart choice]."
+    intent: "Why switching keeps winning: a packed narrow street (40) still beats an expressway (45). Each driver's choice is smart."
+    composition: >-
+      2D: the camera travels across the paper to a clean area right of the map where a comparison is
+      printed: an amber strip (y 0.9) over a blue strip (y -0.9), each 7 long, numbers at the right. 3D:
+      low at the A junction, the deciding car in frame centre.
+    set: "Paper map; 3D city mid-switch (15/5)."
+    camera: >-
+      0.0-1.2 handover to paper (rise + dissolve). @1.2 pan right across the sheet 9 units (1.2 s) to the
+      comparison area (paper x 9..17; the map slides out of frame left). Hold; @11.5 push 1.2x to the '<'.
+      @12.8-14.0 reverse: pan back over the map + reverse handover; descend to LOW_STREET at the A
+      junction: eye (-4.2, 2.6, 0.5), target (-1.2, 1.2, 0.15), fov 46, landing @15.6.
+    motion:
+      - "cue 'keep switching' @2.0: an amber strip (a printed copy of a narrow street, 7 long) draws on, with 10 dots on it and '20'."
+      - "cue 'getting worse' @3.0: a blue strip draws under it with '45'."
+      - "[completely packed] @5.8: dots pour onto the amber role line one by one (10 -> 20, 0.12 s each), nose to tail; its number counts 22, 24 ... 40."
+      - "cue 'every car in town' @7.4: the 20 dots ripple-count (0.04 s each); the strip is full."
+      - "[40 minutes] @9.9: '40' stamps bigger (0.8 tall), amber."
+      - "cue '45 minute highway' @12.4 and [still beats] @11.5: a printed ink '<' snaps between 40 and 45 (scale 1.3 -> 1, 0.15 s); a thin ink arrow points to 40."
+      - "@12.8-14.0 back to 3D."
+      - "cue 'each driver, every single morning' @14.0: LOW at A: a mustard crowd car waits at the junction, indicator ticking (0.4 s), the dashboard-style nav glow inside it."
+      - "[the smart choice] @16.5: it turns onto the shortcut under the raised booms (0.9 s); the next car moves up and blinks too."
+    light: "none"
+    media: "none"
+    overlays: "Printed: strips' '40' and '45', '<'. 3D: none."
+    enter: [compare_strips]
+    exit: ["compare_strips (left on the sheet off-frame) @12.8"]
+    transition_in: "3D -> 2D handover from B03.4."
+    transition_out: "Low at A, the next car blinking; B03.6 continues in 3D."
+    sfx: "Pizzicato climbing with the dots; stamp on 40; a crisp 'snap' on '<'; indicator clicks; engine pull-away on 'smart choice'."
+    hero_moment: false
+    risks: "The comparison is a separate printed copy of the strip (not the map rescaled): the map is untouched off-frame."
+    why: "The dominant-choice logic is a printed comparison, then one real driver acts on it."
+    built: ""
+
+  - beat: B03.6
+    scene: s03_shortcut
+    mode: 3D
+    t: [225.31, 11.89]
+    vo: "Until one morning, / [everyone] is taking it. / And now [look at the narrow roads]. / Before, each driver used [just one of them]. / Now, every driver uses [both]."
+    intent: "Everyone takes the shortcut; every driver now uses BOTH narrow streets."
+    composition: "AERIAL_HIGH with the zig-zag of cars bright; then low nose-to-tail on narrow_top; then aerial with thin route traces."
+    set: "3D, 18/2 switched."
+    camera: >-
+      Start LOW at A. @1.7 'everyone': crane up fast to AERIAL_HIGH (eye (0, -16, 34), target (0, 0, 0),
+      fov 40) (1.3 s). @3.9 'look at the narrow roads': dive to QUEUE_CLOSE on narrow_top (eye (-7, -0.4,
+      0.8), target (-7, 2, 0.15), fov 38) (1.4 s), track along the queue 0.5 u/s. @7.5 cut to CITY_WIDE
+      (eye (-4, -27, 14), target (0, 0.5, 0), fov 44). Hold to the end.
+    motion:
+      - "cue 'Until one morning' @0.6: the last two crowd cars leave express_bot at H and join narrow_top."
+      - "[everyone] @1.7: the last car turns onto the shortcut; from above all 20 crowd cars + yours trace one zig-zag: narrow_top -> shortcut -> narrow_bot; both expressways now completely empty (their blue role lines dim to 20 %)."
+      - "[look at the narrow roads] @3.9: QUEUE_CLOSE: narrow_top packed nose to tail, brake lights flickering, the narrow_top sign in frame at 40 with all 20 places lit."
+      - "[just one of them] @7.5: a thin white abstract line traces one car's OLD route (narrow_top then express_top) and the amber role line of narrow_top alone lights (0.6 s); then it fades."
+      - "[both] @10.8: a thin white line traces the NEW route narrow_top -> shortcut -> narrow_bot and BOTH amber role lines light together (0.3 s), pulsing twice."
+    light: "none"
+    media: "none"
+    overlays: "narrow_top sign 40 / 20 places; thin route lines (abstract)."
+    enter: [route_traces]
+    exit: ["route_traces fade at the end"]
+    transition_in: "Continuous from B03.5's low view."
+    transition_out: "Aerial with both amber role lines lit; B03.7 hands to paper."
+    sfx: "Last car's engine; a big wide 'whoosh' on the crane up; dense idle drone at the queue; two soft chimes for 'one' and 'both'."
+    hero_moment: false
+    risks: "Route traces must be thin abstract lines (0.06 world at this distance would be too thin: use 0.25 world so they read >= 5 px)."
+    why: "The key structural change (one narrow street -> both) is shown as two traces, back to back."
+    built: ""
+
+  - beat: B03.7
+    scene: s03_shortcut
+    mode: "2D -> 3D"
+    t: [237.21, 15.18]
+    vo: "So each narrow road has [twice the cars it used to], / and takes [40 minutes] instead of 20. / Which makes your trip 40, / plus 40. /1.0 [80 minutes]. / Fifteen minutes worse / than before the city [built anything at all]."
+    intent: "Twice the cars, 40 each, 40 + 0 + 40 = 80: fifteen worse than before. Then the jammed city at its most beautiful."
+    composition: "2D full map with the new sum under the old; 3D: golden-light oblique aerial, the trip board reading 80 in the left third, the jammed zig-zag across the frame."
+    set: "Paper map (10/10 old dots at the start), then 3D jammed city."
+    camera: >-
+      0.0-1.0 handover to paper (from B03.6's aerial: rise straight to TOPDOWN_MAP, dissolve). Hold the
+      full map; @7.2 drift 1.15x to the sums. @10.6-11.9 reverse handover and descend to the HERO GOLDEN
+      view: eye (-14, -12, 8), target (-3, 1, 0), fov 42, low sun raking from the east-south-east across
+      the jammed narrow_top and the trip board; slow orbit + dolly-in (eye -> (-12, -11, 7)) until the
+      end, landing on 'built' @12.8.
+    motion:
+      - "[twice the cars it used to] @1.9: on each amber line, 10 new dots appear between the existing 10 (each pair split, 0.6 s); the bottom expressway's dots drain away."
+      - "[40 minutes] @4.7: both amber numbers count up 20 -> 40 by 2s (0.5 s), stamping 40."
+      - "cue 'your trip 40' @7.2: under the old greyed '20 + 45 = 65', the new row stamps '40' amber, '+ 0' green, then '+ 40' amber @8.2."
+      - "[80 minutes] @9.5 (after the 1.0 pause): '= 80' stamps big (0.8 tall) in ink; a thin bracket from 65 to 80 prints '+15' @10.6."
+      - "@10.6-11.9 back to 3D; golden light ramps in."
+      - "[built anything at all] @12.8: HERO: the jammed city in golden light, long shadows, every car on the zig-zag crawling, brake lights glowing, expressways empty and shining; the trip board reads 'WORK 80 MIN' and refreshes with an LED scan."
+    light: "B03.7 GOLDEN (sun 9 deg, #ffb066, 3.6, warm haze), ramp 1.2 s from 10.6; stays golden into B04.1's first second, then the S04 cooler rig."
+    media: "none"
+    overlays: "Printed: amber 40s, sum '40 + 0 + 40 = 80', '+15'. 3D: trip board '80'."
+    enter: [sum_80]
+    exit: ["paper (dissolved) @11.9"]
+    transition_in: "3D -> 2D handover from B03.6."
+    transition_out: "Golden-hour jammed city; B04.1 cuts inside your car."
+    sfx: "Dots doubling = rapid plucks; stamps; a full silence for the 1.0 pause, then a deep hit on 80; a wide, beautiful pad swell for the golden shot under distant horns."
+    hero_moment: true
+    risks: "Golden light must not make LEDs unreadable (bloom). This is the section's still: render a hero still for Gate C."
+    why: "The section's standout: the number lands (80), then the most beautiful frame of the city shows what it costs: everyone stuck."
+    built: ""
+
+  # ───────────────────────────── S04 · Who goes first? {scene: s04_trap} ─────────────────────────────
+  - beat: B04.1
+    scene: s04_trap
+    mode: 3D
+    t: [252.39, 9.00]
+    vo: "Okay, / so everyone's losing fifteen minutes. / Why doesn't everyone just [go back]? /0.3 Well, / who's going first?"
+    intent: "Why not go back? The empty expressway is right there. Who goes first?"
+    composition: "INTERIOR: the wheel and a drumming hand in the lower right, the dashboard clock left, the windscreen showing the queue; then through the side window the empty express_top start."
+    set: "Your car in the narrow_top queue near A, jammed; S04 cooler rig."
+    camera: >-
+      INTERIOR (eye behind the driver's right shoulder, fov 60) with a slow push. @5.2 'go back': pan left
+      35 deg (0.9 s) to look out the side window north at express_top's start at A. @7.2 'who's going
+      first': pan forward again and rack focus to the cars ahead (0.8 s).
+    motion:
+      - "cue 'Okay' @0.9: the driver's gloved hand (simple low-poly glove) taps the wheel rim, 2 Hz."
+      - "cue 'losing fifteen minutes' @2.7: dashboard arrival clock '8:50' blinks once; the nav panel '80 MIN' refreshes."
+      - "[go back] @5.2: through the side window: the express_top start at A, three empty lanes curving away, one lone car cruising on it at full speed."
+      - "cue 'who's going first?' @7.2: ahead, every car in the queue sits still, brake lights steady; the tapping hand stops."
+    light: "S04 trap rig (key -15 %, cooler), fading in from the golden end of B03.7 over 1.0 s."
+    media: "none"
+    overlays: "Dashboard '8:50' and '80 MIN'."
+    enter: [interior_hand]
+    exit: []
+    transition_in: "Cut from B03.7's golden aerial into your car (same moment)."
+    transition_out: "Looking ahead at the stopped queue; B04.2 rises to the map."
+    sfx: "Cabin room tone, finger taps, a muffled radio murmur (no words); the lone car's whoosh outside; the taps stop on 'first'."
+    hero_moment: false
+    risks: "A hand is the hardest asset here: a simple glove with 4 finger blocks; if it reads badly, replace with the wiper/indicator stalk being flicked (log in built)."
+    why: "Close and personal before the logic: the empty highway is visible and tempting."
+    built: ""
+
+  - beat: B04.2
+    scene: s04_trap
+    mode: 2D
+    t: [261.39, 17.13]
+    vo: "Say it's you. / Tomorrow, you take [your old way]. / But your narrow road is still carrying [everyone else], / so it still takes 40 minutes. / Then you drive [the 45 minute highway]. /0.4 [85]. / You just made your own morning [five minutes worse], / and nobody else even noticed."
+    intent: "If you alone go back: 40 + 45 = 85, worse than 80. Nobody else notices."
+    composition: >-
+      Full map, your white dot; your sum prints in the upper-left block's third row (y 1.5) under
+      everyone's 80 (y 2.2).
+    set: "Paper map, all 20 crowd dots on the zig-zag; sums: greyed 65, '40 + 0 + 40 = 80'."
+    camera: >-
+      Handover 0.0-1.0 (rise from the interior through the roof to TOPDOWN_MAP, dissolve). Hold the full
+      map; @9.6 track along express_top slightly (pan 1.0 up-right, 0.8 s); @11.5 push 1.2x to the
+      upper-left sums; @15.3 ease back.
+    motion:
+      - "cue 'Say it's you' @0.8: your white dot appears at H with a pulse."
+      - "[your old way] @2.4: your dot takes narrow_top (the top way: narrow then expressway); at A it does NOT turn onto the green line."
+      - "[everyone else] @5.8: the 20 crowd dots on narrow_top ripple-count; narrow_top's '40' gets a thin ink circle."
+      - "cue 'still takes 40 minutes' @8.0: your sum row stamps '40' amber."
+      - "[the 45 minute highway] @9.6: your dot leaves A onto express_top, alone on the blue arc; '+ 45' blue stamps."
+      - "[85] @11.5: '= 85' stamps in red ink (0.8 tall) beside everyone's '80'."
+      - "[five minutes worse] @14.0: a thin bracket between 80 and 85 prints '+5' in red."
+      - "cue 'nobody else even noticed' @15.3: the crowd dots keep flowing on the zig-zag unchanged; narrow_top still 40, narrow_bot still 40."
+    light: "none"
+    media: "none"
+    overlays: "Printed: '40 + 45 = 85' (85 red), '+5', ink circle on 40."
+    enter: [sum_85]
+    exit: ["3D (dissolved) @1.0"]
+    transition_in: "3D -> 2D handover from the INTERIOR (camera rises through the roof)."
+    transition_out: "Map with the red 85; B04.3 hands to 3D chase."
+    sfx: "Your pip; stamps; a sour low brass hit on 85; a small 'wrong' blip on +5."
+    hero_moment: false
+    risks: "Honesty: your dot is one driver, so leaving does not lower narrow_top below 40 (drivers_model)."
+    why: "Going back alone is costed visibly: the 85 sits next to the 80 in red."
+    built: ""
+
+  - beat: B04.3
+    scene: s04_trap
+    mode: 3D
+    t: [278.52, 12.94]
+    vo: "So the next day, / you're [back on the shortcut], / and so is anyone else who tries. / Nobody here is stupid. / Every driver is [picking the quickest way for them], / and [every driver is losing]."
+    intent: "Everyone comes back to the shortcut; every choice is smart, everyone loses."
+    composition: "CHASE then the slow aerial with the trip board in the lower left third."
+    set: >-
+      3D jammed (S04 rig); your car at the H end of narrow_top.
+    camera: >-
+      0.0-1.0 reverse handover; descend to CHASE behind your car on narrow_top near A, landing @2.0 on
+      'back'. @4.1 hold the chase down the diagonal. @6.1 'Nobody here is stupid': crane up and back (2.0
+      s) to eye (-6, -18, 14), target (-4, 1, 0), fov 44, with the trip board in the lower left; @8.4 slow
+      orbit (eye -> (2, -19, 14)) till the end.
+    motion:
+      - "[back on the shortcut] @2.0: your car turns right at A onto the shortcut and joins the crawling line (indicator, brake lights)."
+      - "cue 'anyone else who tries' @4.1: a teal crowd car pulls out of the line onto express_top, then (fast-forward flick, sky 0.4 s) the next morning it is back in the line at A."
+      - "cue 'Nobody here is stupid' @6.1: the crane up shows every car; each car's indicator blinks at A in turn as it chooses the shortcut (0.1 s stagger)."
+      - "[picking the quickest way for them] @8.4: above each car at A a thin white line flicks out along its options (the shortcut lights brighter than express_top every time) and the car takes the shortcut."
+      - "[every driver is losing] @11.0: the trip board (lower left) refreshes '80' with an LED scan and blinks twice; all brake lights flare together."
+    light: "S04 trap rig."
+    media: "none"
+    overlays: "Trip board '80'; thin option lines (abstract)."
+    enter: []
+    exit: []
+    transition_in: "2D -> 3D reverse handover from B04.2."
+    transition_out: "Slow aerial of the 80-minute city; B04.4 rises to paper."
+    sfx: "Indicator clicks layered into a rhythm; slow, heavy city drone; low thud on 'losing'."
+    hero_moment: false
+    risks: "The option lines must stay thin and quick (no floating UI)."
+    why: "Rational choice is staged as many small identical decisions at the same junction."
+    built: ""
+
+  - beat: B04.4
+    scene: s04_trap
+    mode: 2D
+    t: [291.46, 11.07]
+    vo: "Mathematicians call this [a Nash equilibrium]. / It just means / nobody can do better by changing [on their own]. / So it's [perfectly stable], /0.3 and it's [worse for everyone]."
+    intent: "Name it: Nash equilibrium. No one can do better alone; stable, and worse for all."
+    composition: >-
+      Paper: printed heading at the top (y 3.1); a 5 x 4 grid of 20 tiny printed driver cards (each 1.5 x
+      0.95: a car glyph + '80') spanning x -5.8..2.6, y -2.6..2.3; a column of three printed route choices
+      on the right (x 4.0..6.5: 'zig-zag 80', 'top 85', 'bottom 85').
+    set: "Paper from B04.3's handover."
+    camera: "Handover 0.0-1.0; the paper camera pans 2 units right across the sheet past the map to the grid area (1.0 s). Hold; @7.5 slow push 1.08x till the end."
+    motion:
+      - "[a Nash equilibrium] @1.3: the heading 'Nash equilibrium' prints (ink type-on, 0.5 s); the 20 driver cards stamp in row by row (0.05 s each)."
+      - "cue 'It just means' @2.7 to @7.5: driver cards in turn (random order, 0.3 s each, overlapping 0.15 s) slide toward the 'top 85' or 'bottom 85' choice; their number flips to a red '85'; they slide back and flip to '80'. 14 tries in all."
+      - "[on their own] @5.6: one card at a time tries (never two at once): a thin ink outline marks the single card that is trying."
+      - "[perfectly stable] @7.5: the last card snaps back; four thin ink corner brackets snap round the whole grid (lock, 0.2 s), the grid's tiny jitter stops."
+      - "[worse for everyone] @9.4: all 20 '80's turn red ink in a ripple (0.03 s each); the heading gets a thin ink underline."
+    light: "none"
+    media: "none"
+    overlays: "Printed heading 'Nash equilibrium', 20 cards with '80'/'85', the three printed route choices."
+    enter: [driver_grid, nash_heading]
+    exit: ["3D (dissolved) @1.0"]
+    transition_in: "3D -> 2D handover from B04.3's aerial."
+    transition_out: "Locked red grid; B05.1 hands back to the 3D city (the paper pans back over the map, reverse handover)."
+    sfx: "Typewriter-ish print for the heading; little card slides and flips (paper flick) building a rhythm; a firm lock 'clack' on stable; a minor chord on worse."
+    hero_moment: true
+    risks: "20 cards x 14 tries in 6 s is busy: keep each try 0.3 s and only one card outlined at a time."
+    why: "The section's standout: the equilibrium is seen to hold: every lone try fails and snaps back, then the grid locks."
+    built: ""
+
+  # ───────────────────────────── S05 · Close it {scene: s05_close} ─────────────────────────────
+  - beat: B05.1
+    scene: s05_close
+    mode: 3D
+    t: [302.53, 12.01]
+    vo: "So how do you get out? / You can't ask every driver / to [sacrifice their own morning]. / But the city can do something / that sounds completely backwards. /0.5 [Close the shortcut]."
+    intent: "The way out: no driver will sacrifice alone, so the city closes the shortcut."
+    composition: >-
+      Queue close, then MOUTH_A with the A boom large in frame and the B boom visible down the diagonal.
+    set: >-
+      3D jammed, booms up, S04 rig.
+    camera: >-
+      0.0-1.2 the paper camera pans back to the map + reverse handover; descend to QUEUE_CLOSE on
+      narrow_top (eye (-5, -0.4, 0.8), target (-5, 2, 0.15), fov 38), landing @2.1. @4.6 'sacrifice': slow
+      lateral track east. @8.0 'something': rise and swing to MOUTH_A (eye (-3.1, 3.1, 0.7), target (0.4,
+      -0.4, 0.1), fov 44) over 1.6 s, landing @9.6. Hold through the pause; slight push on 'Close'.
+    motion:
+      - "cue 'how do you get out?' @2.1: the queue inches forward 0.2 then stops (stop-go)."
+      - "[sacrifice their own morning] @4.6: one car's indicator flicks toward express_top, then cancels; the car behind honks (light pulse on the horn grille)."
+      - "cue 'the city can do something' @6.7: the barrier posts' amber lamps start blinking at 1 Hz."
+      - "cue 'completely backwards' @9.1: a car on the shortcut rolls through and out; the shortcut empties behind it."
+      - "[Close the shortcut] @10.2: both booms swing DOWN (A boom, then B boom 0.25 s later), 0.45 s each with a bounce, lamps flashing; the next car at A stops at the boom, indicator turns to point toward express_top."
+    light: "S04 trap rig, then on 'Close' the key starts warming back (+5 %, full restore in B05.2)."
+    media: "none"
+    overlays: "none (booms and lamps)."
+    enter: []
+    exit: []
+    transition_in: "2D -> 3D reverse handover from B04.4 (the paper camera first pans back over the map)."
+    transition_out: "Booms shut, cars at A turning to express_top; B05.2 continues."
+    sfx: "Stop-go idle; a horn; lamp ticks; a held breath in the 0.5 pause; barrier motor + heavy clunk ×2 with a big low hit (the callback to B01.1's opening whirr, reversed)."
+    hero_moment: true
+    risks: "The B01.1 booms swung up at PLAZA_34; here they close at MOUTH_A: same objects, same 0.45 s swing, so the callback reads."
+    why: "The section's standout: the answer from the cold open, as a physical act."
+    built: ""
+
+  - beat: B05.2
+    scene: s05_close
+    mode: "3D -> 2D"
+    t: [314.55, 15.48]
+    vo: "And the very next morning, / drivers [split up again], / the narrow roads [drop back to 20], / and everyone's trip is [back to 65]. / Same town, / same drivers, / one road less, / and every single person [gets fifteen minutes back]."
+    intent: "Next morning: split 10/10, narrow streets back to 20, everyone back to 65: fifteen minutes back for all."
+    composition: >-
+      An aerial with the H junction in the left third; close on the narrow_top sign; then the full paper
+      map with the closed shortcut and the 65 sums.
+    set: >-
+      3D, booms down.
+    camera: >-
+      Start MOUTH_A; @1.2 cut to an aerial over the home side: eye (-10, -14, 16), target (-8, 0, 0), fov
+      42, landing @2.6 'split'. @5.0 cut to a close on the narrow_top sign: eye (-6.4, 0.6, 1.1), target
+      (-6.0, 2.75, 0.9), fov 30. @7.0-8.1 rise to TOPDOWN_MAP + dissolve to paper. Hold the full map;
+      @13.5 push 1.15x to the sums.
+    motion:
+      - "cue 'the very next morning' @1.2: sun flicks to a fresh morning; the trip board in the corner of frame blanks."
+      - "[split up again] @2.6: cars leave H alternating: 10 onto narrow_top, 10 onto express_bot (0.08 s stagger), the zig-zag empties."
+      - "[drop back to 20] @5.0: the narrow_top sign's places go dark one by one 20 -> 10 (0.1 s each) and its minutes count down 40, 38 ... 20."
+      - "@7.0-8.1 handover: the paper map's green line greys to #b9b2a5 and becomes dashed; tiny printed striped bar marks stamp at both ends of it."
+      - "[back to 65] @8.1: the dots split 10/10 on the paper; amber numbers count down 40 -> 20; both sums re-stamp '20 + 45 = 65' and '45 + 20 = 65' in ink."
+      - "cue 'Same town' @9.5 / 'same drivers' @10.3: the city's printed blocks pulse once / the 20 dots ripple-count."
+      - "cue 'one road less' @11.1: the grey dashed line's dashes fade 50 % (it is still there, closed)."
+      - "[gets fifteen minutes back] @13.5: the old '80' row prints a thin ink strike-through and '-15' in green ink beside the 65s."
+    light: "Default morning rig fully restored on 'split up again'."
+    media: "none"
+    overlays: "narrow_top sign 40 -> 20; printed sums 65, struck 80, '-15', closed-shortcut marks."
+    enter: [closed_line_2d]
+    exit: ["3D (dissolved) @8.1"]
+    transition_in: "Cut within 3D from B05.1's MOUTH_A."
+    transition_out: "Full paper map, 65 restored; B05.3's photo print slides onto this sheet."
+    sfx: "Morning birds back; lighter traffic swish; descending LED ticks on the sign; a relieved major chord on 65; stamp on -15."
+    hero_moment: false
+    risks: "'Gets fifteen minutes back' uses green ink for -15 (green = shortcut elsewhere): acceptable? If confusing, use ink (decide at the stills)."
+    why: "Every number of the jam is undone in the order it happened, shown on the same sign and map."
+    built: ""
+
+  - beat: B05.3
+    scene: s05_close
+    mode: IMAGE
+    t: [330.03, 15.62]
+    vo: "And one man [wouldn't have been surprised] at all. / A German mathematician, [Dietrich Braess], / worked this out back in 1968. / Add a road to a busy network, / and you can make [every trip slower]. / That's [Braess's Paradox]."
+    intent: "Name the man and the paper: Dietrich Braess, 1968, Braess's paradox."
+    composition: "Photo print (portrait) centred-left filling 55 % of the height first, then pushed to fill the frame; then the paper's title page print fills 90 % of width, the title line at y 1.4."
+    set: "Paper map with 65 sums from B05.2."
+    camera: "2D camera over the paper. @1.4 push from 1.0 to 1.8x onto the portrait print over 3.3 s (landing @4.7 'Dietrich'). @7.3 the second print slides over; pan/push onto its title line (1.0 s). @8.3-13.9 slow push-in 1.00 -> 1.08. @13.9 hold."
+    motion:
+      - "[wouldn't have been surprised] @1.4: the portrait print slides onto the paper from the right (3 deg -> 0, 0.6 s, soft shadow); the map underneath dims to 0.35."
+      - "[Dietrich Braess] @4.7: the print's paper border prints 'Dietrich Braess' (ink type-on) under the photo; slow push."
+      - "cue 'German mathematician' @4.0: a small printed note on the border 'mathematician, b. 1938'."
+      - "cue '1968' @7.6: the title-page print slides over the portrait (from the right, 0.6 s); a printed tag '1968' stamps in its corner."
+      - "cue 'Add a road' @8.1: a tiny inset of our map (printed) on the paper beside the print gains a green line (0.5 s)."
+      - "[every trip slower] @12.1: a thin ink underline draws under the title's key word 'Paradoxon' (0.6 s)."
+      - "[Braess's Paradox] @13.9: the underline extends across the whole title and a light amber marker wash fills behind 'Paradoxon' (0.4 s)."
+    light: "none (paper)."
+    media: >-
+      PENDING USER OK, nothing downloaded. (1) braess_portrait.jpg: a photo of Dietrich Braess, wanted
+      from Wikimedia Commons (search 'Dietrich Braess'), free licence only (CC BY / CC BY-SA / CC0 /
+      PD); credit line on the print's border in small muted type and in assets/media/CREDITS.md. If
+      no free photo exists, skip the portrait: the beat opens on the paper print alone (name then
+      prints on the paper). (2) braess_1968_title.png: first page of Braess 1968, Unternehmensforschung
+      12, 258-268 ('Über ein Paradoxon aus der Verkehrsplanung'); check reuse terms (Springer); if not
+      reusable, REDRAW the title block as type on a printed page in our own layout (title, author, journal,
+      year), clearly our setting. Treatment: print with 0.18 white border, slow push-in, ink underline.
+    overlays: "Printed on the paper/print border: 'Dietrich Braess', 'mathematician, b. 1938', '1968', credit line; ink underline and amber marker wash."
+    enter: [print_portrait, print_title_page, map_inset]
+    exit: ["paper map dims (kept underneath)"]
+    transition_in: "IMAGE in: print lands on B05.2's paper map."
+    transition_out: "Push out: the prints lie on paper; B06.1 pulls back to reveal the paper is on the workshop bench."
+    sfx: "Paper slide + soft thump for each print; an old-archive room tone; type-on clicks; a curious motif (celesta) on the name."
+    hero_moment: false
+    risks: "Licence of both files unknown until checked. F12: say/print only 'German mathematician'; do not imply Bochum for 1968. The title-page redraw fallback must not look like a facsimile of the journal (no logo)."
+    why: "The man and the paper arrive as prints on our own paper, keeping the 2D world continuous."
+    built: ""
+
+  # ───────────────────────── S06 · Not even about cars {scene: s06_springs} ─────────────────────────
+  - beat: B06.1
+    scene: s06_springs
+    mode: 3D
+    t: [345.64, 10.46]
+    vo: "Now, / you might think this is about traffic, / or about people being selfish. / But here's something with [no commute and no opinions]. / A weight, hanging from two springs."
+    intent: "Leave traffic: a real object, a weight on two springs, before any diagram."
+    composition: "Start: the paper sheet with the prints filling the frame, which turns out to lie on the oak bench; end: BENCH_LOW with the rig filling 70 % of frame height, weight in the lower third, chalk-free plaster wall behind."
+    set: "Workshop stage, warm rig. On the bench: the paper map sheet (with the prints on it), a toy white car (your car), a pencil. Rig hanging in the BEFORE state."
+    camera: >-
+      Start = B05.3's print framing, matched by a straight-down 3D view of the same sheet lying ON the
+      bench (eye 1.5 above the sheet, fov matched to the 2D framing). @0.6 pull straight up 1.6 s (eye
+      height 1.5 -> 4.5) revealing the bench edge, the pencil and the toy car. @2.9 travel up and forward
+      to the rig over 2.2 s (eye swings from above the bench to the front, looking horizontally), landing
+      @5.9 at BENCH_LOW (eye (0, -3.0, 2.2), target (0, 0, 2.3), fov 40). @8.1 'A weight': boom down to
+      the weight (eye (0, -2.2, 1.0), target (0, 0, 0.85), fov 40, 1.0 s). @9.4 'two springs': tilt up
+      along both springs (target -> (0, 0, 2.6), 0.8 s).
+    motion:
+      - "cue 'about traffic' @2.9: the toy white car on the sheet rolls 0.3 along the printed narrow_top and stops against the pencil (the bench has a 1 deg tilt)."
+      - "cue 'people being selfish' @4.2: the toy car's tiny wheels stop; window light flickers as a cloud passes outside (the city skyline in haze)."
+      - "[no commute and no opinions] @6.2: as the camera reaches the rig, the springs settle from a slow bob (amplitude 0.03 -> 0.01); dust motes drift through the window light."
+      - "cue 'A weight' @8.1: the brass weight turns slowly on its cord (+-12 deg, 0.4 Hz), catching the tungsten light as a moving highlight."
+      - "cue 'two springs' @9.4: both springs give a small synchronised bounce (0.02, 1.4 Hz, damped)."
+    light: "S06 workshop rig: tungsten bench practical, window rim from the left, the rig's shadow on the wall."
+    media: "none"
+    overlays: "none (the paper sheet's printed map and prints are real objects on the bench)."
+    enter: [workshop, rig_before, bench_sheet, toy_car]
+    exit: ["paper camera (the 2D sheet becomes the 3D sheet on the bench) @0.0"]
+    transition_in: "Match-move: B05.3's paper becomes a sheet lying on the bench (same pixels at 0.0)."
+    transition_out: "BENCH_LOW on the springs; B06.2 dissolves to the drawn diagram."
+    sfx: "City room tone falls away to a quiet workshop: clock tick, faint street hum through the window, a creak of the hook; toy car roll; a soft spring 'boing' on two springs."
+    hero_moment: false
+    risks: "Matching the 2D paper framing to a 3D sheet on the bench: render the sheet with the same paper texture as the 2D layer and cross-fade 0.3 s at the match point. Toy car rolling needs a reason: drop it if it looks arbitrary (log in built)."
+    why: "The real object comes first (strategy: show the thing before the diagram), and the paper map on the bench ties the two worlds."
+    built: ""
+
+  - beat: B06.2
+    scene: s06_springs
+    mode: 2D
+    t: [356.10, 16.72]
+    vo: "Let me draw it out. / From the hook hangs [the first spring]. / Under it, / [a short piece of string], / then [the second spring], / then the weight. / So the weight's whole pull runs [through both springs], / one after the other, / and each one stretches all the way."
+    intent: "The series set-up: hook, spring, short string, spring, weight; the whole load passes through both springs, each fully stretched."
+    composition: "Paper; the diagram centred at x 0, hook bar at y 3.30 (x -1.2..1.2), springs amber zigzags 0.36 wide, weight at the bottom (top y 0.35, bottom -0.10), side annotations right."
+    set: "Paper sheet (same paper as the map, blank region)."
+    camera: "@0.0-1.0: 3D camera pushes into a blank sheet pinned on the wall beside the rig (or the bench sheet) and dissolves to 2D. Hold; slow 1.5 % push. @11.4 tilt-pan down 0.4 following the force arrow."
+    motion:
+      - "cue 'Let me draw it out' @0.6: a pencil-weight ink line draws the hook bar at the top (0.5 s) and the hook."
+      - "[the first spring] @3.3: an amber zigzag spring draws downward from the hook, 1.40 long (y 3.30 -> 1.90), 0.6 s."
+      - "[a short piece of string] @5.3: a green line 0.15 draws under it (y 1.90 -> 1.75), 0.3 s."
+      - "[the second spring] @7.4: a second amber spring draws down 1.40 (y 1.75 -> 0.35), 0.6 s."
+      - "cue 'then the weight' @8.7: a brass-ochre (#b08a3e) filled weight with an ink outline stamps on (y 0.35 -> -0.10)."
+      - "[through both springs] @11.4: a thin ink force arrow grows up from the weight through spring 2, the string and spring 1 to the hook (0.8 s); each spring pulses amber as the arrow passes."
+      - "cue 'one after the other' @12.6: the arrow's head travels a second time, slower, ticking past spring 2 then spring 1."
+      - "cue 'stretches all the way' @14.8: beside each spring a faint muted ghost of its natural length (0.40) prints; both springs stretch from 0.40 to 1.40 (redrawn in 0.6 s) while a thin bracket marks the full stretch."
+    light: "none"
+    media: "none"
+    overlays: "Printed only: no words needed; ghost lengths and brackets are thin ink marks."
+    enter: [spring_diagram]
+    exit: ["3D workshop (dissolved) @1.0"]
+    transition_in: "3D -> 2D: push into a blank sheet + dissolve."
+    transition_out: "Series diagram complete; B06.3 adds the safety strings on the same sheet."
+    sfx: "Pencil/ink scratch for each part, a springy 'twang' as each spring draws, string 'tick', weight 'thunk'; a rising tone with the force arrow."
+    hero_moment: false
+    risks: "Script SHOT asks for the short string in blue and red/green safety strings; this plan uses the video's colour code instead (springs amber = narrow roads, short string green = shortcut, safety strings blue = highways) so B06.7's matching is automatic. Flag at Gate C."
+    why: "Each named part is drawn on its own word, in the colour of the road it will turn out to be."
+    built: ""
+
+  - beat: B06.3
+    scene: s06_springs
+    mode: 2D
+    t: [372.82, 15.44]
+    vo: "There are also two [loose safety strings]. / One runs from the hook / down to the top of the lower spring. / The other runs from the bottom of the upper spring / down to the weight. / Right now they're [hanging slack], / holding nothing at all."
+    intent: "Two slack safety strings: hook -> top of lower spring, bottom of upper spring -> weight."
+    composition: "Same diagram; left string sags out to x -1.0, right string sags out to x +1.0."
+    set: "Series diagram from B06.2."
+    camera: "Hold; @3.3 pan 0.3 left (0.6 s) to follow the left string; @7.3 pan 0.6 right; @12.6 back to centre and push 1.05x."
+    motion:
+      - "[loose safety strings] @2.0: two blue loops flash on and off as a preview (0.2 s each), then the drawing starts."
+      - "cue 'One runs from the hook' @3.6: a blue cord draws from the hook bar's left end (-0.3, 3.30) down to the top of the lower spring (0, 1.75), sagging out left in a catenary (lowest x -1.0), 1.5 s, length 1.65."
+      - "cue 'The other runs from the bottom of the upper spring' @7.6: a blue cord draws from (0, 1.90) down to the weight's top eye (0, 0.35), sagging out right (x +1.0), 1.5 s."
+      - "[hanging slack] @12.6: both cords sway gently (+-0.05 at 1 Hz, opposite phase); a small printed muted italic 'slack' appears beside each sag (0.3 tall)."
+      - "cue 'holding nothing at all' @13.6: the force arrow (from B06.2) flashes again through the springs only, the blue cords stay grey-blue (no force)."
+    light: "none"
+    media: "none"
+    overlays: "Printed 'slack' x2 in muted ink."
+    enter: [safety_strings]
+    exit: []
+    transition_in: "Same sheet."
+    transition_out: "Complete before-diagram; B06.4 dissolves back to the real bench."
+    sfx: "Two soft cord 'swish' draws; a gentle sway texture."
+    hero_moment: false
+    risks: "Catenary of a slack cord whose ends are 1.40 / 1.55 apart with length 1.65: the sag is real, not decorative (compute it)."
+    why: "Each string is drawn along the path the VO traces, word by word."
+    built: ""
+
+  - beat: B06.4
+    scene: s06_springs
+    mode: 3D
+    t: [388.25, 20.43]
+    vo: "So here's the question. / That short string in the middle / is the only thing [holding the weight up]. / If I cut it, / the weight loses its support, / so surely it [drops]. / And yes, / you've watched enough of this video to be suspicious. / So pause, / and make your guess. / Does it [drop], / [stay put], / [or rise]? /0.9"
+    intent: "The guess: cut the only string holding the weight: drop, stay or rise? The narrator argues 'drops'."
+    composition: "BENCH_LOW with the rig centred; the wall behind takes the chalk marks in the right third (x 2.0..4.5 on screen)."
+    set: "Workshop, rig BEFORE, real blue safety cords slack, green short string; scissors on the bench."
+    camera: >-
+      0.0-1.0: dissolve from the diagram to the real rig at the same framing (the diagram was drawn to
+      match BENCH_LOW). @1.8 'That short string': push to BENCH_MACRO on the string (eye (0.3, -1.2,
+      2.75), target (0, 0, 2.6), fov 28) over 1.2 s. @7.8 pull back down to the weight and wall (eye (0.4,
+      -2.6, 0.9), target (0.4, 0, 0.8), fov 40). @14.5 'So pause': hold steady (0.5 % drift). @16.6 slow
+      push toward the chalk marks (target -> (1.0, 0, 0.7), fov 36).
+    motion:
+      - "cue 'here's the question' @1.1: the weight turns slowly; the scissors on the bench catch the light."
+      - "[holding the weight up] @4.9: BENCH_MACRO: the green string is visibly taut (a faint tremor), the slack blue cords hang loose either side."
+      - "cue 'If I cut it' @6.5: the scissors rise from the bench and slide in from the right on a smooth path (held by the simple gloved hand from B04.1, or alone: decide at the stills), blades opening 30 deg around the string (0.6 s)."
+      - "cue 'loses its support' @8.1: a chalk stick draws a horizontal chalk line on the wall level with the weight's bottom (z 0.60), left to right (0.6 s), chalk dust falling."
+      - "[drops] @10.3: a chalk arrow pointing down is drawn under the line (0.4 s) as the narrator argues it."
+      - "cue 'suspicious' @14.1: the scissors' blades flex 2 deg (a tease)."
+      - "cue 'So pause' @14.8: hold; the weight keeps its slow turn, the cords sway, dust motes move (no freeze)."
+      - "[drop] @17.2: the down arrow re-traces (thickens) and a chalk '?' beside it."
+      - "[stay put] @17.9: a chalk dash level with the line, '?'."
+      - "[or rise] @18.9: a chalk arrow pointing up, '?'; during the 0.9 pause the three chalk options sit in a row; the scissors hover."
+    light: "S06 workshop rig."
+    media: "none"
+    overlays: "Chalk on the wall: the line, down arrow, dash, up arrow, '?' marks."
+    enter: [scissors_active, chalk_line, chalk_options]
+    exit: ["2D diagram (dissolved) @1.0"]
+    transition_in: "2D -> 3D dissolve at matched framing."
+    transition_out: "Scissors open at the string; B06.5 snips."
+    sfx: "Workshop tone; scissors open 'shhk'; chalk scratches for each mark; a held tense note through the pause."
+    hero_moment: false
+    risks: "Scissors with no hand may look odd: either a simple rigid mount on a sliding arm or a gloved hand like B04.1 (decide at stills). The chalk options are lettering-free arrows: readable at 1280 if strokes >= 0.06."
+    why: "The guess is asked on the real object with in-world chalk marks, like the trip board's three options in B01.1."
+    built: ""
+
+  - beat: B06.5
+    scene: s06_springs
+    mode: 3D
+    t: [408.68, 6.63]
+    vo: "[It rises]. /0.6 You cut the only string [carrying the load], / and the weight [goes up]."
+    intent: "The reveal: cut the string, the weight rises clearly above the chalk line."
+    composition: "BENCH_LOW, weight and chalk line in the lower half, the gap between the weight's new bottom and the chalk line clearly visible (0.40 units)."
+    set: "Rig BEFORE, scissors around the string."
+    camera: >-
+      Start at B06.4's end. @0.6 BENCH_MACRO on the cut (0.4 s). @1.4 pull back to BENCH_LOW level with
+      the chalk line (eye (0.2, -2.4, 0.9), target (0.2, 0, 0.9), fov 40) over 1.0 s. @3.3 tilt up 10 deg
+      to the cut ends (0.6 s). @5.3 tilt back down to the weight and the line (0.6 s).
+    motion:
+      - "[It rises] @0.7: SNIP (blades close 0.12 s); slow motion at 0.25x for 1.2 s: the green string parts, its two ends spring apart; the blue cords straighten and go taut; the springs contract (rebuilt per frame: each from 1.40 to 0.90); the weight starts to rise. Back to real time at 1.9."
+      - "@1.9-4.0: the weight rises to its new rest, overshoots 0.12 and settles (damped oscillation 1.4 Hz, ζ 0.15); final weight bottom at z 1.00, 0.40 above the chalk line."
+      - "[carrying the load] @3.3: the two cut green ends dangle and swing (pendulum 1.2 Hz)."
+      - "[goes up] @5.3: a chalk up arrow is drawn in the gap between the chalk line and the weight's bottom (0.4 s); the other two options get a chalk strike."
+    light: "A brief bloom kick on the scissors' glint at the snip."
+    media: "none"
+    overlays: "Chalk arrow in the gap; strikes over 'drop' and 'stay'."
+    enter: [rig_after]
+    exit: ["rig_before (it IS the same rig, morphing) @0.7", "scissors withdraw @2.5"]
+    transition_in: "Continuous from B06.4."
+    transition_out: "The weight risen above the line; B06.6 dissolves back to the diagram."
+    sfx: "A crisp snip, then slow-motion whoosh (pitched down), cords tightening 'thrum', a spring 'boing' settling; a bright reveal sting on 'rises'."
+    hero_moment: true
+    risks: "Physics must look right: no dip before rising (from the old position the new equilibrium is above). The rise (0.40) must be clearly visible at the framing: >= 30 px."
+    why: "The section's standout and the second break of the video: shown on the real object against a fixed chalk mark."
+    built: ""
+
+  - beat: B06.6
+    scene: s06_springs
+    mode: 2D
+    t: [415.31, 21.66]
+    vo: "Here's why. / Back to the drawing. / Now the weight hangs from [two paths side by side], / each one a spring and a safety string. / So each spring holds [only half the weight], / and stretches only half as much. / The safety strings are longer than the bit they replaced, / but the springs shrink [even more than that], / so the weight comes up."
+    intent: "Why: two parallel paths, each spring carries half and stretches half; strings add a little, springs shrink more: net up."
+    composition: "Paper diagram; after-state centred; guide lines across the full width at the old and new weight-bottom heights (y -0.10 and y 0.30); measuring brackets on the right."
+    set: "The B06.3 before-diagram on paper."
+    camera: "@1.4 dissolve from the bench back to the drawing (0.6 s). Hold; @4.3 push 1.1x. @13.5 pan 0.8 right to the brackets (0.8 s). @19.5 ease back to centre."
+    motion:
+      - "cue 'Back to the drawing' @1.7: on paper the green string cuts (two little ends fall)."
+      - "[two paths side by side] @4.3: the diagram moves into the after state (1.2 s): blue cords straighten, springs shorten 1.40 -> 0.90, the weight rises 0.40 (y -0.10 -> 0.30 bottom); then the LEFT path (blue cord + lower spring) highlights, then the RIGHT path (upper spring + blue cord) 0.6 s later."
+      - "cue 'a spring and a safety string' @6.5: each path's spring and cord pulse together."
+      - "[only half the weight] @10.0: the force arrow from the weight splits into two arrows of half length, one up each path (0.6 s)."
+      - "cue 'stretches only half as much' @11.9: beside one spring the full-stretch bracket (1.00) and the half-stretch bracket (0.50) print side by side."
+      - "cue 'longer than the bit they replaced' @14.1: a thin bracket shows the blue cord (1.65) beside a ghost of what it replaced in that path (spring 1.40 + string 0.15 = 1.55): '+0.10' as a small ink gap mark."
+      - "[even more than that] @17.9: the spring's shrink bracket (1.40 -> 0.90) shows '-0.50', drawn bigger than the +0.10 gap."
+      - "cue 'comes up' @20.1: dashed ink guide lines at the old and new weight-bottom heights; the 0.40 gap between them fills with a light ochre hatch and a thin double arrow."
+    light: "none"
+    media: "none"
+    overlays: "Printed thin brackets and small numbers (+0.10, -0.50 as ink marks; no units)."
+    enter: [diagram_after, guide_lines, brackets]
+    exit: ["3D (dissolved) @2.0"]
+    transition_in: "3D -> 2D dissolve at matched framing."
+    transition_out: "After-diagram with the gap hatched; B06.7 brings in the map."
+    sfx: "Paper; spring 'twang' down-pitch; arrow split 'tick-tick'; soft rising arpeggio for the gap."
+    hero_moment: false
+    risks: "Too many brackets at once: one at a time, fade the previous to 0.35. Printed numbers are lengths in diagram units; if they confuse, show only bracket lengths without numbers (decide at stills)."
+    why: "The argument is a length budget, shown with brackets you can compare by eye."
+    built: ""
+
+  - beat: B06.7
+    scene: s06_springs
+    mode: 2D
+    t: [436.97, 18.12]
+    vo: "And that's [our town]. / The short string was [the shortcut]. / With it, / the whole load had to go [through both springs], / just like every car went [down both narrow roads]. / Cut it, / and the load [splits between two paths], / just like the drivers did / the morning the city closed the road."
+    intent: "Map the springs onto the town: string = shortcut, springs = narrow roads, safety strings = expressways."
+    composition: "Paper: the spring diagram (before-state, a fresh printed copy) on the left half (centred x -3.4); a printed INSET of our map rotated -90 deg (H at top, W at bottom) on the right half (centred x 3.4, 0.45 scale, height about 4.4), so its two ways run down like the two paths."
+    set: "Paper from B06.6."
+    camera: "Pan 3.4 right across the sheet (1.0 s) @0.6 so the after-diagram slides out left and a fresh before-diagram + inset fill the frame; hold; slight push on 'Cut it' @10.9."
+    motion:
+      - "[our town] @1.2: the rotated inset map prints in (ink spread, 0.5 s) beside a freshly printed before-diagram; 20 dots on the inset's zig-zag."
+      - "[the shortcut] @3.3: the diagram's green string and the inset's green line pulse together (0.4 s, twice)."
+      - "cue 'the whole load' @5.2: the force arrow grows up through both springs."
+      - "[through both springs] @6.7: both amber springs pulse with the arrow."
+      - "[down both narrow roads] @9.4: the inset's dots run down narrow_top, the green line, narrow_bot; both amber lines pulse in step with the springs."
+      - "cue 'Cut it' @10.9: the green string snips on paper AND the inset's green line greys and dashes at the same instant."
+      - "[splits between two paths] @12.5: the diagram springs to the after-state (springs shorten, weight rises); the force arrow splits in two; on the inset the dots split 10/10 onto the two ways; the blue cords and the blue expressways light together."
+      - "cue 'closed the road' @16.7: tiny printed striped barrier marks stamp at both ends of the inset's grey line."
+    light: "none"
+    media: "none"
+    overlays: "Printed inset map, barrier marks."
+    enter: [inset_map_rotated, diagram_copy]
+    exit: ["after-diagram slides out of frame left (kept on the sheet)"]
+    transition_in: "Pan on the same sheet."
+    transition_out: "Diagram + inset after the cut; B06.8 slides the inset off and draws a circuit."
+    sfx: "Paired chimes (same pitch) for each matched pair; snip; a resolving chord on 'splits'; stamp."
+    hero_moment: false
+    risks: "The inset is a separate printed copy at 0.45 scale (allowed: a new printed object, not a rescale of the live map). The rotation must keep amber/blue positions mirroring the diagram's paths (top way -> left path)."
+    why: "Same colours, same structure, side by side: the analogy is seen, not asserted."
+    built: ""
+
+  - beat: B06.8
+    scene: s06_springs
+    mode: "2D -> IMAGE -> 3D"
+    t: [455.09, 19.11]
+    vo: "And it keeps turning up. / Two scientists, / Joel Cohen and Paul Horowitz, / built it with [springs and with electric circuits]. / Physicists have found it in models of [power grids], / where adding a power line can knock the grid [out of step], / and in [tiny channels of water], / where closing one / let [more water through]."
+    intent: "It recurs: springs and circuits (Cohen & Horowitz), power-grid models, microfluidic channels."
+    composition: "2D: diagram left, our own circuit sketch right (x 1..6). IMAGE: power-line print filling the frame. 3D: a glass chip on the workbench in macro, channels left-to-right."
+    set: "Paper; workshop stage (a glass chip on the bench by the window)."
+    camera: >-
+      0.0-7.0 2D: hold, slow push. @7.0 the power-line print slides on; push from 1.0 to full bleed by
+      8.6, then 1.00 -> 1.06 to 13.6. @13.6-14.6 dissolve into 3D: BENCH_MACRO on the chip lying on the
+      bench by the window (eye (0, -0.8, 1.6), target (0, 0, 0.92), fov 28, workshop-local), sliding 0.05
+      u/s along the channels; @16.4 push in on the clamp (fov 20, 0.6 s); @17.4 pan right to the outlet.
+    motion:
+      - "cue 'keeps turning up' @0.6: the inset map slides off the sheet to the right."
+      - "cue 'Joel Cohen and Paul Horowitz' @2.8: a printed credit line 'Cohen & Horowitz, 1991' types on under the spring diagram."
+      - "[springs and with electric circuits] @5.3: our own circuit sketch draws in ink to the right: a battery, two resistor paths and a short link wire between them, laid out like the spring diagram (1.2 s); the link wire is green, the resistors amber."
+      - "@7.0 IMAGE in: the power-line print slides onto the paper and the camera pushes in."
+      - "[power grids] @9.1: thin ink sine waves draw along two of the lines in the photo, in step (0.6 s)."
+      - "cue 'adding a power line' @10.4: a thin green line draws between two pylons on the photo."
+      - "[out of step] @12.7: the two sine waves drift out of phase (one slides 90 deg ahead over 0.8 s) and their ink turns red."
+      - "@13.6-14.6 the print dissolves into the 3D bench."
+      - "[tiny channels of water] @14.6: macro on the glass chip: indigo dye flows through a small network of etched channels (two paths + a cross channel), dye front visible."
+      - "cue 'closing one' @16.4: a tiny clamp presses the cross channel shut (0.3 s)."
+      - "[more water through] @17.4: the dye front in the outlet speeds up (x1.6) and a droplet at the outlet grows faster."
+    light: "2D/IMAGE none; 3D workshop rig with a soft backlight under the glass chip (light table glow)."
+    media: >-
+      PENDING USER OK, nothing downloaded. power_lines_dusk.jpg: a freely licensed photo of high-voltage
+      power lines and pylons at dusk, Wikimedia Commons (CC0 / CC BY / CC BY-SA / PD), at least 2000 px
+      wide, wide horizontal composition with 2-3 pylons; credit in small type on the print's border and
+      CREDITS.md. Treatment: print slides onto the paper, slow push-in to full bleed, thin ink sine
+      waves drawn over the wires. The circuit is our own drawing (not the paper's figure). The chip is our 3D model.
+    overlays: "Printed credit line 'Cohen & Horowitz, 1991'; ink sine waves and green line over the photo."
+    enter: [circuit_sketch, print_power_lines, glass_chip]
+    exit: ["spring diagram and circuit (left on the sheet) @7.0", "power-line print @14.6"]
+    transition_in: "Same sheet as B06.7."
+    transition_out: "Macro on the chip with the dye flowing; B07.1 pulls back out of the workshop window over the city."
+    sfx: "Paper; a soft electrical hum on the circuit; power-line buzz on the photo, phasing (two tones drifting apart) on 'out of step'; tiny liquid trickle on the chip; a 'drip' on more water."
+    hero_moment: false
+    risks: "R7/F10 wording: circuit = 'adding a wire can make it conduct worse' (never 'removing a wire increases current' as a general claim); our sketch must not claim specific values. The microfluidic speed-up (x1.6) is illustrative: keep it qualitative (no numbers on screen). Three modes in 19 s: each change lands on its word."
+    why: "Three quick worlds, each in its natural mode, to show the idea is general."
+    built: ""
+
+  # ───────────────────────────── S07 · Real cities {scene: s07_cities} ─────────────────────────────
+  - beat: B07.1
+    scene: s07_cities
+    mode: 3D
+    t: [474.20, 9.63]
+    vo: "So does it happen in [real cities]? / That's hard to prove, / because a real city never holds still for an experiment. / But the stories [keep coming]."
+    intent: "Back to cities, now bigger and real-ish; real cities never hold still, so evidence is stories."
+    composition: "From the workshop window out over the toy city; the city grows into a wide dense metropolis that fills the frame to the horizon."
+    set: "Workshop with chip; the city set, extended with the outer-city expansion (hidden below ground, ready to rise)."
+    camera: >-
+      Start BENCH_MACRO on the chip; @0.0 pull back 2.0 s through the workshop and out of the left window
+      (mullions pass the lens) into the sky over the toy city's west edge: eye (-30, -26, 22), target (0,
+      0, 0), fov 44, landing @2.1 on 'real cities'. @2.1-6.0 keep rising and pulling out to eye (-20, -60,
+      48), fov 44, so the extended city reaches the horizon. @7.5 rise to TOPDOWN_MAP for the handover
+      (eye (0, -0.01, 50), target (0, 0, 0), fov 27 by 9.6).
+    motion:
+      - "[real cities] @2.1: beyond the original grid, the outer-city blocks rise from the ground in a wave travelling outward (instances 0.4 s each, staggered by distance, 2.1-6.0); new shortcuts draw between them; towers in new districts."
+      - "cue 'hard to prove' @3.4: background traffic appears everywhere (hundreds of tiny instanced cars, fast)."
+      - "cue 'never holds still' @5.6: time-lapse x20: traffic swarms, cloud shadows race across, the sun shifts, cranes on building sites turn."
+      - "[keep coming] @8.3: the camera reaches top-down over the toy city and it dissolves into the paper (handover), where the first photo print is already sliding in."
+    light: "S07 city rig (default, sun 4 deg higher), with time-lapse sun motion 5.6-8.3."
+    media: "none"
+    overlays: "none"
+    enter: [outer_city, background_traffic]
+    exit: ["workshop @0.8 (camera leaves it)", "glass_chip"]
+    transition_in: "Pull back from B06.8's chip macro out of the window."
+    transition_out: "Top-down city dissolving to paper; B07.2's print lands."
+    sfx: "Workshop tone thins into wind, then a big city swell (dense traffic, far horns, construction), time-lapse whoosh; paper rustle at the handover."
+    hero_moment: false
+    risks: "Outer-city expansion is the heaviest render here (~300 extra instanced blocks + hundreds of cars): budget memory (VID_MEM)."
+    why: "The model world becomes 'a real city' by growing, keeping the look continuous before real photos."
+    built: ""
+
+  - beat: B07.2
+    scene: s07_cities
+    mode: IMAGE
+    t: [483.83, 11.04]
+    vo: "One early story, / from a German textbook in 1969, / says [Stuttgart built a new road] downtown, / traffic got worse, / and it only got better / once the city [closed part of it again]."
+    intent: "Stuttgart, 1969 textbook anecdote: new road, worse traffic, better after closing part of it."
+    composition: "Print lands centred, then fills the frame; the drawn road line runs along a visible street in the photo's middle third."
+    set: "Paper (from B07.1's handover), the paper map of our city faint underneath."
+    camera: "@0.0 print slides on (0.6 s); @0.6-2.4 push from 1.0x to full bleed (print fills 100 % of width); 2.4-11.04 slow push-in 1.00 -> 1.08 toward the street the line will follow."
+    motion:
+      - "cue 'One early story' @0.4: the print slides onto the paper (3 deg -> 0, soft shadow) with a warm story grade (15 % sepia)."
+      - "cue 'German textbook in 1969' @2.0: a small printed tag on the print's border types on: 'a 1969 German textbook'."
+      - "[Stuttgart built a new road] @3.5: a thin green ink line draws along a street in the photo (1.0 s), like the shortcut on our map."
+      - "cue 'traffic got worse' @5.4: tiny ink dots gather and slow along the green line (0.8 s), bunching."
+      - "cue 'got better' @7.3: hold on the bunched dots; a second ink tag 'story, no traffic data' prints small in muted ink on the border."
+      - "[closed part of it again] @8.9: a flat printed striped barrier mark stamps across part of the green line; that part greys and dashes; the dots spread and move freely again."
+    light: "Warm story grade on the photo (+300 K, 15 % sepia, gentle vignette)."
+    media: >-
+      PENDING USER OK, nothing downloaded. stuttgart_centre_1960s.jpg: a freely licensed photo of central
+      Stuttgart, ideally a 1960s street view with traffic (Wikimedia Commons: categories 'Stuttgart in
+      the 1960s', 'Streets in Stuttgart'; CC0 / CC BY / CC BY-SA / PD); fallback: a modern free photo of a
+      central Stuttgart street (then no period grade). Credit on the print's border + CREDITS.md.
+      Treatment: print on paper, slow push-in, thin green ink road line + barrier mark (R1: an anecdote;
+      no street names).
+    overlays: "Printed tags on the print's border ('a 1969 German textbook', 'story, no traffic data'); green ink line, ink dots, striped barrier mark over the photo."
+    enter: [print_stuttgart]
+    exit: []
+    transition_in: "IMAGE in on the paper from B07.1's top-down handover."
+    transition_out: "Print stays; B07.3's print slides over it."
+    sfx: "Paper slide; an old-film projector hum under the story; pen scratch for the line; a stamp for the barrier mark."
+    hero_moment: false
+    risks: "R1 is an anecdote: the line must not follow a specific named street as if documented (pick any visible street; say nothing about which). The 'no traffic data' tag is our honesty note: drop it if it crowds (decide at stills)."
+    why: "The story becomes our own map grammar (green new road, barrier) drawn over a real place."
+    built: ""
+
+  - beat: B07.3
+    scene: s07_cities
+    mode: IMAGE
+    t: [494.86, 8.92]
+    vo: "In 1990, / New York [closed 42nd Street] for Earth Day. / The New York Times reported / that traffic [flowed better], / and suggested this paradox might be why."
+    intent: "New York, Earth Day 1990: 42nd Street closed, the NYT reported traffic flowed better and suggested the paradox."
+    composition: "42nd Street print full bleed, the street running into the frame's centre; then a paper clipping in our own type slides over the lower-right third."
+    set: "Stuttgart print on the paper."
+    camera: "@0.0 the new print slides over the old (0.6 s), camera already at full-bleed scale; slow push 1.00 -> 1.06 down the street; @3.4 drift 0.4 right to make room for the clipping."
+    motion:
+      - "cue 'In 1990' @0.3: the 42nd Street print slides in over Stuttgart (from the right, 0.6 s); a printed tag '1990' on its border."
+      - "[closed 42nd Street] @1.6: two flat striped barrier marks stamp across the street near the camera (0.2 s apart); the street's thin ink outline greys."
+      - "cue 'Earth Day' @2.7: the tag extends 'Earth Day 1990'."
+      - "cue 'The New York Times reported' @3.4: a clipping set in OUR type (Noto Serif, newsprint grey paper, no masthead, no logo) slides in at lower right: a paraphrase headline 'Street closed, traffic flowed better' and a byline line 'New York Times, Dec 1990 (paraphrased)'."
+      - "[flowed better] @5.6: thin ink dots flow along the parallel avenues in the photo, speeding up (gaps opening)."
+      - "cue 'this paradox might be why' @7.2: a thin ink underline draws under 'flowed better' on the clipping, and a small printed '?' after it."
+    light: "Neutral grade (cooler than Stuttgart)."
+    media: >-
+      PENDING USER OK, nothing downloaded. nyc_42nd_street.jpg: a freely licensed photo of 42nd Street,
+      Manhattan, looking along the street (Wikimedia Commons, CC0 / CC BY / CC BY-SA / PD); credit on the
+      border + CREDITS.md. The 'clipping' is OUR typesetting of a paraphrase (R2 wording), never a copy
+      or an imitation of the NYT page, masthead or typeface.
+    overlays: "Printed tag 'Earth Day 1990'; our own clipping (paraphrase + attribution); barrier marks; ink dots; underline."
+    enter: [print_42nd, clipping]
+    exit: ["print_stuttgart (covered) @0.6"]
+    transition_in: "Print over print."
+    transition_out: "Clipping on the 42nd Street print; B07.4 slides the Seoul prints in."
+    sfx: "Paper slide; a distant NYC street bed (horns, muffled); stamp ×2; a soft paper flutter for the clipping."
+    hero_moment: false
+    risks: "Impersonation risk: the clipping must read as our paraphrase (attribution line says 'paraphrased'), no NYT logo/masthead/font. R2: no data, single day; nothing on screen implies measurement."
+    why: "A reported claim is shown as a reported claim (a clipping), not as our own fact."
+    built: ""
+
+  - beat: B07.4
+    scene: s07_cities
+    mode: IMAGE
+    t: [503.78, 19.22]
+    vo: "Now, / maybe people just [stayed home] that day. / Fair enough. / So look at Seoul, / which [tore down a whole elevated highway] / and put [a stream] where it used to be. / People expected gridlock, / and [it never came]. / Though, to be fair, / the city also [upgraded its buses] at the same time, / and fewer people drove downtown."
+    intent: "Steelman (people stayed home), then Seoul: highway torn down, a stream in its place, no gridlock; fair caveat: buses upgraded, fewer drove."
+    composition: "Before print full bleed (overpass across the frame), wipe to the after print (stream park in the same place); a smaller bus print lands lower right at the end."
+    set: "42nd Street print with clipping."
+    camera: "@1.7 slight push 1.04 on the 42nd print. @4.7 the Seoul BEFORE print slides in; full bleed, slow push 1.00 -> 1.05 to 8.0. @8.0 wipe; after print 1.00 -> 1.06 to 15.2. @15.2 pull back 0.85x so the bus print fits beside."
+    motion:
+      - "[stayed home] @1.7: on the 42nd print, most of the ink dots fade out one by one (people at home), the clipping's '?' bobs."
+      - "cue 'Fair enough' @3.0: a thin ink tick mark prints beside the clipping (we grant it)."
+      - "cue 'So look at Seoul' @4.7: the BEFORE print (Cheonggye overpass) slides over everything; tag 'Seoul, before 2003'."
+      - "[tore down a whole elevated highway] @5.4: a thin ink outline traces the elevated road (0.6 s), then the outline breaks into segments that drop away one by one (1.2 s)."
+      - "[a stream] @8.0: a paper-tear wipe runs left to right (1.2 s) revealing the AFTER print (Cheonggyecheon stream) in the same place; tag 'after, 2005'; a thin ink line traces the stream's course."
+      - "cue 'People expected gridlock' @10.2: ink dots appear on the roads beside the stream, bunching (the fear)."
+      - "[it never came] @11.6: the dots un-bunch and flow (gaps open, 1.0 s)."
+      - "cue 'to be fair' @13.2: the camera starts pulling back."
+      - "[upgraded its buses] @15.2: a smaller print of a bus in a central bus lane lands at lower right (3 deg -> 0)."
+      - "cue 'fewer people drove downtown' @17.8: a row of 8 tiny printed car glyphs beside the bus print loses 2 (they fade to outline): qualitative only, no number printed."
+    light: "Neutral grade; after print slightly greener/brighter."
+    media: >-
+      PENDING USER OK, nothing downloaded. seoul_cheonggye_overpass.jpg (the elevated Cheonggye highway
+      before demolition, 2003 or earlier), seoul_cheonggyecheon_stream.jpg (the restored stream park,
+      ideally the same viewpoint), seoul_bus_lane.jpg (a Seoul bus in a central bus-only lane): all from
+      Wikimedia Commons, CC0 / CC BY / CC BY-SA / PD; credits on borders + CREDITS.md. Treatment: prints
+      on paper, slow push-ins, ink outline breaking away, tear wipe between before and after.
+    overlays: "Printed tags ('Seoul, before 2003', 'after, 2005'); ink outlines, dots, car-glyph row (no numbers)."
+    enter: [print_seoul_before, print_seoul_after, print_bus, car_glyph_row]
+    exit: ["print_42nd, clipping (covered) @4.7", "print_seoul_before (wiped) @9.2"]
+    transition_in: "Same paper; prints stacking."
+    transition_out: "Prints slide off left; B07.5 shows the clean paper with three networks."
+    sfx: "Crowd murmur on 'stayed home'; paper; a heavy concrete rumble as the outline breaks; water trickle on the stream reveal; city flowing bed; bus air-brake hiss."
+    hero_moment: true
+    risks: "R3: tagged years must match facts (demolition 2003, park 2005). Same-viewpoint before/after photos may not exist under free licences: if not, use any two free views and wipe anyway (log in built). The car-glyph row must not imply a measured share."
+    why: "The section's standout: the before/after wipe is the strongest real-world picture of 'one road less'."
+    built: ""
+
+  - beat: B07.5
+    scene: s07_cities
+    mode: 2D
+    t: [523.00, 16.59]
+    vo: "So the best evidence is a model. / In 2008, / physicists [rebuilt the main roads] / of Boston, London and New York in a computer. / And for one busy trip in each city, / they found [a handful of streets] / where closing just that one street / would make the average trip [faster]."
+    intent: "Best evidence: 2008 model of Boston, London, New York; a few streets whose closure speeds the average trip."
+    composition: "Paper: three printed simplified networks side by side, each 4.0 wide, centred at x -4.5, 0, 4.5, y -0.2; printed city names above each (y 2.5); a small printed minute dial (r 0.35, no numbers) under each (y -2.8)."
+    set: "Clean paper (prints slid off)."
+    camera: "@0.0-0.8 prints slide off left; hold the full sheet; @8.0 slow push 1.05x; @12.5 pan 0.3 per city as each closes (tiny drifts)."
+    motion:
+      - "cue 'the best evidence is a model' @1.1: the three city names type on (muted ink)."
+      - "cue 'In 2008' @2.5: a printed tag '2008' in the top-right margin."
+      - "[rebuilt the main roads] @3.5: the three networks draw in ink (our own simplified drawings: Boston irregular, London radial, New York grid), 1.2 s each, staggered 0.4 s."
+      - "cue 'one busy trip in each city' @8.0: in each network a white dot (with ink ring) runs from a start dot to an end dot along its route (1.4 s), its dial hand sweeping a fixed arc."
+      - "[a handful of streets] @10.8: in each network 2-3 streets glow red ink one after another (0.2 s each)."
+      - "cue 'closing just that one street' @12.5: in each network one red street gets a flat striped barrier mark (stamp, 0.25 s apart across the three)."
+      - "[faster] @15.6: the white dots re-run the trip on their new routes visibly quicker (1.0 s), each dial hand sweeps a SHORTER arc."
+    light: "none"
+    media: "none (our own drawings of the cities; not copied from the paper's figures)."
+    overlays: "Printed: city names, '2008', networks, barrier marks, dials (no numbers)."
+    enter: [networks_three, dials]
+    exit: ["Seoul prints @0.8"]
+    transition_in: "IMAGE out: prints slide off the paper."
+    transition_out: "Three networks; B08.1 replaces them with two inset maps of our city."
+    sfx: "Pen drawing for each network; trip 'pips'; red ink 'ticks'; three stamps; a quick rising flourish on faster."
+    hero_moment: false
+    risks: "R5: no invented minutes, so dials have no numbers and the speed-up is shown as a shorter arc only. Networks must not be presented as accurate maps (simplified, our own)."
+    why: "The model study is staged with the same grammar as our city (barrier marks, trip dots)."
+    built: ""
+
+  # ───────────────────────────── S08 · How far does it go? {scene: s08_limits} ─────────────────────────────
+  - beat: B08.1
+    scene: s08_limits
+    mode: PLANNER
+    t: [539.59, 9.97]
+    vo: "So should we start [closing roads everywhere]? / No. / Plenty of new roads [really do help]. / The trap only springs / when a road pulls everyone [onto the same bottlenecks]."
+    intent: "Not every new road hurts: one that adds a separate route helps; the trap is a road that funnels everyone through the same bottlenecks."
+    composition: "PLANNER sheet board/planner_b081.png: two framed plans side by side, 'A third way of its own' (left) and 'A link between the narrow streets' (right)."
+    set: "Paper from B07.5."
+    camera: "Hold the full sheet with a slow 1.03x push; @4.3 drift 0.4 left; @8.3 drift 0.8 right."
+    motion:
+      - "[closing roads everywhere] @1.5: the three networks from B07.5 get barrier marks stamped on street after street in a frantic burst (12 stamps, 0.07 s apart)."
+      - "cue 'No.' @2.8: all the stamps lift off and the networks slide away; two inset maps print in."
+      - "[really do help] @4.3: LEFT plan: the third way (pale gold, dashed outline) draws itself round the top of the whole network from H to W, crossing nothing; 20 ink dots flow from H and spread over three ways (7 / 7 / 6), none of the ways crowds. No number."
+      - "cue 'The trap only springs' @5.6: the RIGHT plan's proposed link (gold dashed) draws A -> B."
+      - "[onto the same bottlenecks] @8.3: RIGHT plan: the link fills in; all 20 dots funnel through both narrow streets and the link; both narrow streets flush red and thicken (the bottlenecks)."
+    light: "none"
+    media: "none"
+    overlays: "Planner sheet: the two plan titles only (printed on the sheet). No sums."
+    enter: [inset_left, inset_right]
+    exit: ["networks_three @2.8"]
+    transition_in: "Same paper."
+    transition_out: "Right inset jammed at 80; B08.2 dissolves straight to the 3D city's east edge."
+    sfx: "Rapid stamps then a 'swipe' for No.; a relieved arpeggio on the left; a tightening low note on the right."
+    hero_moment: false
+    risks: "The 52-minute example was dropped (not in facts.yaml); the left plan only shows the dots spreading."
+    why: "The limit is shown as two twins of our own city, differing by one road."
+    built: ""
+
+  - beat: B08.2
+    scene: s08_limits
+    mode: 3D
+    t: [549.56, 16.53]
+    vo: "And you might think this is just [new roads filling up]. / That's a different thing: / build more lanes, / more people start driving, / and the jams come back. / But here, / nobody new showed up. / It was [the same drivers], / on [the same trips], / and [all of them got slower]."
+    intent: "Not induced demand: widening + new drivers is a different effect; here the same 20 drivers on the same trips all got slower."
+    composition: "First the city's far edge (an outer expressway, empty lots beyond) filling the frame; then our city aerial with the trip board readable."
+    set: "3D: our city with the shortcut OPEN (the paradox state) for the second half; an outer expressway at the city's east edge (x 24..34, y -6) with empty lots beyond, from the B07.1 expansion."
+    camera: >-
+      0.0-1.0: dissolve from the paper to the 3D edge view: eye (30, -16, 6), target (30, -6, 0), fov 44.
+      @5.1 dolly along the expressway 1.5 u/s. @9.2 'But here': whip back (0.8 s) to the CITY_WIDE view
+      of our city. @11.4 push toward H (eye (-16, -10, 7), target (-12, 1, 0), fov 42) over 1.4 s to read
+      the trip board. @14.6 settle.
+    motion:
+      - "[new roads filling up] @2.3: on the outer expressway, cars flow freely in 4 lanes."
+      - "cue 'build more lanes' @5.1: a new lane slab slides out along the road's edge (asphalt extrudes 0.6 s), lane paint draws."
+      - "cue 'more people start driving' @6.1: on the empty lots beyond, 8 new pastel houses pop up (0.12 s stagger, squash-and-stretch), and new cars roll out of their driveways onto the widened road."
+      - "cue 'the jams come back' @7.9: the widened road fills to nose to tail, brake lights."
+      - "cue 'nobody new showed up' @9.6: our city (shortcut open, 80-minute pattern); the trip board prints 'CARS 20'."
+      - "[the same drivers] @11.4: the 20 crowd cars blink their roof lights in count order (0.05 s each) while the board counts 1..20."
+      - "[the same trips] @13.0: thin white abstract lines trace H -> W for each car (all the same zig-zag) (0.6 s)."
+      - "[all of them got slower] @14.6: the board prints '65 -> 80' (the 80 rolling up minute by minute, 0.04 s each)."
+    light: "Default morning rig."
+    media: "none"
+    overlays: "Trip board 'CARS 20', '65 -> 80'; thin route lines."
+    enter: [outer_expressway_widening, new_houses]
+    exit: ["outer vignette (camera leaves) @9.2"]
+    transition_in: "2D -> 3D dissolve from B08.1."
+    transition_out: "Trip board at 80 near H; B08.3 rises to paper."
+    sfx: "Construction thunk for the lane; pop-pop of houses; engines starting; jam drone; whoosh back; LED count ticks; low hit on 80."
+    hero_moment: false
+    risks: "The outer houses must look different in kind (a new suburb) so the contrast reads. Showing the shortcut open again here is a flashback: the trip board's '65 -> 80' says so (no colour change)."
+    why: "Two quick pictures, same grammar, opposite cause: new cars vs the same cars rerouted."
+    built: ""
+
+  - beat: B08.3
+    scene: s08_limits
+    mode: 2D
+    t: [566.09, 20.85]
+    vo: "So how bad can it get? / Could a new road make traffic [twice as slow]? /0.5 For roads like ours, / that slow down steadily as they fill, / mathematicians proved it can't. / Drivers choosing for themselves / are never more than [a third slower] / than the best possible plan. / And our little town, / at 80 instead of 65, / was already [most of the way there]."
+    intent: "How bad? Never more than a third worse for roads that slow steadily; our 80 vs 65 is most of the way to that limit."
+    composition: "Paper: a printed horizontal minute bar, baseline y -0.4, from x -5.5 (65) to x +5.5 (130): 0.169 units per minute; minute ticks every 5 min; printed '65' under the start."
+    set: "Paper."
+    camera: "0.0-1.0: rise from 3D to paper (handover). Hold the full bar; @12.6 push 1.15x toward x -2.5; @16.4 drift to x -3.0; hold."
+    motion:
+      - "cue 'how bad can it get?' @0.8: the bar's start prints '65' with a white trip dot sitting on it; ticks print along the bar every 5 minutes (0.03 s each)."
+      - "[twice as slow] @3.8: a dashed ghost bar extends from 65 all the way to 130 at x +5.5 (1.0 s), printed '130?' at its end."
+      - "cue 'slow down steadily as they fill' @7.0: a tiny printed amber line beside the bar draws as a straight ramp (a steady slow-down)."
+      - "cue 'proved it can't' @9.7: a thin ink wall (vertical line, 1.2 tall) stamps at 86.7 min (x -1.83); the dashed ghost beyond it erases right to left (0.6 s)."
+      - "[a third slower] @12.6: the bar from 65 to the wall fills in muted ink; a printed '+1/3' above the wall and '~87' under it."
+      - "cue 'our little town' @15.4: the white trip dot pulses."
+      - "cue 'at 80 instead of 65' @16.7: the dot slides from 65 to 80 (x -2.96), ticking minute by minute (15 ticks, 1.0 s), a printed '80' under it."
+      - "[most of the way there] @18.5: the stretch 65 -> 80 shades amber (about 70 % of the way to the wall), a thin bracket over it."
+    light: "none"
+    media: "none"
+    overlays: "Printed: the bar, ticks, '65', '130?', the wall, '+1/3', '~87', '80', bracket."
+    enter: [poa_bar]
+    exit: ["3D (dissolved) @1.0"]
+    transition_in: "3D -> 2D handover from B08.2."
+    transition_out: "Bar with 80 most of the way; B09.1 hands back to the 3D street."
+    sfx: "Ticks; a long riser on 'twice as slow' that hits a wall (thud) on 'can't'; minute ticks for the dot; a resolving tone on 'most of the way'."
+    hero_moment: true
+    risks: "F9 wording: the bound is on TOTAL travel time for steady (linear) slow-downs; the bar is for 'our kind of road' only (the amber ramp says so). 80/65 = 1.23 vs 1.33: 'most of the way' = 15 of 21.7 minutes (69 %)."
+    why: "The section's standout: a hard wall at a third, and our town's number sliding most of the way to it."
+    built: ""
+
+  # ───────────────────────────── S09 · One road less {scene: s09_end} ─────────────────────────────
+  - beat: B09.1
+    scene: s09_end
+    mode: 3D
+    t: [586.94, 12.17]
+    vo: "So the next time a city [closes a road], / and everyone says it'll be chaos, / remember this little town, / where every driver made [the smart choice], / and every one of them [got home later]."
+    intent: "Callback: the closed shortcut, traffic flowing in late light; remember the town where every smart choice made everyone later."
+    composition: "Frame 0's composition in late light: your car centre-low on narrow_top, the trip board ahead-left, the closed shortcut booms visible past A."
+    set: "3D city, shortcut CLOSED (booms down), 10/10 flow, S09 late light; your car on narrow_top at x -11."
+    camera: "0.0-1.2 reverse handover from the paper, descending straight into CHASE behind your car (the same eye/target offsets as frame 0), landing @2.4 on 'closes'. CHASE to 5.6. @5.6 'remember': rise slowly behind the car to eye height 2.5 (2.0 s). @8.0 hold; @10.8 tilt to the trip board."
+    motion:
+      - "[closes a road] @2.4: ahead past A, the two shortcut booms are down; their amber lamps blink on at 1 Hz."
+      - "cue 'chaos' @4.9: a crowd car at A pauses at the boom, then turns north onto express_top smoothly; traffic flows."
+      - "cue 'remember this little town' @5.6: as the camera rises, the whole western half of the city flows in late light: 10 cars on each way, the H mini-roundabout turning."
+      - "[the smart choice] @8.0: a thin white line flicks briefly over the closed shortcut (the old choice) and fades."
+      - "[got home later] @10.8: the trip board flicks '80' (dim, 0.4 s) then prints 'WORK 65 MIN' bright."
+    light: "S09 late light (sun from the west, 11 deg, #ffbf80); street lamps not yet on."
+    media: "none"
+    overlays: "Trip board '80' -> '65 MIN'; boom lamps."
+    enter: []
+    exit: ["paper (dissolved) @1.2"]
+    transition_in: "2D -> 3D reverse handover from B08.3."
+    transition_out: "Behind your car, risen slightly; B09.2 cranes up."
+    sfx: "Warm late bed returning to frame 0's engine idle and pulse; boom lamp ticks; a soft LED click on 65."
+    hero_moment: false
+    risks: "Late light changes the board's legibility (LEDs against warm light): raise LED emissive 20 %."
+    why: "The callback frame proves the fix in the same picture where the story began."
+    built: ""
+
+  - beat: B09.2
+    scene: s09_end
+    mode: 3D
+    t: [599.12, 5.86]
+    vo: "Because sometimes, / the fastest way to fix traffic /0.5 is [one road less]."
+    intent: "The send line; the last frame echoes frame 0."
+    composition: "Crane over the closed shortcut and plaza, then back down to frame 0's pose."
+    set: "As B09.1."
+    camera: >-
+      Start = B09.1's end. @0.5 crane up and forward over A to above the plaza (eye (-3, -4, 9), target
+      (0, 0, 0), fov 42) by 2.5. @2.9 hold over the closed shortcut while its booms' lamps blink. @3.7
+      swoop back down (1.4 s) to the EXACT frame-0 CHASE pose (same eye/target offsets from your car,
+      fov 46), landing @4.6 on 'less'; hold to the end.
+    motion:
+      - "cue 'fastest way' @1.4: from above, both ways flow freely; the express_top and express_bot blue kerb lines glow softly; the shortcut's green lines are OFF."
+      - "cue 'fix traffic' @2.5: street lamps switch on along narrow_top one after another, H to A (0.1 s each)."
+      - "[one road less] @4.1: the closed shortcut's booms lock (a tiny settle); the camera lands behind your car; the trip board reads 'WORK 65 MIN', the queue ahead rolls exactly as at frame 0."
+    light: "S09 late light; lamps on."
+    media: "none"
+    overlays: "Trip board '65 MIN'."
+    enter: [street_lamps_on]
+    exit: []
+    transition_in: "Continuous from B09.1."
+    transition_out: "Last frame = frame 0's pose and composition (late light instead of morning)."
+    sfx: "A rising swell on the crane, the final hit on 'less', then frame 0's engine idle and pulse to the end (loop)."
+    hero_moment: true
+    risks: "Matching frame 0 exactly needs your car and the queue at frame 0's positions at 5.86 s: plan the car motion backwards from that target."
+    why: "The section's standout: the video ends where it began, now with one road less."
+    built: ""

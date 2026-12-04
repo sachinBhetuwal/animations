@@ -1,0 +1,51 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source checked this session.
+# Math claims are also recomputed in checks.py (sympy); its PASS line is cited as `check:`.
+
+- id: F1
+  claim: >-
+    Cut a sphere and the cylinder that just fits around it with two parallel planes
+    perpendicular to the axis: the band on the sphere has the same area as the band on the
+    cylinder, 2*pi*r*h (Archimedes' hat-box theorem).
+  sources: [mathworld-hatbox, mathworld-segment, wiki-sphere-cylinder]
+  check: F1
+  verified: true
+
+- id: F2
+  claim: >-
+    Near a pole a band's circle is shorter by a factor cos(theta) (latitude theta), but the
+    band is tilted, so it is wider by 1/cos(theta) for the same height; the two cancel.
+  sources: [brilliant-sphere-area]
+  check: F2
+  verified: true
+  note: Standard modern argument; the video must not say Archimedes argued it this way.
+
+- id: F3
+  claim: Adding all the bands, the sphere's area equals the can's side, 2*pi*r * 2r = 4*pi*r^2.
+  sources: [mathworld-hatbox, solipsys-hatbox]
+  check: F3, F3b
+  verified: true
+
+- id: F4
+  claim: >-
+    Archimedes proved the surface of a sphere is four times its greatest circle
+    (On the Sphere and Cylinder, Book I, Prop. 33).
+  sources: [wiki-sphere-cylinder, st-andrews-dsb]
+  check: F4
+  verified: true
+
+- id: F5
+  claim: >-
+    Archimedes reportedly asked for a sphere inside a cylinder on his tomb, with the ratio
+    inscribed (Plutarch, Marcellus 17.7). Cicero says he found the neglected tomb at
+    Syracuse while quaestor in Sicily (75 BC), marked by a sphere and a cylinder
+    (Tusculan Disputations 5.64-66).
+  sources: [plutarch-marcellus, cicero-tusc, nyu-tomb]
+  verified: true
+  wording: Say "reportedly" or "according to Plutarch"; the tomb is not known today.
+
+- id: F6
+  claim: The tomb's ratio is 2:3, sphere to cylinder, for volume and for whole surface (bases included).
+  sources: [wiki-sphere-cylinder]
+  check: F6a, F6b
+  verified: true
+  note: Only needed if the sting mentions the ratio. The side alone (no bases) is 1:1, which is our point.

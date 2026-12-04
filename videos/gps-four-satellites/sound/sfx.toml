@@ -1,0 +1,251 @@
+# Sampled SFX cues (kit.mix [mix] sfx_cues). Kenney packs, CC0 (assets\LICENSES.md); sfx/gen = in-house.
+# Design (sound\sound_design.md): one sound family per meaning: glass = intersections/fixes,
+# gold chime (confirmation_001) = the fourth satellite / time, soft drops = wavefronts arriving,
+# ticks = clocks. No rapid-click or scroll sounds.
+
+# S01 hook: three wavefronts touch the dot (S01 timing: (1 - r0) / 0.36 s), then the gold fourth
+[[cue]]
+beat = "B01.1"
+offset = 1.53
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -14.0
+rate = 0.9
+[[cue]]
+beat = "B01.1"
+offset = 1.81
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -14.0
+rate = 1.0
+[[cue]]
+beat = "B01.1"
+offset = 2.08
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -14.0
+rate = 1.12
+[[cue]]
+beat = "B01.1"
+word = "four"
+file = "kenney_interfaceSounds/Audio/confirmation_001.ogg"
+gain = -11.0
+rate = 0.8
+[[cue]]
+beat = "B01.2"
+word = "when"
+file = "kenney_interfaceSounds/Audio/glass_001.ogg"
+gain = -10.0
+rate = 0.75
+
+# S02
+[[cue]]
+beat = "B02.1"
+offset = 0.0
+file = "kenney_interfaceSounds/Audio/maximize_004.ogg"
+gain = -14.0
+rate = 0.7
+[[cue]]
+beat = "B02.1"
+word = "twenty"
+file = "kenney_interfaceSounds/Audio/pluck_001.ogg"
+gain = -14.0
+rate = 0.8
+[[cue]]
+beat = "B02.2"
+word = "atomic"
+file = "kenney_interfaceSounds/Audio/tick_001.ogg"
+gain = -12.0
+rate = 0.9
+[[cue]]
+beat = "B02.2"
+word = "what"
+file = "kenney_interfaceSounds/Audio/pluck_002.ogg"
+gain = -14.0
+rate = 1.0
+[[cue]]
+beat = "B02.2"
+word = "where"
+file = "kenney_interfaceSounds/Audio/pluck_002.ogg"
+gain = -14.0
+rate = 1.25
+[[cue]]
+beat = "B02.3"
+word = "listens"
+file = "kenney_interfaceSounds/Audio/drop_001.ogg"
+gain = -16.0
+rate = 0.8
+
+# S03
+[[cue]]
+beat = "B03.1"
+word = "milliseconds"
+edge = "end"
+file = "kenney_interfaceSounds/Audio/click_002.ogg"
+gain = -11.0
+rate = 0.9
+[[cue]]
+beat = "B03.2"
+word = "left"
+file = "kenney_interfaceSounds/Audio/tick_002.ogg"
+gain = -13.0
+[[cue]]
+beat = "B03.2"
+word = "arrived"
+file = "kenney_interfaceSounds/Audio/tick_002.ogg"
+gain = -13.0
+rate = 1.2
+[[cue]]
+beat = "B03.2"
+word = "distance"
+file = "kenney_interfaceSounds/Audio/confirmation_002.ogg"
+gain = -13.0
+rate = 0.8
+[[cue]]
+beat = "B03.3"
+word = "sphere"
+file = "kenney_interfaceSounds/Audio/maximize_006.ogg"
+gain = -12.0
+rate = 0.6
+
+# S04
+[[cue]]
+beat = "B04.1"
+word = "second"
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -14.0
+[[cue]]
+beat = "B04.1"
+word = "circle"
+file = "kenney_interfaceSounds/Audio/glass_002.ogg"
+gain = -12.0
+rate = 0.9
+[[cue]]
+beat = "B04.2"
+word = "third"
+file = "kenney_interfaceSounds/Audio/drop_002.ogg"
+gain = -14.0
+rate = 1.1
+[[cue]]
+beat = "B04.2"
+word = "two"
+file = "kenney_interfaceSounds/Audio/glass_003.ogg"
+gain = -12.0
+[[cue]]
+beat = "B04.2"
+word = "points"
+file = "kenney_interfaceSounds/Audio/glass_003.ogg"
+gain = -12.0
+rate = 1.2
+[[cue]]
+beat = "B04.3"
+word = "other"
+file = "kenney_interfaceSounds/Audio/minimize_004.ogg"
+gain = -12.0
+rate = 0.7
+[[cue]]
+beat = "B04.4"
+word = "problem"
+file = "kenney_interfaceSounds/Audio/error_004.ogg"
+gain = -15.0
+rate = 0.7
+
+# S05
+[[cue]]
+beat = "B05.1"
+word = "atomic"
+file = "kenney_interfaceSounds/Audio/tick_001.ogg"
+gain = -12.0
+rate = 0.9
+[[cue]]
+beat = "B05.1"
+word = "doesn't"
+file = "kenney_interfaceSounds/Audio/question_001.ogg"
+gain = -14.0
+rate = 0.8
+[[cue]]
+beat = "B05.2"
+word = "wrong"
+file = "kenney_interfaceSounds/Audio/minimize_002.ogg"
+gain = -13.0
+rate = 0.7
+[[cue]]
+beat = "B05.3"
+word = "tell"
+file = "kenney_interfaceSounds/Audio/confirmation_001.ogg"
+gain = -14.0
+rate = 1.06
+
+# S06
+[[cue]]
+beat = "B06.1"
+word = "fourth"
+file = "kenney_interfaceSounds/Audio/confirmation_001.ogg"
+gain = -11.0
+rate = 0.8
+[[cue]]
+beat = "B06.2"
+word = "visible"
+file = "kenney_interfaceSounds/Audio/error_006.ogg"
+gain = -15.0
+rate = 0.8
+[[cue]]
+beat = "B06.3"
+word = "nudges"
+file = "kenney_interfaceSounds/Audio/tick_002.ogg"
+gain = -12.0
+rate = 0.8
+[[cue]]
+beat = "B06.4"
+word = "three"
+file = "kenney_interfaceSounds/Audio/tick_001.ogg"
+gain = -14.0
+[[cue]]
+beat = "B06.4"
+word = "time"
+file = "kenney_interfaceSounds/Audio/glass_001.ogg"
+gain = -12.0
+rate = 0.75
+[[cue]]
+beat = "B06.5"
+word = "atomic"
+file = "kenney_interfaceSounds/Audio/confirmation_004.ogg"
+gain = -13.0
+rate = 0.85
+
+# S07
+[[cue]]
+beat = "B07.1"
+word = "gravity"
+file = "kenney_interfaceSounds/Audio/maximize_002.ogg"
+gain = -14.0
+rate = 0.8
+[[cue]]
+beat = "B07.1"
+word = "speed"
+file = "kenney_interfaceSounds/Audio/minimize_002.ogg"
+gain = -14.0
+rate = 0.8
+[[cue]]
+beat = "B07.2"
+word = "error"
+file = "kenney_interfaceSounds/Audio/error_002.ogg"
+gain = -16.0
+rate = 0.8
+[[cue]]
+beat = "B07.3"
+word = "slow"
+file = "kenney_interfaceSounds/Audio/tick_002.ogg"
+gain = -13.0
+rate = 0.7
+[[cue]]
+beat = "B07.3"
+word = "einstein"
+file = "kenney_interfaceSounds/Audio/glass_004.ogg"
+gain = -12.0
+rate = 0.85
+
+# S08
+[[cue]]
+beat = "B08.1"
+word = "when"
+file = "kenney_interfaceSounds/Audio/confirmation_001.ogg"
+gain = -11.0
+rate = 0.8

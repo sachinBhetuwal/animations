@@ -1,0 +1,15 @@
+# written token core (punctuation stripped) : what the voice says. Captions keep the written form.
+# Numbers are spelled out so Gemini reads them one way and Vosk can match them.
+"1943": nineteen forty three
+"400": four hundred
+"359": three hundred and fifty nine
+"41": forty one
+"202": two hundred and two
+"54": fifty four
+"39": thirty nine
+"2": two
+"5": five
+"1": one
+"20": twenty
+"4": four
+"AM": A M

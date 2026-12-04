@@ -1,0 +1,68 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source checked this session.
+# Quantitative/physical checks are recomputed in checks.py (sympy); its PASS line is cited as `check:`.
+
+- id: F1
+  claim: >-
+    The "equal transit time" (or "longer path") theory is false: air parcels split at a wing's
+    leading edge do not meet at the trailing edge at the same time. On a lifting wing, air over
+    the top travels much faster than equal-transit predicts and reaches the trailing edge well
+    before the air underneath.
+  sources: [nasa-wrong1, babinsky-2003, wiki-lift]
+  check: F1
+  verified: true
+  note: >-
+    Do not claim the top path isn't slightly longer on cambered wings; the point is that no law
+    forces equal transit time, and a ~2% path difference cannot explain normal lift.
+
+- id: F2
+  claim: >-
+    Symmetric airfoils and thin flat plates (like paper airplanes or the Wright brothers' early
+    cambered plate wings) have identical top and bottom surface lengths yet generate strong lift
+    when tilted at an angle of attack.
+  sources: [nasa-wrong1, nasa-incline, wiki-lift]
+  check: F2
+  verified: true
+
+- id: F3
+  claim: >-
+    Lift is generated when a moving wing interacts with air and turns (deflects) the airflow
+    downward. By Newton's third law, pushing air downward produces an equal and opposite upward
+    reaction force on the wing (lift).
+  sources: [nasa-lift1, nasa-right2, wiki-lift]
+  check: F4
+  verified: true
+  note: >-
+    Avoid the "skipping stone" error (nasa-wrong2): both the upper surface and the lower surface
+    contribute to turning the airflow downward, not just air bouncing off the bottom.
+
+- id: F4
+  claim: >-
+    Newton's flow-turning explanation and Bernoulli's pressure explanation are not competing
+    theories: they describe the same lift force. Turning the flow accelerates air over the top
+    and slows it underneath, creating lower pressure above the wing and higher pressure below.
+  sources: [nasa-bernnew, babinsky-2003]
+  check: F5
+  verified: true
+  note: Never frame Bernoulli's principle itself as false; only the "equal transit time" premise is false.
+
+- id: F5
+  claim: >-
+    An airplane can fly upside down because the pilot pitches the nose upward relative to the
+    oncoming air (giving a positive aerodynamic angle of attack), so the inverted wing still
+    deflects air downward and generates upward lift.
+  sources: [babinsky-2003, nasa-incline, nasa-wrong1]
+  check: F3
+  verified: true
+  note: >-
+    If the angle of attack becomes too steep (upright or inverted), airflow separates from the
+    upper-facing surface and the wing stalls.
+
+- id: F6
+  claim: >-
+    To stay level, a small ~1-ton light plane (such as a Cessna 172) must continuously deflect
+    more than 3 metric tons of air downward every second (e.g., ~3.3 tons/s at a 3 m/s downwash),
+    while a heavy airliner like a Boeing 747 deflects hundreds of tons of air per second.
+  sources: [understanding-flight-downwash, wiki-lift]
+  check: F4
+  verified: true
+  note: Optional scale detail (used in Angle 3 or as a concrete intuition beat); keep wording approximate ("over three tons of air every second").

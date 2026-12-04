@@ -1,0 +1,61 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+
+# Node / Remotion dependencies & build outputs
+node_modules/
+videos/**/remotion/out/
+videos/**/remotion-test/out/
+
+# Pipeline lockfiles, caches, and local models
+library/.render.lock
+library/.thumb.lock
+library/cache/
+library/audition/
+library/models/
+library/thumbs/
+library/bar/
+
+# Rendered / generated outputs & QA reports
+videos/*/build/
+videos/*/deliver/
+videos/*/qa/
+videos/*/archive/
+videos/*/scenes/voice/
+videos/*/*.stamp
+videos/*/build_test.png
+videos/caption-variations/videos/
+
+# Board rendered stills & motion previews (keep source scripts, configs, and final cover poster.png)
+videos/*/board/*.png
+videos/*/board/**/*.png
+!videos/*/board/poster.png
+videos/*/board/*.mp4
+videos/*/board/**/*.mp4
+
+# Sound rendered takes, auditions, and previews (keep sound/*.py, *.toml, *.md)
+videos/*/sound/*.wav
+videos/*/sound/*.mp3
+videos/*/sound/audition/
+videos/*/sound/preview/
+videos/*/sound/take*/
+videos/*/sound/voice_take*/
+
+# Lab & branding rendered outputs / caches
+lab/**/cache/
+lab/**/*.mp4
+lab/**/*.png
+branding/*.png
+
+# Old workspace archives & zip backups
+archive/
+references/*.zip
+videos/moon-leaving/assets/media/hand_dl/
+videos/honest-map/assets/sfx/beat/*.xrni
+
+# OS / Editor / Local locks
+.DS_Store
+.claude/scheduled_tasks.lock

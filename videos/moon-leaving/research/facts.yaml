@@ -1,0 +1,147 @@
+# Every claim spoken or shown in the video. `verified: true` only with a source opened this session
+# (2026-11-28, by three fetch agents). Number claims are recomputed in checks.py (`check:`).
+
+- id: F1
+  claim: The Moon is on average about 384,400 km from Earth.
+  sources: [nasa-facts, wiki-lunar-distance]
+  verified: true
+  note: The distance swings between about 356,000 and 407,000 km each orbit; never imply it is fixed.
+
+- id: F2
+  claim: >-
+    Astronauts of Apollo 11, 14 and 15 and the Soviet Lunokhod rovers left reflectors on the Moon;
+    laser pulses bounced off them return in about 2.5 seconds and give the distance to millimetres.
+  sources: [wiki-llr, wiki-lunar-distance]
+  check: F2
+  verified: true
+  wording: "Say 'mirrors' only as a plain word for corner reflectors. Apollo 11 is one of several."
+
+- id: F3
+  claim: The Moon is moving away from Earth by about 3.8 cm a year (average measured 1970 to 2015).
+  sources: [wiki-tidal-accel, wiki-llr, wiki-lunar-distance]
+  verified: true
+  note: >-
+    NASA's Moon Facts page says "about an inch" a year, which is lower; cite the laser-ranging figure.
+    The rate has not always been this (F11).
+
+- id: F4
+  claim: Fingernails grow about as fast (about 3.5 mm a month, roughly 4 cm a year).
+  sources: [wiki-nail]
+  check: F4
+  verified: true
+  wording: "'About as fast as your fingernails grow'. The primary study was not opened."
+
+- id: F5
+  claim: Since people first walked on the Moon (1969), it has moved about 2 metres further away.
+  sources: [wiki-tidal-accel, wiki-llr]
+  check: F5
+  verified: true
+  note: >-
+    Derived: the 1970-2015 average rate times the years since 1969. Say "about two metres".
+    It is the average distance that grows; one orbit varies far more (F1).
+
+- id: F6
+  claim: >-
+    The Moon's gravity stretches the oceans into two bulges, one facing the Moon and one opposite;
+    the solid Earth stretches a little too.
+  sources: [nasa-tides, wiki-tidal-force, wiki-tide]
+  verified: true
+  note: >-
+    A simplified picture (F10). Do not explain the far bulge in one line with a wrong reason such
+    as "centrifugal force"; showing it without explaining it is fine.
+
+- id: F7
+  claim: >-
+    Earth spins much faster than the Moon goes round, so friction drags the bulges a little ahead
+    of the Moon.
+  sources: [wiki-tidal-accel, nasa-tides, nasa-facts]
+  verified: true
+  wording: "'A day against about a month'. The exact angle of the lead is not to be drawn as data."
+
+- id: F8
+  claim: >-
+    The leading bulge nearer the Moon pulls it forward more than the far one pulls it back, so the
+    Moon climbs to a higher, wider orbit.
+  sources: [wiki-tidal-accel]
+  verified: true
+  note: >-
+    It then moves MORE SLOWLY, though pulled forward. Never say or show it speeding up. Only about
+    1/30 of the energy Earth loses goes to the Moon; the rest becomes heat.
+
+- id: F9
+  claim: In return Earth's spin slows and days lengthen by about 2 milliseconds a century.
+  sources: [wiki-tidal-accel, wiki-tidal-force, wiki-tide]
+  verified: true
+  note: >-
+    Measured over 2,700 years: 1.7 ms per day per century. The tides alone give 2.4; Earth's
+    recovery from the ice age offsets part. Say "about two thousandths of a second" or no number.
+
+- id: F10
+  claim: >-
+    Real tides are not two neat bulges: continents and ocean basins turn them into swirls, and much
+    of the energy is lost as friction in shallow seas.
+  sources: [wiki-tidal-accel, wiki-tide, nasa-tides]
+  verified: true
+  wording: "The script must flag the simple picture, e.g. 'picture it with no land in the way'."
+  note: Nothing opened supports a figure for the share lost in shallow seas, or deep-ocean ridges.
+
+- id: F11
+  claim: >-
+    Today's rate is unusually fast: over the last 620 million years it averaged about half as much.
+    Days were then about 22 hours long, about 400 to a year.
+  sources: [wiki-tidal-accel]
+  verified: true
+  note: >-
+    From layered tidal deposits, not corals. Do not run today's rate backwards. Wells' 1963 coral
+    count and a "1.5 billion years" limit were not found in any page opened: do not use them.
+
+- id: F12
+  claim: The Moon started out much closer to Earth, about 4.5 billion years ago.
+  sources: [nasa-formation, nasa-eclipses]
+  verified: true
+
+- id: F13
+  claim: >-
+    The drifting would only stop when Earth's day matched the month, and the Sun is expected to
+    become a red giant long before that: the Moon is not going to get away.
+  sources: [wiki-tidal-accel, wiki-tidal-locking, nasa-tidal-locking]
+  verified: true
+  wording: "No source opened uses 'escape'. 'It won't get away' follows from the stopping point."
+
+- id: F14
+  claim: >-
+    In about 600 million years or more the Moon will be too far to cover the Sun, ending total
+    solar eclipses.
+  sources: [nasa-eclipses, wiki-solar-eclipse]
+  verified: true
+  wording: "'In hundreds of millions of years'. Estimates run to about 1.4 billion."
+
+- id: F15
+  claim: >-
+    Newton's cannon: a ball fired level from a very high mountain at the right speed circles the
+    Earth; fired a little faster it follows a longer loop that reaches higher.
+  sources: [wiki-cannonball, wiki-hohmann]
+  verified: true
+  note: >-
+    A thought experiment (no air). Speed added at one point raises the far side of the orbit. The
+    Moon's steady tiny tug widens the whole path over time; it does not make the Moon faster (F8).
+
+- id: F16
+  claim: The Moon takes about 27 days to go once round the Earth.
+  sources: [nasa-facts, wiki-orbit-moon]
+  check: F16
+  verified: true
+  wording: "'About a month'."
+
+- id: F17
+  claim: >-
+    The far bulge: the Moon pulls hardest on what is closest and weakest on what is farthest, so on
+    the far side the Earth is pulled away from the ocean, which is left heaped behind.
+  sources: [nasa-tides, wiki-tidal-force]
+  verified: true
+  note: >-
+    Opened 2026-11-29. NASA: strongest pull on the points closest to the Moon, weakest farthest
+    away. Wikipedia (Tidal force, lead): on the other side of Earth the crust is pulled away from the
+    ocean. Neither uses "left behind"; it paraphrases the Wikipedia line. Never say centrifugal force
+    or "flung out" (Wikipedia: those apparent forces are not caused by the rotation). Water is
+    squeezed round the globe, not floating outward: draw the far heap moderate.
